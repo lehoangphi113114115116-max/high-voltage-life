@@ -37,7 +37,7 @@ Viết và đọc cả tập như một mạch kể. Dùng khoảng nghỉ tự 
 
 Ưu tiên kể chuyện bằng hoạt cảnh minh họa màu sắc có chiều sâu; footage chỉ dùng khi cần và có quyền sử dụng được xác minh. Cảnh vật dùng màu tự nhiên, đa dạng theo bối cảnh/vật liệu; màu thương hiệu chỉ dành cho nhận diện, nhãn kỹ thuật và karaoke. Hạn chế chữ, không giữ tiêu đề lớn xuyên suốt; chỉ hiện sơ đồ/công thức/đồ thị ở câu cần giải thích nguyên lý.
 
-Chia cảnh theo nội dung và timestamp lời đọc, số cảnh không cố định. Mỗi cảnh có chuyển động đối tượng và camera phù hợp, chuyển cảnh mượt có liên kết; không đứng hình quá 3 giây nếu thiếu lý do kỹ thuật. Chọn 2D/2.5D/3D theo nhu cầu giải thích, giữ đúng nguyên lý và cấu tạo có tài liệu. Khi bắt đầu video mới, đưa các chỉ dẫn `visualDirection` trong storyboard vào renderer thực tế; không coi metadata là hình ảnh đã được triển khai.
+Chia cảnh theo nội dung và timestamp lời đọc. Ghi lớp chính, phụ, nền, camera, hiệu ứng và các mốc đổi hình trong storyboard. Trong nhịp lời dài, cứ khoảng 2–3 giây cho thấy một biến đổi có ý nghĩa. Rà các đoạn ảnh tĩnh toàn màn hình khoảng một giây trở lên, trừ nhịp giữ có chủ đích. Chọn 2D/2.5D/3D theo nhu cầu giải thích và căn cứ kỹ thuật. Đưa chỉ dẫn vào animation rồi phát thử trong Studio trước khi xuất. [Mật độ và nhịp chuyển động](docs/visual-direction.md#mật-độ-và-nhịp-chuyển-động)
 
 ## Quy tắc làm việc
 

@@ -12,7 +12,7 @@ Nguồn cấu hình `agent/visual-defaults.json` áp dụng cho mọi video ti�
 
 Kể chuyện chủ yếu bằng hoạt cảnh đối tượng và minh họa kỹ thuật có chiều sâu. Chọn bố cục/phối cảnh/ánh sáng theo cảnh, giữ chuyển động tự nhiên. Dùng màu trời, cây, động vật và vật liệu thiết bị theo thực tế; logo, nhãn, karaoke và nhận diện giữ bảng màu thương hiệu. Không nhuộm toàn cảnh bằng navy/xanh điện/vàng.
 
-Storyboard chia theo diễn biến lời thoại và timestamp, không cố định số cảnh. Chọn pan, zoom, dolly, parallax và chuyển động đối tượng theo điểm cần chú ý. Chuyển cảnh có liên kết về hành động, đối tượng hoặc ý nghĩa. Đồng bộ nhãn, footage, công thức và phụ đề với câu đang đọc. Không giữ hình ảnh đứng yên quá 3 giây nếu không có lý do giải thích.
+Storyboard chia theo diễn biến lời thoại và timestamp. Chọn pan, zoom, dolly, parallax và chuyển động đối tượng theo điểm cần chú ý. Đồng bộ nhãn, footage, công thức và phụ đề với câu đang đọc. Rà ảnh tĩnh toàn màn hình khoảng một giây trở lên. Một nhịp giữ ngắn có thể dùng để làm rõ điểm nhấn.
 
 Giảm chữ: karaoke, từ khóa và nhãn thiết yếu. Không để tiêu đề lớn kéo dài toàn video. Chỉ dùng sơ đồ điện động, công thức và đồ thị khi cần làm rõ nguyên lý. Ưu tiên 2.5D cho bối cảnh/chiều sâu, 2D động cho logic; chỉ chọn 3D khi cấu tạo hoặc chuyển động không gian cần nó. Tái sử dụng component hiện có và bảo đảm tính chính xác kỹ thuật.
 
@@ -33,6 +33,15 @@ Dùng **Sét đánh xuống biển, bản 02** làm chuẩn về mức chuyển 
 `agent/visual-defaults.json` đặt nhịp chuyển động nền, tiền cảnh, góc máy và các mốc xuất hiện của sơ đồ cho pipeline chuẩn. Composition riêng dùng các chuyển động tương ứng với chủ thể và nguồn kỹ thuật. Hai hình ở hai thời điểm của một cảnh trọng tâm giúp người dùng xem trước diễn biến trong gói duyệt.
 
 Khi chủ đề bắt đầu từ một hiện tượng đời thường và cần thấy cơ chế bên trong, tham khảo [cách viết hook và dựng cảnh cận/mặt cắt](reference-reel-1140807808496612.md#áp-dụng-vào-high-voltage-life). Ở đoạn giải thích chính, ghép từng cụm lời với trạng thái hoặc chuyển động người xem cần thấy.
+
+## Mật độ và nhịp chuyển động
+
+- **Chuyển động chính** giải thích trạng thái hoặc nguyên nhân. Cho thấy pít-tông dịch chuyển, rôto quay, cuộn dây sinh từ trường hoặc tuyến điện đổi trạng thái khi nội dung có căn cứ. **Chuyển động phụ** dẫn mắt tới điểm cần xem bằng nhãn, mũi tên, sóng hoặc hạt theo đúng vai trò. **Chuyển động môi trường** kéo dài nhịp bằng parallax, mây, ánh sáng hoặc độ trôi nền. Micro motion dùng biên độ nhỏ để các lớp có thể cùng tồn tại.
+- **Camera** tiến/lùi, pan, tilt, orbit nhẹ hoặc bám đối tượng theo câu thoại. Dùng dịch chuyển nhẹ khi chủ thể ít đổi. Giữ góc có chủ đích khi đọc sơ đồ hoặc quan sát một biến đổi quan trọng. Chọn hướng và nhịp vừa đủ để chủ thể vẫn dễ theo dõi.
+- **Cảnh 3D** khai thác chiều sâu bằng cách bay vào hệ thống, xoay để hé lộ cấu tạo, chuyển từ vỏ ngoài vào mặt cắt, tách/lắp bộ phận hoặc bám theo đường truyền năng lượng đã kiểm chứng. Ưu tiên thay đổi hình học nhìn thấy được thay vì chỉ giữ một góc ngắm.
+- **Lời đọc kích hoạt chuyển động.** Storyboard ghi lớp chính, phụ, nền, camera, hiệu ứng, cách nối cảnh và cụm kích hoạt mỗi thay đổi. Mỗi câu dài hơn 3 giây có mốc đổi hình giữa câu và các mốc dự kiến cách nhau khoảng 2–3 giây. Lấy frame từ timestamp của WAV khi đã thu giọng. Thể hiện từng biến đổi trong composition thực tế.
+- **Nối cảnh bằng hành động.** Dùng J-Cut, L-Cut, match cut, biến đổi từ sơ đồ sang mô hình, camera qua vật thể hoặc bám theo đường điện khi giúp giữ mạch. Dùng nhịp mạnh trong hook, chậm đủ để hiểu đoạn giải thích, tăng động lực ở nguyên nhân/hậu quả và kết luận gọn vẫn có chuyển động nhẹ. Hạn chế nhãn đứng lâu và lặp cùng một thủ pháp liền nhiều đoạn.
+- **Rà trước khi xuất.** Phát thử composition ở tốc độ thật và nghe từng câu dài. Xem cả đoạn giữa các ảnh duyệt để tìm khoảng đứng hình, cảnh 3D phẳng, chuyển động lặp hoặc hiệu ứng lấn nội dung. Kiểm tra hình vẫn có thay đổi khi tạm ẩn phụ đề. Bổ sung cue, chuyển động phụ hoặc camera vào đoạn chậm, rồi phát lại trước khi xuất. Đối với MP4 đã xuất, phép dò khung đứng là tín hiệu để kiểm tra lại bằng mắt, vì sơ đồ và chuyển động vi mô có thể bị gắn cờ.
 
 ## Quy trình duyệt trước khi render
 

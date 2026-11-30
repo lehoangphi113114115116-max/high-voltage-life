@@ -17,7 +17,7 @@ Cập nhật: 2026-11-30
 | Mặc định minh họa code động | Đã cập nhật | `CurrentFlow` hạt vàng theo dây thẳng/cong, chiều nguồn→tải, nháy đầu nối tùy chọn; tích hợp cảnh chim SVG và StoryMotion. Chưa render mới ở cập nhật này |
 | Storyboard Generator | Visual-first v5 | Chia theo câu/mệnh đề và timestamp; chọn góc nhìn, hành động và lớp giải thích |
 | Visual Director | Đã nối composition chính | Toàn/cận/sơ đồ, hoạt cảnh theo nhịp lời, chuyển cảnh và footage inset; chưa kiểm tra bằng video render |
-| Phong cách sản xuất mặc định | Điện gió V2 đã duyệt | Visual Director v14, Colorful Technical Animation. Kể theo chuỗi vận hành, vấn đề, nguyên nhân, giải pháp và kết quả. Cắt hình theo WAV, hỗ trợ J-Cut, L-Cut và nối chuyển động. |
+| Phong cách sản xuất mặc định | Điện gió V2 đã duyệt | Visual Director v15, Colorful Technical Animation. Storyboard ghi các lớp chuyển động và mốc đổi hình theo cụm lời. Cắt hình theo WAV, hỗ trợ J-Cut, L-Cut và nối chuyển động. |
 | Nhịp thuyết minh | Adam B đã duyệt | Expressive Science Storyteller, một WAV liền mạch. Khoảng nghỉ thông thường khoảng 100–250 ms với kiểm tra waveform. Karaoke và storyboard dựa vào WAV cuối. |
 | Demo màu tự nhiên 15 giây | Đã render, chờ đánh giá | `HVL-NATURAL-BIRD-15S`; ảnh mẫu + camera, lá/SVG động, sơ đồ nền sáng, Thái Sơn/karaoke; H.264 1080×1920/30 FPS |
 | Nhà máy điện → nhà dân | Đã render và QC | `HVL-POWER-JOURNEY-15S`; 450 frame, H.264/AAC 1080×1920/30 FPS; thư viện SVG độc lập, Thái Sơn, hạt năng lượng, camera parallax |

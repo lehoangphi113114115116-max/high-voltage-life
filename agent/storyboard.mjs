@@ -1,4 +1,5 @@
 import {chooseSceneRenderer, planSceneDetail} from './visual-director.mjs';
+import {alignMotion} from './motion-plan.mjs';
 
 function connectPictureToSpeech(scenes, fps, durationInFrames) {
   const overlap = Math.max(1, Math.round(.16 * fps));
@@ -108,6 +109,7 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
     previousShot = {...shotLayout, renderer, setting: detail?.setting};
     return {id: `sentence-${index}`, text, mode,
       ...(beat ? {scriptBeat: beat} : context.hook && index === 0 ? {purpose: 'Mở bằng câu hỏi chính của video.'} : {}),
+      ...(beat?.motion ? {motionCues: alignMotion(beat.motion, group, fps)} : {}),
       startFrame: Math.round(group[0].startMs * fps / 1000),
       endFrame: Math.ceil(group.at(-1).endMs * fps / 1000),
       transition: index % 2 ? 'cross-dissolve' : 'directional-reveal',

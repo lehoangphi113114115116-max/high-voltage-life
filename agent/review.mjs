@@ -3,6 +3,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {resolve} from 'node:path';
 import formulas from '../src/formula/catalog.json' with {type: 'json'};
+import {describeMotion} from './motion-plan.mjs';
 
 export const reviewNames = {document: 'review.md', props: 'render-props.json', receipt: 'review.json'};
 export const composition = 'HVL-AUTONOMOUS-EXPLAINER';
@@ -50,6 +51,8 @@ export function reviewDocument(project, frames) {
         `**Hành động theo kịch bản · ${scene.scriptBeat.renderer}.** ${scene.scriptBeat.visual}`,
         `**Camera và âm thanh dự kiến.** ${scene.scriptBeat.camera} · ${scene.scriptBeat.sound}`,
       ] : []),
+      ...(scene.scriptBeat?.motion ? describeMotion(scene.scriptBeat.motion, (scene.motionCues ?? [])
+        .map(cue => `${timestamp(cue.frame, project.fps)}s · “${cue.phrase}” → ${cue.change}`)) : []),
       `**Hình ảnh.** ${visuals}.`,
       `**Chuyển động và chuyển cảnh.** ${motion}.`,
       `**Công thức.** ${cards.map(card => {
@@ -66,6 +69,10 @@ export function reviewDocument(project, frames) {
     `**Hook.** ${project.hook}`,
     ...(project.narrationTiming?.pacing ? ['**Nhịp lời.** Xem [kiểm tra waveform](voice-pacing.json) và nghe WAV cuối trước khi xuất.'] : []),
     ...sections,
+    ...(project.scenes.some(scene => scene.motionCues?.length) ? ['## Kiểm tra chuyển động trước khi xuất',
+      '- [ ] Phát thử quanh các mốc hình và nghe lời. Kiểm tra cả câu dài và các khung đầu, cuối cảnh.',
+      '- [ ] Rà ảnh tĩnh toàn màn hình khoảng một giây, chuyển động trùng lặp và cảnh 3D thiếu thay đổi góc nhìn hoặc chiều sâu.',
+      '- [ ] Kiểm tra lớp chính, lớp phụ, camera và môi trường. Bổ sung hoặc giảm hiệu ứng theo khả năng đọc hình.'] : []),
     '## Nguồn kỹ thuật',
     ...project.research.sources.map(source => `- [${source.title}](${source.url})`),
     'Chờ phản hồi về lời thoại và các khung hình. Lời duyệt hoặc yêu cầu chỉnh sửa áp dụng cho bản này.',

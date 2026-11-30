@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import test from 'node:test';
 import defaults from './visual-defaults.json' with {type: 'json'};
 import {approvedScript, prepareScriptReview, scriptFiles, validateScriptPlan} from './script-plan.mjs';
+import {alignMotion} from './motion-plan.mjs';
 import {buildStoryboard} from './storyboard.mjs';
 
 const research = JSON.parse(await readFile(new URL('./research/verified/39133755555a477a999ee6d39af664f29cc275f5fff3dd88d31e9d6d5f69153d.json', import.meta.url), 'utf8'));
@@ -16,9 +17,14 @@ const plan = {problem: 'Tải cần điện xoay chiều.', technicalChecks: ['�
   ['solution', 'Ta thêm bộ chuyển đổi vào giữa pin và phụ tải.'],
   ['result', 'Đầu ra giờ cung cấp điện xoay chiều cho tải.'],
   ['technical-reveal', 'Bộ chuyển đổi này gọi là bộ biến tần.'],
-].map(([phase, narration], index) => ({phase, narration, seconds: index ? 8 : 3, framing: index < 2 ? 'wide' : 'diagram',
+].map(([phase, narration], index) => ({phase, narration, seconds: index ? 4 : 3, framing: index < 2 ? 'wide' : 'diagram',
   visual: 'Thể hiện phần hệ thống đang giải thích.', camera: 'Giữ hướng nhìn.', sound: 'Không dùng.',
-  renderer: index < 2 ? '2.5D' : '2D', claims: [index < 2 ? 0 : 1]}))};
+  renderer: index < 2 ? '2.5D' : '2D', claims: [index < 2 ? 0 : 1],
+  motion: {primary: 'Đổi trạng thái thiết bị.', secondary: 'Nhãn hiện nhẹ.', environment: 'Nền trôi nhẹ.',
+    effects: 'Viền sáng.', transition: 'Cắt theo hướng.', cues: [
+      {atSeconds: 0, phrase: narration.split(' ')[0], change: 'Chọn thiết bị.'},
+      {atSeconds: 2, phrase: narration.split(' ').at(-1), change: 'Đổi trạng thái.'},
+    ]}}))};
 const score = (value) => ({firstSecond: value, curiosity: value, surprise: value, animation3D: value, connection: value, retention: value});
 plan.hook = {selected: 'A', beatCount: 1, candidates: [
   {id: 'A', narration: plan.beats[0].narration, visual: 'Tấm pin bắt sáng.', durationSeconds: 3, scores: score(5)},
@@ -28,7 +34,9 @@ plan.hook = {selected: 'A', beatCount: 1, candidates: [
 
 test('new drafts bind the chosen multi-beat hook to three scored alternatives', () => {
   const beats = structuredClone(plan.beats);
-  beats.splice(1, 0, {...beats[0], seconds: 4, narration: 'Có điện rồi, nhưng phần tải vẫn nằm im.'});
+  beats.splice(1, 0, {...beats[0], seconds: 4, narration: 'Có điện rồi, nhưng phần tải vẫn nằm im.',
+    motion: {...beats[0].motion, cues: [{atSeconds: 0, phrase: 'Có điện', change: 'Sáng ở đầu vào.'},
+      {atSeconds: 2, phrase: 'phần tải', change: 'Giữ tải tắt.'}]}});
   const hook = structuredClone(plan.hook);
   hook.beatCount = 2;
   hook.candidates[0].durationSeconds = 7;
@@ -37,7 +45,18 @@ test('new drafts bind the chosen multi-beat hook to three scored alternatives', 
   validateScriptPlan(revised, research);
   assert.throws(() => validateScriptPlan({...revised, hook: undefined}, research), /ba hook/u);
   assert.throws(() => validateScriptPlan({...revised, hook: {...hook, selected:'B'}}, research), /điểm cao nhất/u);
-  assert.throws(() => validateScriptPlan({...revised, beats: plan.beats}, research), /khớp lời thoại/u);
+  assert.throws(() => validateScriptPlan({...revised, hook: {...hook, beatCount: 1}}, research), /khớp lời thoại/u);
+});
+
+test('long beats need changes across the span, aligned to the words rather than estimate', () => {
+  const beat = plan.beats[1];
+  const incomplete = {...beat, motion: {...beat.motion, cues:[beat.motion.cues[0]]}};
+  assert.throws(() => validateScriptPlan({...plan, beats:[plan.beats[0], incomplete, ...plan.beats.slice(2)]}, research), /giữa nhịp/u);
+  const timed = beat.narration.split(' ').map((text, i) => ({text, startMs: 500 + i*100}));
+  const cues = alignMotion(beat.motion, timed, 30);
+  assert.equal(cues[0].frame, 15);
+  assert.equal(cues[1].frame, Math.round(timed.at(-1).startMs*.03));
+  assert.throws(() => alignMotion({...beat.motion, cues:beat.motion.cues.toReversed()}, timed, 30), /thứ tự lời thoại/u);
 });
 
 test('validate story progression and preserve approved beats on the audio timeline', () => {
@@ -46,7 +65,10 @@ test('validate story progression and preserve approved beats on the audio timeli
   validateScriptPlan({...plan, beats: [...plan.beats.slice(0, 5), ...newProblem, ...plan.beats.slice(5)]}, research);
   const missingCause = plan.beats.filter(beat => beat.phase !== 'cause');
   assert.throws(() => validateScriptPlan({...plan, beats: missingCause}, research), /diễn tiến/u);
-  assert.throws(() => validateScriptPlan({...plan, beats: [{...plan.beats[0], narration: 'Bạn có biết điều này?'}, ...plan.beats.slice(1)]}, research), /hook/u);
+  const opening = plan.beats[0];
+  const generic = {...opening, narration: 'Bạn có biết điều này?', motion: {...opening.motion,
+    cues: [opening.motion.cues[0], {...opening.motion.cues[1], phrase: 'này?'}]}};
+  assert.throws(() => validateScriptPlan({...plan, beats: [generic, ...plan.beats.slice(1)]}, research), /hook/u);
   assert.throws(() => validateScriptPlan(plan, research, 'Lời thoại khác.'), /nguyên văn/u);
   const words = plan.beats.flatMap(beat => beat.narration.split(/\s+/u))
     .map((text, index) => ({text, startMs: index * 100, endMs: (index + 1) * 100}));
