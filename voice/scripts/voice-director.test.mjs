@@ -10,7 +10,8 @@ test('choose roles per sentence while preserving technical names and caption tex
   assert.equal(beats.map(beat=>beat.displayText).join(' '),script);
   assert.match(beats[1].spokenText,/máy cắt ét ép sáu/u);
   assert.match(beats[3].spokenText,/^Hóa ra, /u);
-  assert.ok(beats[3].pauseBeforeMs>beats[2].pauseAfterMs);
+  assert.equal(beats[2].pauseAfterMs, beats[3].pauseBeforeMs);
+  assert.equal(beats[2].pauseAfterReason, 'reveal');
   assert.ok(beats[4].speedFactor<beats[0].speedFactor);
 });
 test('respect decimal points and wrapped terminology',()=>{
@@ -24,5 +25,14 @@ test('Adam B distinguishes lead-in, unexpected event and question',()=>{
   assert.equal(plan.profile,'expressive-science-storyteller-b');
   assert.deepEqual(plan.beats.map(beat=>beat.contour),['lead','hook','question']);
   assert.equal(plan.beats[1].pauseAfterMs,318);
+  assert.equal(plan.beats[1].pauseAfterReason,'suspense');
   assert.equal(plan.beats.map(beat=>beat.displayText).join(' '),text);
+});
+
+test('action hook gets energy and ordinary narration keeps short pauses', () => {
+  const {mode, beats} = directNarration('Thành phố bật thêm đèn. Dây dẫn bắt đầu nóng. Tóm lại, hãy so sánh cùng công suất.', value => value, direction);
+  assert.equal(mode, 'continuous');
+  assert.equal(beats[0].role, 'hook');
+  assert.ok(beats.slice(0, -1).every(beat => beat.pauseAfterMs >= 100 && beat.pauseAfterMs <= 250));
+  assert.equal(beats.at(-1).pauseAfterMs, 0);
 });

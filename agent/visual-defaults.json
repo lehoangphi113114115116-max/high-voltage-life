@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "toolDirector": {"manifest": "agent/tool-manifest.json", "plan": "tool-plan.json", "engine": "remotion"},
   "illustrationSystem": {"entrypoint": "src/illustration/index.ts", "guide": "docs/illustration-system.md", "example": "src/examples/ReusableIllustrationExample.tsx", "sf6Reference": "src/examples/sf6-v2/SF6BreakerScene.tsx"},
   "production": {
@@ -48,7 +48,7 @@
     "examples": {"sky": "natural blue", "vegetation": "natural green", "animals": "species-appropriate natural colors", "equipment": "documented real material colors", "electricalEffects": "physically appropriate to the phenomenon"}
   },
   "lighting": "natural-coherent-with-scene",
-  "motion": {"sentenceAligned": true, "fixedSceneCount": false, "objectAnimationRequired": true, "camera": ["pan", "zoom", "parallax", "dolly"], "transitions": "smooth-motivated-by-story", "maxUnmotivatedStillSeconds": 3},
+  "motion": {"sentenceAligned": true, "audioDriven": true, "fixedSceneCount": false, "objectAnimationRequired": true, "camera": ["pan", "zoom", "parallax", "dolly"], "transitions": "smooth-motivated-by-story", "maxUnmotivatedStillSeconds": 3},
   "text": {"allowed": ["karaoke", "essential-keywords", "essential-technical-labels"], "persistentHeadline": false, "paragraphs": false},
   "explanation": {"schematics": "only-when-needed", "formulas": "only-when-needed", "charts": "only-when-needed"},
   "sceneDetail": {

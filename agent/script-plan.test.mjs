@@ -38,6 +38,26 @@ test('validate story progression and preserve approved beats on the audio timeli
   assert.throws(() => build(words.slice(1)), /không khớp kịch bản/u);
 });
 
+test('picture cuts lead or trail speech without moving word timing', () => {
+  const beats = plan.beats.map(beat => beat.phase === 'result' ? {...beat, framing: 'wide', renderer: '2.5D'} : beat);
+  const words = beats.flatMap(beat => beat.narration.split(/\s+/u))
+    .map((text, i) => ({text, startMs: i * 150 + 100, endMs: i * 150 + 215}));
+  const durationInFrames = Math.ceil(words.at(-1).endMs * .03) + 11;
+  const context = {topic: research.topic, research, beats, durationInFrames};
+  const scenes = buildStoryboard(words, 30, defaults, context);
+  const original = buildStoryboard(words, 30, {...defaults, motion: {...defaults.motion, audioDriven: false}}, context);
+  assert.equal(scenes[0].pictureStartFrame, 0);
+  assert.equal(scenes[1].audioEdit, 'motion-continuity');
+  assert.equal(scenes[2].audioEdit, 'j-cut');
+  assert.ok(scenes[2].pictureStartFrame > scenes[2].startFrame);
+  assert.equal(scenes[5].audioEdit, 'l-cut');
+  assert.ok(scenes[5].pictureStartFrame < scenes[4].endFrame);
+  assert.deepEqual(scenes.map(({startFrame, endFrame}) => [startFrame, endFrame]),
+    original.map(({startFrame, endFrame}) => [startFrame, endFrame]));
+  assert.ok(scenes.slice(0, -1).every((scene, i) => scene.pictureEndFrame === scenes[i+1].pictureStartFrame));
+  assert.equal(scenes.at(-1).pictureEndFrame, durationInFrames);
+});
+
 test('script approval is tied to the reviewed document, plan and evidence', async t => {
   const runDir = await mkdtemp(join(tmpdir(), 'hvl-script-test-'));
   t.after(() => rm(runDir, {recursive: true, force: true}));

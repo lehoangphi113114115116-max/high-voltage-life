@@ -42,9 +42,12 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   const {shot, detail: direction} = scene.visualDirection;
   const {subject, framing, action, actionFrame, technicalCue, renderer} = shot;
   const layered = direction?.layeredMotion;
-  const age = Math.max(0, frame - scene.startFrame);
-  const move = motionProgress(age, 0, Math.max(1, scene.endFrame - scene.startFrame));
-  const land = action === 'land' ? motionProgress(age, 0, Math.min(fps, Math.max(1, scene.endFrame - scene.startFrame))) : 1;
+  const start = scene.pictureStartFrame ?? scene.startFrame;
+  const length = (scene.pictureEndFrame ?? scene.endFrame) - start;
+  const age = Math.max(0, frame - start);
+  const seconds = (scene.pictureStartFrame == null ? age : frame) / fps;
+  const move = scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24);
+  const land = action === 'land' ? motionProgress(age, 0, Math.min(fps, Math.max(1, length))) : 1;
   const opening = motionProgress(frame, actionFrame ?? scene.startFrame, (actionFrame ?? scene.startFrame) + .45 * fps);
   if (renderer === 'breaker-contact-3d') return <ContactCutaway opening={opening} cameraProgress={move} cameraSweep={direction?.cutawaySweep}/>;
   const useDepth = renderer ? renderer === 'parallax' : framing !== 'diagram';
@@ -52,7 +55,6 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   const diagram = framing === 'diagram';
   const danger = action === 'compare-paths';
   const sky = diagram ? '#e0eff0' : '#84c6eb';
-  const seconds = age / fps;
   const cloudOffset = (layer: number) => layered
     ? Math.sin(seconds * (.68 + layer * .24) + layer) * layered.cloudTravel * (.27 + layer * .14)
     : 0;
@@ -128,13 +130,14 @@ export const ScientificShots = ({scenes}: {scenes: ScientificScene[]}) => {
   const {fps} = useVideoConfig();
   // Hold the last shot across pauses and over the outgoing side of a transition.
   let index = 0;
-  while (index + 1 < scenes.length && scenes[index + 1].startFrame <= frame) index++;
+  while (index + 1 < scenes.length && (scenes[index + 1].pictureStartFrame ?? scenes[index + 1].startFrame) <= frame) index++;
   const scene = scenes[index];
   const previous = scenes[index - 1];
   const {transition} = scene.visualDirection.shot;
-  const duration = Math.min((scene.visualDirection.detail?.transitionSeconds ?? .35)*fps, (scene.endFrame - scene.startFrame)/3);
+  const start = scene.pictureStartFrame ?? scene.startFrame;
+  const duration = Math.min((scene.visualDirection.detail?.transitionSeconds ?? .35)*fps, ((scene.pictureEndFrame ?? scene.endFrame) - start)/3);
   const blend = previous && duration > 0 && (transition === 'cross-dissolve' || transition === 'directional-reveal')
-    ? motionProgress(frame, scene.startFrame, scene.startFrame + duration) : 1;
+    ? motionProgress(frame, start, start + duration) : 1;
   return <>
     {blend < 1 && <ShotArtwork scene={previous} frame={frame} fps={fps}/>}
     <AbsoluteFill style={{

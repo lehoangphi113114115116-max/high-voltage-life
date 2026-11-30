@@ -18,7 +18,7 @@ Auto Footage Director: `agent/footage/director.mjs`, hướng dẫn `docs/auto-f
 
 1. Nghiên cứu chủ đề rồi xác định vấn đề cốt lõi. Áp dụng [kể chuyện kỹ thuật bằng hình ảnh](docs/engineering-storytelling.md) theo tình huống → vận hành → bộc lộ vấn đề → nguyên nhân và hậu quả → giải pháp từng bước → kết quả → tiết lộ thuật ngữ. Hook mở bằng hành động trong ba giây đầu.
 2. Gửi toàn bộ lời thoại, storyboard dự kiến theo từng câu, camera, kỹ thuật dựng, âm thanh và checklist kỹ thuật. Dừng chờ người dùng duyệt phiên bản kịch bản trước mọi công việc sản xuất, kể cả TTS và ảnh storyboard. Yêu cầu sửa nội dung cần bản duyệt mới.
-3. Sau khi kịch bản được duyệt, dựng theo đúng bản đã chốt. Căn hình và karaoke theo WAV Adam B. Mặc định gửi ảnh đại diện từ composition của các cảnh chính để duyệt trước MP4. Người dùng có thể yêu cầu bỏ bước xem ảnh sau khi đã duyệt kịch bản.
+3. Sau khi kịch bản được duyệt, hoàn thiện một WAV Adam B liền mạch trước khi dựng. Lấy mốc câu và cụm từ từ WAV để căn chuyển động, camera, mô phỏng 3D và karaoke. Mặc định gửi ảnh đại diện từ composition của các cảnh chính để duyệt trước MP4. Người dùng có thể yêu cầu bỏ bước xem ảnh sau khi đã duyệt kịch bản.
 4. Quy tắc áp dụng cả composition riêng, đường dẫn render trực tiếp, Studio và CI. Với pipeline chuẩn dùng mã phiên bản theo [quy trình duyệt](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render). Với composition riêng, lưu bản kịch bản đã duyệt cùng storyboard và ảnh theo phiên bản. Xác nhận nội dung và các hành động trong composition khớp bản duyệt trước khi xuất.
 
 ## Phong cách mặc định cho mọi video mới
@@ -32,6 +32,8 @@ Bản “Sét đánh xuống biển” 02 là mẫu về mức chuyển động.
 Mẫu phong cách đã duyệt là preview điện gió V2 (`HVL-WIND-POWER-PREVIEW`). Giữ mật độ hình có chủ đích, điểm nhìn chính rõ, chuyển động độc lập theo lớp, camera bám đối tượng và chuyển cảnh ăn khớp hình hoặc hành động. Mỗi nhịp 1–2 giây nên có một diễn biến có ý nghĩa. Chọn bối cảnh, hành động và sơ đồ theo chủ đề mới.
 
 Thuyết minh khoa học dùng Adam B đã duyệt và hồ sơ `voice/config/narration-direction.json`. Đường diễn giọng theo vai trò nằm trong `voice/config/expressive-b.json`. Voice Director tự chọn nhịp câu mở, giới thiệu hiện tượng, giải thích, phát hiện và kết luận. Viết câu hỏi thật ngắn để mở ý và dành câu riêng cho phát hiện quan trọng để Voice Director có thể tạo khoảng nghỉ trước đó. Giữ từ điển phát âm, đối chiếu karaoke với WAV đã hoàn tất. VieNeu v3 Turbo không đọc chỉ thị cảm xúc riêng.
+
+Viết và đọc cả tập như một mạch kể. Dùng khoảng nghỉ tự nhiên khoảng 100–250 ms, ngắt lâu hơn ở điểm nhấn có chủ đích. Giữ một track thuyết minh xuyên các cảnh. Dời thời điểm chuyển cảnh và rút hoặc kéo chuyển động theo lời đang phát. Dùng J-Cut, L-Cut, nối chuyển động hoặc camera 3D phù hợp với ý kể. Kiểm tra waveform của WAV cuối trước khi xuất và sửa các đoạn phải chờ hình. Quy tắc áp dụng cả pipeline chuẩn và composition riêng. [Giọng đọc liền mạch và dựng theo âm thanh](docs/engineering-storytelling.md#giọng-đọc-liền-mạch-và-dựng-theo-âm-thanh)
 
 Ưu tiên kể chuyện bằng hoạt cảnh minh họa màu sắc có chiều sâu; footage chỉ dùng khi cần và có quyền sử dụng được xác minh. Cảnh vật dùng màu tự nhiên, đa dạng theo bối cảnh/vật liệu; màu thương hiệu chỉ dành cho nhận diện, nhãn kỹ thuật và karaoke. Hạn chế chữ, không giữ tiêu đề lớn xuyên suốt; chỉ hiện sơ đồ/công thức/đồ thị ở câu cần giải thích nguyên lý.
 

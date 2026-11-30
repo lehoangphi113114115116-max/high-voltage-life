@@ -3,20 +3,23 @@ import {BirdIllustration, TransmissionPole} from '../components/depth';
 import {colors, technicalFont} from '../theme';
 import {CurrentFlow} from '../components/technical';
 
-export type MotionScene = {id: string; text: string; mode: string; startFrame: number; endFrame: number; transition: string; camera: string};
+export type MotionScene = {id: string; text: string; mode: string; startFrame: number; endFrame: number;
+  pictureStartFrame?: number; pictureEndFrame?: number; transition: string; camera: string};
 const ease = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
 
 export const StoryMotion = ({scenes}: {scenes: MotionScene[]}) => {
   const frame = useCurrentFrame();
   return <AbsoluteFill>{scenes.map((scene, index) => {
-    if (frame < scene.startFrame - 15 || frame > scene.endFrame + 15) return null;
-    const age = frame - scene.startFrame;
-    const enter = index === 0 ? 1 : ease(frame, scene.startFrame - 12, scene.startFrame + 12);
-    const exit = index === scenes.length - 1 ? 1 : 1 - ease(frame, scene.endFrame - 12, scene.endFrame + 12);
+    const start = scene.pictureStartFrame ?? scene.startFrame;
+    const end = scene.pictureEndFrame ?? scene.endFrame;
+    if (frame < start - 15 || frame > end + 15) return null;
+    const age = frame - start;
+    const enter = index === 0 ? 1 : ease(frame, start - 12, start + 12);
+    const exit = index === scenes.length - 1 ? 1 : 1 - ease(frame, end - 12, end + 12);
     const depth = scene.mode === 'depth';
     const macro = scene.mode === 'wire-detail';
     const danger = scene.mode === 'danger';
-    const dolly = ease(age, 0, scene.endFrame - scene.startFrame);
+    const dolly = ease(age, 0, end - start);
     return <AbsoluteFill key={scene.id} style={{opacity: scene.transition === 'cross-dissolve' ? enter * exit : exit, clipPath: scene.transition === 'directional-reveal' ? `inset(0 ${(1-enter)*100}% 0 0)` : undefined, background: 'radial-gradient(ellipse at 55% 40%, #1b4261, #0a1626 72%)'}}>
       <svg width="1080" height="1500" viewBox="0 0 1080 1500" style={{position:'absolute', top: 140}}>
         <defs><linearGradient id={`wire-${index}`}><stop stopColor="#38617a"/><stop offset=".5" stopColor="#deefff"/><stop offset="1" stopColor="#38617a"/></linearGradient></defs>

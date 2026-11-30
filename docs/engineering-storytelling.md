@@ -14,6 +14,14 @@ HIGH VOLTAGE LIFE kết hợp Problem-Driven Engineering Storytelling, Problem�
 
 Mỗi câu thoại có một nhịp hình đi kèm. Ghi mốc thời gian dự kiến, lời thoại, hành động nhìn thấy được, camera, kiểu dựng và hiệu ứng âm thanh khi cần. Khi nói tới thiết bị mới, cho thiết bị xuất hiện và gắn vào đúng vị trí. Khi nói tới sự cố, nguyên nhân, giải pháp hoặc kết quả, cho hệ thống đổi trạng thái đúng câu. Căn mốc cuối, karaoke và hoạt cảnh theo WAV Adam B sau khi kịch bản được duyệt. Giữ giọng nam TP.HCM đã chọn, khoảng nghỉ theo cụm ý, năng lượng ở hook, tương phản ở đoạn phát hiện và nhịp rõ ở đoạn giải thích. Tốc độ cơ sở Adam vẫn dùng cấu hình đã duyệt.
 
+## Giọng đọc liền mạch và dựng theo âm thanh
+
+- **Viết cho một mạch kể.** Nối các câu bằng ý nghĩa và hành động. Dùng giọng nam TP.HCM Adam B theo phong cách Science Storyteller, giữ tốc độ đã duyệt nhanh hơn 15% so với tốc độ gốc của kênh. Hook mạnh và dứt khoát. Giữ cao độ linh hoạt, nhấn từ khóa và đọc rõ ở đoạn kỹ thuật.
+- **Hoàn thiện một WAV trước khi dựng.** Các nhịp nội bộ của TTS phục vụ ngữ nghĩa và diễn giọng. Ghép và xử lý thành một track cho toàn bộ tập, để lời đọc có thể nối xuyên qua nhiều cảnh. Nghỉ khoảng 100–250 ms giữa các ý. Dành khoảng dài hơn cho cú hé lộ hoặc cao trào có chủ đích.
+- **Dùng WAV cuối làm timeline chính.** Lấy mốc từng câu và từng cụm từ để căn hành động, phụ đề, camera, hiệu ứng và mô phỏng 3D. Mốc dự kiến trong bản duyệt chỉ để lên kế hoạch. Sau khi ghi giọng, đặt lại độ dài cảnh theo lời đọc. Khi có mục tiêu thời lượng cứng, rà kịch bản trước khâu duyệt nếu thiếu hoặc dư lời. Tránh đệm im lặng để lấp thời lượng.
+- **Chuyển hình ngay trong khi kể.** Dùng J-Cut để ý kế tiếp được nghe trước khi thấy cảnh mới. Dùng L-Cut để lời còn tiếp khi hình đã chuyển. Dùng chuyển cảnh liền mạch, nối hướng chuyển động hoặc chuyển góc bằng camera 3D khi người xem cần theo dõi cùng một vật thể. Tất cả chỉ đổi nhịp hình, track thuyết minh giữ một mạch.
+- **Kiểm tra trước khi xuất.** Xem waveform riêng của giọng đọc và nghe quanh các mốc đổi cảnh, đặc biệt phần trước/sau mô phỏng 3D. Dùng `node agent/narration-timing.mjs <voice.wav> [voice.report.json]` với composition riêng. Báo cáo gắn dấu các khoảng thường vượt 250 ms và chặn khoảng thường vượt 350 ms. Rút bỏ phần im lặng do chờ hình, dời chuyển cảnh, rồi căn lại timestamp nếu WAV thay đổi. Chỉ giữ khoảng dài khi có tác dụng kể chuyện rõ ràng.
+
 ## Dựng hình và kiểm chứng
 
 - Remotion là engine chính. Mặc định dọc 9:16, 1080 × 1920, 30 FPS, khoảng 90 giây tùy độ phức tạp, cho TikTok, Facebook Reels và YouTube Shorts.

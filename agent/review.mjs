@@ -15,16 +15,18 @@ export function reviewFrame(project, scene) {
   const shot = scene.visualDirection?.shot;
   const overlay = project.footage?.clips.find(item => item.sceneId === scene.id)
     ?? project.formulas?.find(item => item.sceneId === scene.id);
+  const area = {startFrame: scene.pictureStartFrame ?? scene.startFrame, endFrame: scene.pictureEndFrame ?? scene.endFrame};
   const frame = overlay ? middle(overlay) : shot?.actionFrame == null
-    ? middle(scene) : Math.max(middle(scene), shot.actionFrame + Math.ceil(.45 * project.fps));
+    ? middle(area) : Math.max(middle(area), shot.actionFrame + Math.ceil(.45 * project.fps));
   // Preserve the intended shot even if rounded sentence boundaries share a frame.
   const next = project.scenes[project.scenes.indexOf(scene) + 1];
-  const last = Math.min(scene.endFrame - 1, (next?.startFrame ?? project.durationInFrames) - 1);
-  return Math.max(scene.startFrame, Math.min(last, frame, project.durationInFrames - 1));
+  const last = Math.min(area.endFrame - 1, (next?.pictureStartFrame ?? next?.startFrame ?? project.durationInFrames) - 1);
+  return Math.max(area.startFrame, Math.min(last, frame, project.durationInFrames - 1));
 }
 
 const framing = {wide: 'toàn cảnh', detail: 'cận cảnh', diagram: 'góc nhìn sơ đồ'};
 const transitions = {none: 'mở cảnh', 'match-cut': 'cắt nối cùng điểm nhìn', 'directional-reveal': 'hé lộ theo hướng', 'cross-dissolve': 'chuyển mờ'};
+const audioEdits = {'j-cut': 'J-Cut', 'l-cut': 'L-Cut', 'motion-continuity': 'nối chuyển động'};
 const cameras = {'parallax-dolly': 'tiến máy theo lớp', 'macro-track': 'bám chi tiết', 'diagram-push': 'tiến vào sơ đồ'};
 const actions = {land: 'chim đáp xuống', perch: 'chim đậu, nền chuyển động', 'compare-paths': 'so sánh đường dẫn',
   'open-contacts': 'tiếp điểm tách', 'relay-signal': 'tín hiệu rơ le chạy trên sơ đồ', 'trace-energy': 'vệt năng lượng chạy dọc dây',
@@ -38,10 +40,10 @@ export function reviewDocument(project, frames) {
     const footage = project.footage.clips.filter(clip => clip.sceneId === scene.id);
     const visuals = [type, framing[shot?.framing], shot?.technicalCue ? 'sơ đồ điện thế' : null].filter(Boolean).join(' · ');
     const motion = [
-      actions[shot?.action], cameras[scene.camera], transitions[shot?.transition ?? scene.transition],
+      actions[shot?.action], cameras[scene.camera], transitions[shot?.transition ?? scene.transition], audioEdits[scene.audioEdit],
     ].filter(Boolean).join(' · ');
     return [
-      `## Cảnh ${i + 1} · ${timestamp(scene.startFrame, project.fps)}–${timestamp(scene.endFrame, project.fps)} giây`,
+      `## Cảnh ${i + 1} · ${timestamp(scene.pictureStartFrame ?? scene.startFrame, project.fps)}–${timestamp(scene.pictureEndFrame ?? scene.endFrame, project.fps)} giây`,
       `**Mục đích.** ${scene.purpose ?? scene.text}`,
       `**Lời thoại.** ${scene.text}`,
       ...(scene.scriptBeat ? [
@@ -62,6 +64,7 @@ export function reviewDocument(project, frames) {
     `# ${project.topic}`,
     `Phong cách **${project.visualDefaults.styleName}** · ${project.width} × ${project.height} · ${timestamp(project.durationInFrames, project.fps)} giây`,
     `**Hook.** ${project.hook}`,
+    ...(project.narrationTiming?.pacing ? ['**Nhịp lời.** Xem [kiểm tra waveform](voice-pacing.json) và nghe WAV cuối trước khi xuất.'] : []),
     ...sections,
     '## Nguồn kỹ thuật',
     ...project.research.sources.map(source => `- [${source.title}](${source.url})`),

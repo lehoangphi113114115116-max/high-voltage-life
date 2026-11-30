@@ -1,12 +1,14 @@
 {
   "profile": "expressive-science-storyteller-b",
+  "mode": "continuous",
+  "ordinaryPauseMs": [100, 250],
   "roles": {
     "intro": {"contour": "lead", "speedFactor": 1.02, "pauseAfterMs": 115},
-    "hook": {"contour": "hook", "speedFactor": 1.02, "pauseAfterMs": 318},
+    "hook": {"contour": "hook", "speedFactor": 1.02, "pauseAfterMs": 165},
     "question": {"contour": "question", "speedFactor": 0.99, "pauseAfterMs": 183},
     "phenomenon": {"contour": "principle", "speedFactor": 0.99, "pauseAfterMs": 167},
     "discovery": {"contour": "discovery", "speedFactor": 0.985, "pauseBeforeMs": 450, "pauseAfterMs": 139},
     "explanation": {"contour": "explanation", "speedFactor": 1.005, "pauseAfterMs": 155},
-    "conclusion": {"contour": "conclusion", "speedFactor": 0.995, "pauseBeforeMs": 260, "pauseAfterMs": 180}
+    "conclusion": {"contour": "conclusion", "speedFactor": 0.995, "pauseBeforeMs": 190, "pauseAfterMs": 180}
   }
 }

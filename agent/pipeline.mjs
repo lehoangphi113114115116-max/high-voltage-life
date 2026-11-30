@@ -10,6 +10,7 @@ import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
 import {selectAgentSkills} from './skill-router.mjs';
 import {buildStoryboard} from './storyboard.mjs';
+import {alignNarration, analyzeNarration} from './narration-timing.mjs';
 import {directFormulas} from './formula-director.mjs';
 import {directFootage} from './footage/director.mjs';
 import {autonomousFootageLayout} from './footage/layout.mjs';
@@ -65,47 +66,6 @@ const classify = (input) => {
   return profiles.find((profile) => profile.words.some((word) => normalized.includes(word))) ?? {
     id: 'other-electrical', audience: 'người học kỹ thuật điện', depth: 'tổng quan có kiểm chứng', visual: 'animated-2d-schematic',
   };
-};
-
-const probeDuration = (path) => Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', path], {capture: true}).trim());
-
-const speechIntervals = (audioPath, duration) => {
-  const result = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audioPath, '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-'], {cwd: root, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
-  const log = `${result.stdout ?? ''}\n${result.stderr ?? ''}`;
-  const starts = [...log.matchAll(/silence_start: ([0-9.]+)/g)].map((match) => Number(match[1]));
-  const ends = [...log.matchAll(/silence_end: ([0-9.]+)/g)].map((match) => Number(match[1]));
-  const silences = starts.map((start, index) => ({start, end: ends[index] ?? duration}));
-  const intervals = [];
-  let cursor = 0;
-  for (const silence of silences) {
-    if (silence.start > cursor) intervals.push({start: cursor, end: silence.start});
-    cursor = Math.max(cursor, silence.end);
-  }
-  if (cursor < duration) intervals.push({start: cursor, end: duration});
-  return intervals.length ? intervals : [{start: 0, end: duration}];
-};
-
-const buildKaraoke = (text, intervals, duration) => {
-  const words = text.split(/\s+/u).filter(Boolean);
-  const activeDuration = intervals.reduce((sum, item) => sum + item.end - item.start, 0);
-  const weights = words.map((word) => Math.max(1, word.replace(/[^\p{L}\p{N}]/gu, '').length) + (/[.!?]$/u.test(word) ? 4 : /[,;:]$/u.test(word) ? 2 : 0));
-  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
-  const activeToWall = (activeSecond, startOfWord = false) => {
-    let remaining = activeSecond;
-    for (const interval of intervals) {
-      const length = interval.end - interval.start;
-      if (remaining < length || (!startOfWord && remaining === length)) return interval.start + remaining;
-      remaining -= length;
-    }
-    return duration;
-  };
-  let weightCursor = 0;
-  return words.map((word, index) => {
-    const startActive = (weightCursor / totalWeight) * activeDuration;
-    weightCursor += weights[index];
-    const endActive = (weightCursor / totalWeight) * activeDuration;
-    return {text: word, startMs: Math.round(activeToWall(startActive, true) * 1000), endMs: Math.round(activeToWall(endActive) * 1000)};
-  });
 };
 
 const qcVideo = (videoPath, expectedFrames) => {
@@ -174,12 +134,16 @@ function remotionArgs(project, runDir) {
 }
 
 async function renderProject(project, runDir) {
+  if (project.narrationTiming?.mode === 'continuous') {
+    const {pacing} = analyzeNarration(resolve(root, 'public', project.audioPath), project.narrationTiming.beats);
+    if (pacing.status === 'revise') throw new Error('Kiểm tra waveform trước khi xuất thất bại. Sửa WAV và gửi bản duyệt mới.');
+  }
   const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
   const [entry, id, ...options] = remotionArgs(project, runDir);
   run('node_modules/.bin/remotion', ['render', entry, id, output, ...options,
     '--codec=h264', '--jpeg-quality=95', '--crf=18', '--concurrency=1']);
   const qc = qcVideo(output, project.durationInFrames);
-  const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, karaokeWords: project.karaoke.length, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
+  const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, karaokeWords: project.karaoke.length, narrationPacing: project.narrationTiming?.pacing, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
   await writeFile(resolve(runDir, 'qc.json'), `${JSON.stringify(report, null, 2)}\n`);
   if (process.env.HVL_DRIVE_ENABLED === '1') {
     try { console.log(JSON.stringify({delivery: await uploadVideo(output)})); }
@@ -246,19 +210,15 @@ await writeFile(narrationPath, `${narration}\n`, 'utf8');
 run('node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling']);
 run('.venv-tts/bin/python', ['voice/python/synthesize_vieneu.py', manifestPath, audioPath]);
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-const audioDuration = probeDuration(audioPath);
 const {fps, width, height} = production;
-const durationInFrames = Math.ceil((audioDuration + 0.35) * fps);
 const voiceReport = JSON.parse(await readFile(resolve(runDir, 'voice.report.json'), 'utf8'));
-const intervals = speechIntervals(audioPath, audioDuration);
-const beats = voiceReport.narration?.beats;
-const karaoke = beats?.length ? beats.flatMap(beat => {
-  const start = beat.startMs / 1000;
-  const end = Math.min(audioDuration, beat.endMs / 1000);
-  const speech = intervals.map(part => ({start: Math.max(start, part.start), end: Math.min(end, part.end)}))
-    .filter(part => part.end > part.start);
-  return buildKaraoke(beat.displayText, speech.length ? speech : [{start, end}], end);
-}) : buildKaraoke(manifest.displayText, intervals, audioDuration);
+const beats = voiceReport.narration?.beats ?? [];
+const {duration: audioDuration, active, pacing} = analyzeNarration(audioPath, beats);
+await writeFile(resolve(runDir, 'voice-pacing.json'), JSON.stringify(pacing, null, 2) + '\n');
+if (pacing.status === 'revise') throw new Error('Nhịp lời có khoảng lặng bất thường. Kiểm tra voice-pacing.json và sửa WAV trước khi dựng hình.');
+const durationInFrames = Math.ceil((audioDuration + 0.35) * fps);
+const alignment = alignNarration(manifest.displayText, beats, {duration: audioDuration, active});
+const {karaoke} = alignment;
 await copyFile(audioPath, resolve(publicDir, 'voice.wav'));
 
 const project = {
@@ -279,20 +239,31 @@ const project = {
   height,
   durationInFrames,
   audioDurationMs: Math.round(audioDuration * 1000),
-  narrationTiming: {profile:voiceReport.narration?.profile, alignment:"estimated-words-on-final-wav", beats:beats??[]},
+  narrationTiming: {
+    profile: voiceReport.narration?.profile, mode: voiceReport.narration?.mode,
+    alignment: 'estimated-words-on-final-wav',
+    beats: alignment.beats,
+    pacing,
+  },
   scriptApproval: {draft: basename(scriptDir), revision},
-  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research, hook, beats: plan.beats}),
+  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research, hook, beats: plan.beats, durationInFrames}),
   karaoke,
 };
+// Keep scene overlays in the overlap between the spoken cue and the picture.
+const overlayScenes = project.scenes.map(scene => ({
+  ...scene,
+  startFrame: Math.max(scene.startFrame, scene.pictureStartFrame ?? scene.startFrame),
+  endFrame: Math.min(scene.endFrame, scene.pictureEndFrame ?? scene.endFrame),
+}));
 const insetLayout = autonomousFootageLayout(project.headline, false, project.scenes.some(scene => scene.visualDirection?.shot));
-project.formulas = insetLayout ? directFormulas({scenes:project.scenes,words:karaoke,research,fps,policy:visualDefaults.formulaDirector}) : [];
+project.formulas = insetLayout ? directFormulas({scenes:overlayScenes,words:karaoke,research,fps,policy:visualDefaults.formulaDirector}) : [];
 const formulaScenes = new Set(project.formulas.map(card=>card.sceneId));
 const mediaPolicy = visualDefaults.footageDirector;
 project.footage = mediaPolicy?.enabled === false
   ? {version:1,clips:[],decisions:[],requiresEditorialReview:false}
   : await directFootage({
     topic,fps,root,layout:insetLayout,
-    scenes:project.scenes.map(scene=>({...scene,formula:formulaScenes.has(scene.id)})),
+    scenes:overlayScenes.map(scene=>({...scene,formula:formulaScenes.has(scene.id)})),
     policy:{mediaKinds:mediaPolicy?.mediaKinds??['video'],maxClips:mediaPolicy?.maxClips??2,maxSeconds:mediaPolicy?.maxSecondsPerClip??5},
   });
 project.toolPlan = await directTools({root,project,manifest:toolManifest});

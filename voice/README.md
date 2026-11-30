@@ -49,16 +49,20 @@ npm run voice:synthesize-local -- \
 Weights chính thức được cache trong `voice/models/`. Policy Cloud phải cho phép các miền Hugging Face trước lần chạy đầu tiên. Cấu hình giọng và sampling nằm tại `voice/config/local-vieneu.json`.
 ## Voice Director cho video mới
 
-Pipeline mặc định dùng `--science-storytelling` để đọc cấu hình Adam B đã duyệt.
+Pipeline mặc định dùng `--science-storytelling` để đọc cấu hình Adam B đã duyệt và hoàn thiện một WAV liền mạch cho cả tập.
 `config/narration-direction.json` nhận diện nhịp dẫn, cú bất ngờ, câu hỏi, giải thích, phát hiện và kết luận. Bộ lập kế hoạch giữ văn bản phụ đề, rồi áp dụng từ điển phát âm cho lời đưa vào máy đọc.
 
 VieNeu v3 Turbo cung cấp waveform của preset Adam. Phần diễn giọng dùng
 `config/expressive-b.json` và `python/expressive_prosody.py`. Mỗi nhịp có đường
 cao độ, cường độ và trường độ riêng theo vai trò, xây trên cao độ hữu thanh
-của bản đọc. `atempo` giữ tốc độ đã chốt theo vai trò. Khoảng nghỉ giữa các
-nhịp tính riêng bằng mili giây. Hậu kỳ dùng bộ xử lý cục bộ `praat-parselmouth`
+của bản đọc. `atempo` giữ tốc độ đã chốt theo vai trò. Với chế độ `continuous`,
+phần yên ở hai mép của âm đã tính vào khoảng nghỉ 100–250 ms của mạch kể.
+Khoảng dài hơn được đánh dấu theo ngữ nghĩa cho cú hé lộ hoặc hồi hộp.
+Hậu kỳ dùng bộ xử lý cục bộ `praat-parselmouth`
 đã ghim trong `requirements-cpu.txt`.
 
 Mốc đầu và cuối câu được ghi từ số mẫu âm sau xử lý. Pipeline dùng các mốc
-đó và vùng có tiếng trong WAV cuối để ước lượng timestamp từng từ cho karaoke
-và storyboard. Manifest cũ vẫn được đọc bằng chế độ đã ghi trong manifest.
+đó và vùng có tiếng trong WAV cuối để ước lượng timestamp từng từ và cụm từ
+cho karaoke và storyboard. Kiểm tra điểm nhấn cần chính xác theo từ bằng cách
+nghe WAV và xác nhận trên waveform. `voice-pacing.json` báo khoảng nghỉ đo
+được và các đoạn cần nghe lại trước khi xuất. Manifest cũ vẫn dùng chế độ đã ghi.

@@ -1,5 +1,35 @@
 import {chooseSceneRenderer, planSceneDetail} from './visual-director.mjs';
 
+function connectPictureToSpeech(scenes, fps, durationInFrames) {
+  const overlap = Math.max(1, Math.round(.16 * fps));
+  for (const [index, scene] of scenes.entries()) {
+    const previous = scenes[index - 1];
+    const shot = scene.visualDirection?.shot;
+    let cut = scene.startFrame;
+    let audioEdit = 'aligned';
+    if (!previous) {
+      cut = 0;
+    } else if (shot?.transition === 'match-cut') {
+      audioEdit = 'motion-continuity';
+    } else if (scene.scriptBeat.phase === 'result' && previous.endFrame - overlap > previous.pictureStartFrame) {
+      cut = previous.endFrame - overlap;
+      audioEdit = 'l-cut';
+    } else {
+      const lead = Math.min(scene.startFrame + overlap, shot?.actionFrame ?? Infinity, scene.endFrame - 1);
+      if (lead > cut) {
+        cut = lead;
+        audioEdit = 'j-cut';
+      }
+    }
+    scene.pictureStartFrame = Math.max(cut, previous ? previous.pictureStartFrame + 1 : 0);
+    scene.audioEdit = audioEdit;
+    if (previous) previous.pictureEndFrame = scene.pictureStartFrame;
+  }
+  const last = scenes.at(-1);
+  if (last) last.pictureEndFrame = durationInFrames ?? last.endFrame;
+  return scenes;
+}
+
 // New episodes follow the approved beats. Legacy callers still segment their timed narration.
 export const buildStoryboard = (words, fps = 30, visualDefaults = null, context = {}) => {
   const groups = [];
@@ -39,7 +69,7 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
   }
   let wordOffset = 0;
   let previousShot;
-  return groups.map((group, index) => {
+  const scenes = groups.map((group, index) => {
     const beat = context.beats?.[index];
     const text = group.map((word) => word.text).join(' ');
     const mode = /nguy hiểm|khác điện thế|nối đất/iu.test(text) ? 'danger'
@@ -67,14 +97,15 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
       : chooseSceneRenderer({shot: shotLayout, text: beat ? `${text} ${beat.visual}` : text, policy: rendererPolicy});
     const detail = planSceneDetail({text: beat ? context.topic ?? '' : text, renderer, policy: visualDefaults?.sceneDetail});
     const sameView = previousShot?.framing === framing && (!detail ||
-      (previousShot.subject === subject && previousShot.setting === detail.setting));
+      (previousShot.subject === subject && previousShot.setting === detail.setting))
+      && (!visualDefaults?.motion?.audioDriven || previousShot.renderer === renderer);
     const transition = !previousShot ? 'none' : sameView ? 'match-cut'
       : framing === 'diagram' && previousShot.framing !== framing ? 'directional-reveal' : 'cross-dissolve';
     const cue = group.find(word => /^(mở|tách)[,.;]?$/iu.test(word.text));
     const shot = {...shotLayout, transition,
       actionFrame: breaker && cue ? Math.round(cue.startMs * fps / 1000) : undefined,
       technicalCue: subject !== 'abstract' && framing === 'diagram' && comparison && !breaker && !relay ? 'potential' : null};
-    previousShot = {...shotLayout, setting: detail?.setting};
+    previousShot = {...shotLayout, renderer, setting: detail?.setting};
     return {id: `sentence-${index}`, text, mode,
       ...(beat ? {scriptBeat: beat} : context.hook && index === 0 ? {purpose: 'Mở bằng câu hỏi chính của video.'} : {}),
       startFrame: Math.round(group[0].startMs * fps / 1000),
@@ -111,4 +142,6 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
       }} : {}),
     };
   });
+  return context.beats && visualDefaults?.motion?.audioDriven
+    ? connectPictureToSpeech(scenes, fps, context.durationInFrames) : scenes;
 };
