@@ -60,3 +60,14 @@ test('engine has a distinct contour for each story role in the production profil
   assert.equal(beats[4].pauseAfterReason,'climax');
   assert.ok(Object.values(direction.roles).every(({contour})=>expressive.curves[contour]));
 });
+
+
+test('the fixed closing uses a friendly delivery without changing its wording', async () => {
+  const {default: story} = await import('../../agent/video/story-policy.json',{with:{type:'json'}});
+  const introduction='Bạn lắp hai cánh. Vì vậy, tải thay đổi.';
+  const {beats} = directNarration(`${introduction} ${story.cta.narration}`,text=>text,direction);
+  assert.equal(beats.at(-2).role,'conclusion');
+  assert.equal(beats.at(-1).role,'cta');
+  assert.equal(beats.at(-1).displayText,story.cta.narration);
+  assert.equal(beats.at(-1).pauseAfterMs,0);
+});

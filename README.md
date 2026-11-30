@@ -91,7 +91,7 @@ Auto Footage Director đã nối vào pipeline: tự tìm footage Commons có li
 
 Phương pháp dựng hình dùng chung tại `src/illustration/index.ts`: components, style token, motion và transition. Xem [hướng dẫn tái sử dụng](docs/illustration-system.md); mẫu SF6 Remotion V2 của người dùng giữ riêng trong `src/examples/sf6-v2`, ví dụ tổng quát trong `src/examples/ReusableIllustrationExample.tsx`.
 
-Phong cách mặc định là **Colorful Technical Animation** với Remotion, giọng Adam và karaoke. Agent chọn hình 2D, 2.5D, 3D, footage có quyền sử dụng và công thức theo nội dung.
+Mỗi tập mới dùng **Chained Problem–Solution Storytelling** và **Colorful Technical Animation** theo [MASTER PROMPT](MASTER_PROMPT.md). Agent kết hợp Remotion, ít nhất một cảnh Three.js 3D có căn cứ, giọng Adam B và karaoke. Sau kết luận, CTA cố định chạy trên bối cảnh đang chuyển động.
 
 Bắt đầu từ chủ đề để tạo gói duyệt:
 

@@ -96,6 +96,9 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
     const rendererPolicy = beat && beat.renderer !== '3D' ? {breakerContact3D: false} : visualDefaults?.sceneRenderers;
     const renderer = beat?.renderer === '2D' ? 'svg' : subject === 'abstract' ? 'parallax'
       : chooseSceneRenderer({shot: shotLayout, text: beat ? `${text} ${beat.visual}` : text, policy: rendererPolicy});
+    if (context.requireThree && beat?.renderer === '3D' && renderer !== 'breaker-contact-3d') {
+      throw new Error(`Cảnh 3D ${index + 1} cần composition Three.js theo kịch bản: ${beat.visual}`);
+    }
     const detail = planSceneDetail({text: beat ? context.topic ?? '' : text, renderer, policy: visualDefaults?.sceneDetail});
     const sameView = previousShot?.framing === framing && (!detail ||
       (previousShot.subject === subject && previousShot.setting === detail.setting))

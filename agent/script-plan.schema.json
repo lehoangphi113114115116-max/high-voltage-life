@@ -47,7 +47,7 @@
         "additionalProperties": false,
         "required": ["phase", "seconds", "narration", "visual", "framing", "camera", "sound", "renderer", "claims", "motion"],
         "properties": {
-          "phase": {"type": "string", "enum": ["setup", "operation", "problem", "cause", "solution", "result", "technical-reveal"]},
+          "phase": {"type": "string", "enum": ["setup", "operation", "problem", "cause", "solution", "result", "technical-reveal", "cta"]},
           "seconds": {"type": "number"},
           "narration": {"type": "string"},
           "visual": {"type": "string"},

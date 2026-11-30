@@ -7,6 +7,7 @@ import {StoryMotion, type MotionScene} from './StoryMotion';
 import {FormulaLayer} from '../formula/FormulaLayer';
 import {FootageLayer, type FootagePlan} from '../footage/FootageLayer';
 import {ScientificShots, type ScientificScene} from './ScientificShots';
+import {ClosingCta, type ClosingCtaTiming} from './ClosingCta';
 
 type KaraokeWord = {text: string; startMs: number; endMs: number};
 type ExplainerProject = {
@@ -20,6 +21,7 @@ type ExplainerProject = {
   height: number;
   scenes: (MotionScene & {visualDirection?: ScientificScene['visualDirection']})[];
   karaoke: KaraokeWord[];
+  cta?: ClosingCtaTiming;
   footage?: FootagePlan;
   formulas?: Parameters<typeof FormulaLayer>[0]['formulas'];
 };
@@ -126,7 +128,7 @@ export const AutonomousExplainer = ({motionPreview = false, project = videoData}
         {danger ? 'NGUY HIỂM: CHẠM HAI ĐIỆN THẾ KHÁC NHAU' : 'HAI CHÂN GẦN NHƯ CÙNG ĐIỆN THẾ'}
       </div> : null}
       <Karaoke words={project.karaoke} />
-      <Watermark />
+      {project.cta && frame >= project.cta.startFrame ? <ClosingCta timing={project.cta}/> : <Watermark />}
       {!motionPreview && <>
         <FootageLayer plan={project.footage}/>
         <FormulaLayer formulas={project.formulas}/>

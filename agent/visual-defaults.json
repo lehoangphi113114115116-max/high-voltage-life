@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "toolDirector": {"manifest": "agent/tool-manifest.json", "plan": "tool-plan.json", "engine": "remotion"},
   "illustrationSystem": {"entrypoint": "src/illustration/index.ts", "guide": "docs/illustration-system.md", "example": "src/examples/ReusableIllustrationExample.tsx", "sf6Reference": "src/examples/sf6-v2/SF6BreakerScene.tsx"},
   "production": {
@@ -20,7 +20,7 @@
   "primaryVisuals": "reusable-SVG-and-code-illustration",
   "footageDirector": {"enabled": true, "entrypoint": "agent/footage/director.mjs", "component": "src/footage/FootageLayer.tsx", "provider": "wikimedia-commons", "safeLayoutRequired": true, "fallback": "SVG", "maxClips": 2, "maxSecondsPerClip": 5, "mediaKinds": ["video", "image"]},
   "formulaDirector": {"enabled": true, "maxCards": 2, "maxSeconds": 4.8, "renderer": "SVG", "requiresResearch": true},
-  "componentArchitecture": {"stack": ["Remotion", "React", "SVG"], "independentObjects": true, "flattenEntireSceneToStaticImage": false, "reuseExistingFirst": true, "buildOnlyMissingComponents": true},
+  "componentArchitecture": {"stack": ["Remotion", "React", "SVG", "Three.js"], "independentObjects": true, "flattenEntireSceneToStaticImage": false, "reuseExistingFirst": true, "buildOnlyMissingComponents": true},
   "actionDirection": {"selection": "choose-only-actions-relevant-to-narration-and-physical-state", "examples": {"bird": ["fly", "flap-wings", "land", "perch"], "cloud": ["drift"], "smoke": ["rise-and-dissipate-only-where-physically-appropriate"], "equipment": ["change-operating-state-with-technical-evidence"], "energizedWire": ["continuous-energy-particles"]}, "cameraMotionAloneIsInsufficient": true},
   "depthDirection": {"layers": ["background", "midground", "foreground"], "perspective": "coherent", "parallax": "layer-dependent", "camera": "smooth-pan-or-zoom-motivated-by-story"},
   "scenePacing": "few-focused-scenes-with-motivated-transitions",
@@ -65,7 +65,7 @@
     }
   },
   "sceneRenderers": {"breakerContact3D": true},
-  "dimensions": {"default": "2.5D-illustration", "principles": "animated-2D", "3D": "only-when-spatial-understanding-requires-it"},
+  "dimensions": {"default": "2.5D-illustration", "principles": "animated-2D", "3D": "at-least-one-evidence-backed-spatial-simulation"},
   "footage": {"selection": "supplement-only-when-topic-needs-real-footage", "use": "short-relevant-consistent-clips", "requireVerifiedRights": true, "requiredMetadata": ["sourceUrl", "creator", "license", "licenseUrl", "attribution", "rightsVerified"], "missingRightsFallback": "reuse-original-animation", "paidAcquisitionAllowed": false},
   "synchronization": ["narration", "objects", "camera", "transitions", "footage", "formulas", "labels", "karaoke"],
   "accuracy": {"requireTechnicalEvidence": true, "inventEquipmentInternals": false},

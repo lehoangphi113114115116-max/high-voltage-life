@@ -17,6 +17,9 @@ export function reviewFrame(project, scene) {
   const overlay = project.footage?.clips.find(item => item.sceneId === scene.id)
     ?? project.formulas?.find(item => item.sceneId === scene.id);
   const area = {startFrame: scene.pictureStartFrame ?? scene.startFrame, endFrame: scene.pictureEndFrame ?? scene.endFrame};
+  if (project.cta && scene === project.scenes.at(-1)) {
+    area.endFrame = Math.max(area.startFrame + 1, Math.min(area.endFrame, project.cta.startFrame));
+  }
   const frame = overlay ? middle(overlay) : shot?.actionFrame == null
     ? middle(area) : Math.max(middle(area), shot.actionFrame + Math.ceil(.45 * project.fps));
   // Preserve the intended shot even if rounded sentence boundaries share a frame.
@@ -69,6 +72,11 @@ export function reviewDocument(project, frames) {
     `**Hook.** ${project.hook}`,
     ...(project.narrationTiming?.pacing ? ['**Nhịp lời.** Xem [kiểm tra waveform](voice-pacing.json) và nghe WAV cuối trước khi xuất.'] : []),
     ...sections,
+    ...(project.cta ? [
+      '## CTA trên cảnh kết',
+      `Bình luận · ${timestamp(project.cta.commentFrame, project.fps)} giây. Follow · ${timestamp(project.cta.followFrame, project.fps)} giây.`,
+      `![CTA trên bối cảnh đang chuyển động](${frames.at(-1)})`,
+    ] : []),
     ...(project.scenes.some(scene => scene.motionCues?.length) ? ['## Kiểm tra chuyển động trước khi xuất',
       '- [ ] Phát thử quanh các mốc hình và nghe lời. Kiểm tra cả câu dài và các khung đầu, cuối cảnh.',
       '- [ ] Rà ảnh tĩnh toàn màn hình khoảng một giây, chuyển động trùng lặp và cảnh 3D thiếu thay đổi góc nhìn hoặc chiều sâu.',
@@ -100,6 +108,11 @@ export async function prepareReview({root, runDir, project, still}) {
   const frames = project.scenes.map((_, index) => frameName(index));
   for (const [index, scene] of project.scenes.entries()) {
     still(resolve(runDir, frames[index]), reviewFrame(project, scene));
+  }
+  if (project.cta) {
+    const file = 'frames/cta.png';
+    frames.push(file);
+    still(resolve(runDir, file), Math.min(project.cta.endFrame-1, project.cta.followFrame + Math.ceil(.28*project.fps)));
   }
   const document = resolve(runDir, reviewNames.document);
   await writeFile(document, reviewDocument(project, frames));

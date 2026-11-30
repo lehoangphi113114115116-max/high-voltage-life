@@ -22,6 +22,7 @@
     "explanation": {"contour": "explanation", "speedFactor": 0.995, "pauseAfterMs": 275},
     "solution": {"contour": "solution", "speedFactor": 1.005, "pauseAfterMs": 280},
     "result": {"contour": "result", "speedFactor": 0.99, "pauseAfterMs": 445},
-    "conclusion": {"contour": "conclusion", "speedFactor": 0.995, "pauseAfterMs": 325}
+    "conclusion": {"contour": "conclusion", "speedFactor": 0.995, "pauseAfterMs": 325},
+    "cta": {"contour": "lead", "speedFactor": 0.985, "pauseAfterMs": 300}
   }
 }

@@ -1,0 +1,12 @@
+{
+  "id": "chained-problem-solution-v1",
+  "masterPrompt": "MASTER_PROMPT.md",
+  "creationSkill": "agent/video/SKILL.md",
+  "cta": {
+    "narration": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+    "channel": "HIGH VOLTAGE LIFE",
+    "commentCue": "comment",
+    "followCue": "1 follow",
+    "estimatedSeconds": 5.4
+  }
+}

@@ -10,6 +10,7 @@ import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
 import {selectAgentSkills} from './skill-router.mjs';
 import {buildStoryboard} from './storyboard.mjs';
+import {splitClosing} from './video/closing.mjs';
 import {alignNarration, analyzeNarration} from './narration-timing.mjs';
 import {directFormulas} from './formula-director.mjs';
 import {directFootage} from './footage/director.mjs';
@@ -191,6 +192,16 @@ if (!scriptApprovalRequested) {
 
 const scriptDir = await pendingDirectory(latestScript, /^script-[a-zA-Z0-9]+$/u, 'kịch bản');
 const {plan, research, hook, narration} = await approvedScript({runDir: scriptDir, topic, revision});
+const profile = classify(topic);
+const context = {topic, category: profile.id, research, hook, requireThree: Boolean(plan.storyPolicy)};
+if (context.requireThree) {
+  // Reuse the production renderer selection before spending time synthesizing
+  // speech. These temporary timings never enter the storyboard or review.
+  const fps = production.fps;
+  const plannedWords = plan.beats.filter(beat => beat.phase !== 'cta').flatMap(beat => beat.narration.trim().split(/\s+/u))
+    .map((text, i) => ({text, startMs: i*150, endMs: (i+1)*150}));
+  buildStoryboard(plannedWords, fps, visualDefaults, {...context, beats: plan.beats.slice(0, -1)});
+}
 
 for (const required of ['node_modules/.bin/remotion', '.venv-tts/bin/python', 'voice/python/synthesize_vieneu.py']) {
   if (!existsSync(resolve(root, required))) throw new Error(`Thiếu thành phần đã cài: ${required}`);
@@ -200,7 +211,6 @@ const runDir = await mkdtemp(resolve(topicDir, 'draft-'));
 const publicSubdir = `generated/review/${slug}/${basename(runDir)}`;
 const publicDir = resolve(root, 'public', publicSubdir);
 await mkdir(publicDir, {recursive: true});
-const profile = classify(topic);
 await writeFile(resolve(runDir, 'research.json'), `${JSON.stringify(research, null, 2)}\n`);
 const narrationPath = resolve(runDir, 'narration.txt');
 const manifestPath = resolve(runDir, 'voice.manifest.json');
@@ -221,6 +231,7 @@ if (pacing.status === 'review') console.warn('Nghe lại các mốc trong voice-
 const durationInFrames = Math.ceil((audioDuration + 0.35) * fps);
 const alignment = alignNarration(manifest.displayText, beats, {duration: audioDuration, active});
 const {karaoke} = alignment;
+const closing = splitClosing(plan.beats, karaoke, fps, durationInFrames);
 await copyFile(audioPath, resolve(publicDir, 'voice.wav'));
 
 const project = {
@@ -248,7 +259,8 @@ const project = {
     pacing,
   },
   scriptApproval: {draft: basename(scriptDir), revision},
-  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research, hook, beats: plan.beats, durationInFrames}),
+  scenes: buildStoryboard(closing.words, fps, visualDefaults, {...context, beats: closing.beats, durationInFrames}),
+  ...(closing.cta ? {cta: closing.cta} : {}),
   karaoke,
 };
 // Keep scene overlays in the overlap between the spoken cue and the picture.

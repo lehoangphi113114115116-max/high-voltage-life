@@ -36,3 +36,19 @@ test('approval accepts the reviewed inputs and rejects a changed or missing fram
   await rm(review.frames[0]);
   await assert.rejects(approvedProject({root, runDir: root, topic: project.topic, revision: review.revision}), /không còn hợp lệ/u);
 });
+
+
+test('the CTA receives its own review frame on the continuing final shot', async t => {
+  const root=await mkdtemp(join(tmpdir(),'hvl-cta-review-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const withCta={...project,durationInFrames:200,scenes:[{...scene,pictureEndFrame:200}],
+    cta:{startFrame:110,commentFrame:128,followFrame:170,endFrame:200}};
+  await mkdir(join(root,'public'));
+  await writeFile(join(root,'public',project.audioPath),'fixture audio');
+  await writeFile(join(root,reviewNames.props),JSON.stringify({project:withCta}));
+  const review=await prepareReview({root,runDir:root,project:withCta,still:(path,frame)=>writeFileSync(path,String(frame))});
+  assert.equal(review.frames.length,2);
+  assert.equal(await readFile(review.frames[0],'utf8'),'94');
+  assert.equal(await readFile(review.frames[1],'utf8'),'179');
+  assert.match(await readFile(review.scriptAndStoryboard,'utf8'),/CTA trên cảnh kết/u);
+});

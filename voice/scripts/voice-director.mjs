@@ -1,3 +1,5 @@
+import story from '../../agent/video/story-policy.json' with {type: 'json'};
+
 const segmenter = new Intl.Segmenter('vi', {granularity:'sentence'});
 const reveal = /^(?:hóa ra|thì ra|điều (?:thú vị|bất ngờ|quan trọng)|điểm mấu chốt|bất ngờ thay|không phải đâu)(?=[\s,:.!?]|$)/iu;
 const outro = /^(?:tóm lại|nói ngắn gọn|hãy nhớ|điều cần nhớ|chốt lại|đó là (?:lý do|cách)|đó chính là)(?=[\s,:.!?]|$)/iu;
@@ -17,7 +19,7 @@ function classify(text, index, count, hookBeats) {
   }
   if (/\?$/u.test(text)) return 'question';
   if (reveal.test(text)) return 'discovery';
-  if (outro.test(text) || (index === count-1 && /^(?:vậy nên|vì vậy|cho nên)\s/iu.test(text))) return 'conclusion';
+  if (outro.test(text) || (index === count-1 && /^(?:vậy nên|vì vậy|cho nên)(?=[\s,.!?…]|$)/iu.test(text))) return 'conclusion';
   if (openingSurprise.test(text)) return 'discovery';
   if (consequence.test(text)) return 'consequence';
   if (solution.test(text)) return 'solution';
@@ -58,8 +60,10 @@ export function directNarration(display, pronounce, direction, {hookBeats = 0} =
   if (hookBeats && hookBeats >= sentences.length) throw new Error('Hook phải có nội dung nối tiếp trong cùng track.');
   const opening = hookBeats || (openingSurprise.test(sentences[1] ?? '')
     ? (/\?$/u.test(sentences[2] ?? '') ? 3 : 2) : 1);
+  const hasCta = sentences.at(-1) === story.cta.narration;
+  const storyCount = sentences.length - Number(hasCta);
   const beats = sentences.map((displayText,index)=>{
-    const role = classify(displayText,index,sentences.length,opening);
+    const role = hasCta && index === storyCount ? 'cta' : classify(displayText,index,storyCount,opening);
     const phrased = displayText.replace(/^(hóa ra|thì ra|tóm lại|bất ngờ thay) +(?=[\p{L}\p{N}])/iu,'$1, ');
     const emphasis = emphasisFor(displayText,role);
     return {role,displayText,spokenText:pronounce(phrased), ...direction.roles[role],

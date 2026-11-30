@@ -7,6 +7,8 @@ import defaults from './visual-defaults.json' with {type: 'json'};
 import {approvedScript, prepareScriptReview, scriptFiles, validateScriptPlan} from './script-plan.mjs';
 import {alignMotion} from './motion-plan.mjs';
 import {buildStoryboard} from './storyboard.mjs';
+import story from './video/story-policy.json' with {type:'json'};
+import {closingBeat, splitClosing} from './video/closing.mjs';
 
 const research = JSON.parse(await readFile(new URL('./research/verified/39133755555a477a999ee6d39af664f29cc275f5fff3dd88d31e9d6d5f69153d.json', import.meta.url), 'utf8'));
 const plan = {problem: 'Tải cần điện xoay chiều.', technicalChecks: ['Đối chiếu đầu ra của pin và bộ biến tần.'], beats: [
@@ -104,14 +106,29 @@ test('script approval is tied to the reviewed document, plan and evidence', asyn
   const runDir = await mkdtemp(join(tmpdir(), 'hvl-script-test-'));
   t.after(() => rm(runDir, {recursive: true, force: true}));
   const topic = research.topic;
-  const review = await prepareScriptReview({runDir, topic, plan, research, production: defaults.production});
+  const candidate = {...plan, beats: plan.beats.map((beat,i) => i === 4 ? {...beat, renderer:'3D'} : beat)};
+  await assert.rejects(prepareScriptReview({runDir, topic, plan, research, production: defaults.production}), /Three\.js 3D/u);
+  const review = await prepareScriptReview({runDir, topic, plan: candidate, research, production: defaults.production});
   assert.equal(review.status, 'awaiting-script-approval');
   const document = await readFile(review.scriptAndStoryboard, 'utf8');
   assert.match(document, /0\.0–3\.0 giây/u);
   assert.match(document, /Checklist kiểm chứng kỹ thuật/u);
   assert.match(document, /PV Cells 101/u);
   const approve = () => approvedScript({runDir, topic, revision: review.revision});
-  assert.equal((await approve()).narration, plan.beats.map(beat => beat.narration).join('\n'));
+  const approved = await approve();
+  assert.equal(approved.narration, [...plan.beats.map(beat => beat.narration),story.cta.narration].join('\n'));
+  assert.match(document, /Mời tương tác/u);
+  const closing = approved.plan.beats.at(-1);
+  assert.equal(closing.narration, story.cta.narration);
+  assert.throws(() => validateScriptPlan({...approved.plan, beats: [...approved.plan.beats, closing]}, research), /CTA cố định/u);
+  assert.throws(() => validateScriptPlan({...approved.plan, beats: approved.plan.beats.slice(0,-1)}, research), /CTA cố định/u);
+  const resultIndex = approved.plan.beats.findIndex(beat => beat.phase === 'result');
+  const unresolved = [
+    ...approved.plan.beats.slice(0, resultIndex),
+    ...approved.plan.beats.filter(beat => ['problem', 'cause'].includes(beat.phase)),
+    ...approved.plan.beats.slice(resultIndex),
+  ];
+  assert.throws(() => validateScriptPlan({...approved.plan, beats: unresolved}, research), /giải đáp vấn đề/u);
   for (const file of Object.values(scriptFiles)) {
     const path = join(runDir, file);
     const original = await readFile(path, 'utf8');
@@ -119,4 +136,23 @@ test('script approval is tied to the reviewed document, plan and evidence', asyn
     await assert.rejects(approve(), /không còn hợp lệ/u);
     await writeFile(path, original);
   }
+});
+
+
+test('the closing uses the approved words and keeps the last background active', () => {
+  const beats = [...plan.beats,closingBeat(plan.beats.at(-1))];
+  const words = beats.flatMap(beat => beat.narration.split(' '))
+    .map((text,i)=>({text,startMs:i*180,endMs:(i+1)*180}));
+  const duration = Math.ceil(words.at(-1).endMs*.03)+11;
+  const split = splitClosing(beats,words,30,duration);
+  assert.deepEqual(split.beats,plan.beats);
+  assert.equal(split.words.at(-1).text,plan.beats.at(-1).narration.split(' ').at(-1));
+  assert.equal(split.cta.commentFrame,Math.round(words.find(word=>word.text==='comment').startMs*.03));
+  assert.equal(split.cta.followFrame,Math.round(words.find(word=>word.text==='1').startMs*.03));
+  const scenes = buildStoryboard(split.words,30,defaults,{beats:split.beats, research, durationInFrames:duration});
+  assert.equal(scenes.at(-1).pictureEndFrame,split.cta.endFrame);
+  assert.throws(() => splitClosing(beats,words.slice(0,-1),30,duration), /Timestamp CTA/u);
+  const requiresThree = plan.beats.map((beat,i)=>i===4 ? {...beat,renderer:'3D'} : beat);
+  assert.throws(() => buildStoryboard(split.words,30,defaults,{beats:requiresThree, research, requireThree:true}),
+    /cần composition Three\.js/u);
 });

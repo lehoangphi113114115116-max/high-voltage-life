@@ -1,3 +1,5 @@
+import story from './video/story-policy.json' with {type: 'json'};
+
 const DEPTH_TERMS = [
   'cấu tạo',
   'bên trong',
@@ -23,6 +25,10 @@ export const selectAgentSkills = ({topic, category, visualMode, format = 'short-
 
   if (format === 'short-form-video') {
     selected.push({
+      id: 'hvl-video',
+      path: story.creationSkill,
+      purpose: 'kể chuyện nối chuỗi, micro-hook, cảnh Three.js và CTA cố định',
+    }, {
       id: 'social',
       requestedAlias: 'social-content',
       purpose: 'hook, nhịp kể và đóng gói video ngắn theo đối tượng người xem',
