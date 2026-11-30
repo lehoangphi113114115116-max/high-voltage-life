@@ -11,10 +11,18 @@ test('choose roles per sentence while preserving technical names and caption tex
   assert.match(beats[1].spokenText,/máy cắt ét ép sáu/u);
   assert.match(beats[3].spokenText,/^Hóa ra, /u);
   assert.ok(beats[3].pauseBeforeMs>beats[2].pauseAfterMs);
-  assert.ok(beats[4].speedFactor<beats[1].speedFactor);
+  assert.ok(beats[4].speedFactor<beats[0].speedFactor);
 });
 test('respect decimal points and wrapped terminology',()=>{
   const {beats}=directNarration('Điện áp là 22.5 kV ở máy\nbiến áp. Vì sao vậy?',text=>text,direction);
   assert.deepEqual(beats.map(beat=>beat.displayText),['Điện áp là 22.5 kV ở máy biến áp.','Vì sao vậy?']);
   assert.equal(beats[1].role,'question');
+});
+test('Adam B distinguishes lead-in, unexpected event and question',()=>{
+  const text='Bạn đang bơi ngoài biển. Bỗng một tia sét đánh xuống mặt nước. Vì sao bạn vẫn có thể bị điện giật?';
+  const plan=directNarration(text,value=>value,direction);
+  assert.equal(plan.profile,'expressive-science-storyteller-b');
+  assert.deepEqual(plan.beats.map(beat=>beat.contour),['lead','hook','question']);
+  assert.equal(plan.beats[1].pauseAfterMs,318);
+  assert.equal(plan.beats.map(beat=>beat.displayText).join(' '),text);
 });

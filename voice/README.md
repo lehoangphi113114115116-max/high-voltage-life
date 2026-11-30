@@ -36,7 +36,7 @@ Kết quả dùng mili giây, độc lập nhà cung cấp, phù hợp để đ�
 
 ## TTS cục bộ không clone
 
-VieNeu-TTS v3 Turbo chạy ONNX trực tiếp trên CPU và dùng preset nam miền Nam `Thái Sơn` cho hồ sơ `HVL Science Male v1`. Tốc độ mặc định là `1,166×`, nhanh hơn 10% so với mẫu so sánh `1,06×`. Luồng này không dùng file tham khảo, không gọi API TTS và không cần Voice ID.
+VieNeu-TTS v3 Turbo chạy ONNX trên CPU với preset Adam. Tốc độ cơ sở là `1.18105×` (`1.027× × 1.15`). Tổng hợp và xử lý diễn giọng chạy cục bộ.
 
 ```bash
 npm run voice:setup-local
@@ -47,32 +47,18 @@ npm run voice:synthesize-local -- \
 ```
 
 Weights chính thức được cache trong `voice/models/`. Policy Cloud phải cho phép các miền Hugging Face trước lần chạy đầu tiên. Cấu hình giọng và sampling nằm tại `voice/config/local-vieneu.json`.
-# Nhịp kể chuyện khoa học
-
-Pipeline Agent dùng `voice/config/narration-direction.json` để tạo nhịp câu hỏi, phát hiện, cao trào và giải thích. Viết lời thoại thành câu ngắn có dấu kết câu. Dùng câu hỏi khi mở một điều đáng tò mò và tách phát hiện hoặc tình huống bất ngờ thành một nhịp riêng. Nối các câu giải thích ngắn để giữ mạch đọc. Dùng từ điển hiện có cho bản đọc và giữ nguyên từ kỹ thuật trên phụ đề.
-
-VieNeu v3 Turbo giữ ngữ điệu của preset Thái Sơn và xử lý dấu câu theo bộ tách đoạn của engine. Tham số `style` bị bỏ qua. Tốc độ từng nhịp được điều chỉnh bằng `atempo` và khoảng nghỉ được chèn khi ghép WAV. Timestamp từ lấy theo thời lượng thực của từng nhịp và vùng có tiếng, với mức chính xác ước lượng đến từng từ. Các script dành cho video tham chiếu giữ chế độ chuẩn bị lời đọc hiện có.
-
-Nếu nghe thử mà cao trào vẫn thiếu lực, hãy chỉnh lời và khoảng nghỉ trên một đoạn ngắn trước. Cần biểu cảm có thể chỉ đạo chính xác thì dùng bản thu người đọc đã chấp thuận hoặc đánh giá một engine có điều khiển biểu cảm rõ ràng trong một nhiệm vụ riêng.
-
 ## Voice Director cho video mới
 
-Pipeline mặc định dùng `--science-storytelling` để áp dụng
-`config/narration-direction.json` qua `scripts/voice-director.mjs`. Bộ lập kế hoạch
-nhận diện câu mở, câu hỏi giữa bài, giới thiệu hiện tượng, giải thích, phát hiện
-và kết luận. Câu được tách theo ranh giới câu tiếng Việt, rồi mới chuẩn hóa
-phát âm từ điển. Dấu câu dẫn nhịp chỉ có trong lời đưa vào TTS. Văn bản hiển
-thị giữ nguyên từ ngữ và cách viết thuật ngữ.
+Pipeline mặc định dùng `--science-storytelling` để đọc cấu hình Adam B đã duyệt.
+`config/narration-direction.json` nhận diện nhịp dẫn, cú bất ngờ, câu hỏi, giải thích, phát hiện và kết luận. Bộ lập kế hoạch giữ văn bản phụ đề, rồi áp dụng từ điển phát âm cho lời đưa vào máy đọc.
 
-VieNeu v3 Turbo dùng âm sắc preset Adam, bỏ qua tham số `style` và
-không có tham số tốc độ tổng hợp cho preset này. Tốc độ cơ sở trong
-`config/local-vieneu.json` là `1.18105×` (`1.027× × 1.15`). Voice Director
-giữ ngữ điệu sinh từ dấu câu và dùng `atempo` theo vai trò của từng câu.
-Khoảng nghỉ giữa các câu được chèn riêng theo mili giây. Sau tổng hợp, rìa waveform được
-giữ đệm và giảm âm vài mili giây để nối êm. Không đổi pitch.
+VieNeu v3 Turbo cung cấp waveform của preset Adam. Phần diễn giọng dùng
+`config/expressive-b.json` và `python/expressive_prosody.py`. Mỗi nhịp có đường
+cao độ, cường độ và trường độ riêng theo vai trò, xây trên cao độ hữu thanh
+của bản đọc. `atempo` giữ tốc độ đã chốt theo vai trò. Khoảng nghỉ giữa các
+nhịp tính riêng bằng mili giây. Hậu kỳ dùng bộ xử lý cục bộ `praat-parselmouth`
+đã ghim trong `requirements-cpu.txt`.
 
-Report ghi mốc đầu/cuối từng câu theo mẫu âm sau xử lý. Pipeline đối chiếu
-các mốc đó với khoảng có tiếng trong WAV cuối để ước lượng timestamp từng từ,
-rồi dùng cùng timestamp cho karaoke và storyboard. Timestamp từng từ là
-ước lượng, chưa phải căn chỉnh ngữ âm. Manifest cũ và chế độ không truyền
-`--science-storytelling` vẫn dùng cách tổng hợp tương ứng trước đó.
+Mốc đầu và cuối câu được ghi từ số mẫu âm sau xử lý. Pipeline dùng các mốc
+đó và vùng có tiếng trong WAV cuối để ước lượng timestamp từng từ cho karaoke
+và storyboard. Manifest cũ vẫn được đọc bằng chế độ đã ghi trong manifest.

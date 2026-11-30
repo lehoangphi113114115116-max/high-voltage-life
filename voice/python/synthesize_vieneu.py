@@ -97,11 +97,16 @@ def main() -> None:
     )
     beats = manifest.get("narration", {}).get("beats", [])
     beat_timings = []
+    profile = manifest.get("narration", {}).get("profile")
+    expressive = profile == "expressive-science-storyteller-b" and bool(beats)
+    if expressive:
+        from expressive_prosody import mastering_filter, shape_beat
+
     if beats:
         import numpy as np
 
         sections = []
-        directed = manifest["narration"]["profile"] == "science-storytelling-v2"
+        directed = profile == "science-storytelling-v2" or expressive
         cursor = 0
         for index, beat in enumerate(beats):
             rate = min(1.25, max(0.8, speed * float(beat["speedFactor"])))
@@ -130,6 +135,8 @@ def main() -> None:
                         ramp = np.linspace(0, 1, fade, dtype=np.float32)
                         samples[:fade] *= ramp
                         samples[-fade:] *= ramp[::-1]
+            if expressive:
+                samples = shape_beat(samples, sample_rate, beat["contour"])
             sections.append(samples)
             beat_timings.append({
                 "role": beat["role"], "displayText": beat["displayText"],
@@ -154,8 +161,9 @@ def main() -> None:
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temporary:
         raw_path = Path(temporary.name)
     try:
-        sf.write(raw_path, audio, sample_rate, subtype="PCM_16")
-        normalize = f"loudnorm=I={config['targetLufs']}:TP=-1.5:LRA=7"
+        sf.write(raw_path, audio, sample_rate, subtype="FLOAT" if expressive else "PCM_16")
+        normalize = (mastering_filter(raw_path, config["targetLufs"], sample_rate)
+                     if expressive else f"loudnorm=I={config['targetLufs']}:TP=-1.5:LRA=7")
         subprocess.run(
             [
                 "ffmpeg",
