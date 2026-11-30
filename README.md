@@ -99,4 +99,4 @@ Bắt đầu từ chủ đề để tạo gói duyệt:
 npm run agent -- --topic "Vì sao chim đậu trên dây điện mà không bị giật?"
 ```
 
-Agent nghiên cứu, chuẩn bị kịch bản và storyboard, sau đó xuất ảnh PNG từng cảnh vào gói duyệt. Sau khi gửi gói, Agent chờ người dùng phản hồi. Xem [quy trình duyệt và lệnh render](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render).
+Agent nghiên cứu rồi trình toàn bộ kịch bản, storyboard dự kiến và checklist kỹ thuật. Người dùng duyệt kịch bản trước khi Agent tạo giọng hoặc dựng hình. Xem [cách kể và dựng](docs/engineering-storytelling.md) và [quy trình duyệt và lệnh render](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render).

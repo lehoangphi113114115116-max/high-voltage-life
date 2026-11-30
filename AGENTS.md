@@ -16,11 +16,10 @@ Auto Footage Director: `agent/footage/director.mjs`, hướng dẫn `docs/auto-f
 
 ## Duyệt trước khi render mọi video mới
 
-1. Nghiên cứu chủ đề, viết hook và lời thoại đầy đủ, rồi chia storyboard theo nội dung. Chọn bố cục, góc camera, chuyển cảnh, hoạt cảnh 2D/2.5D/3D, footage có quyền dùng và công thức hoặc sơ đồ theo ý cần giải thích.
-2. Xuất ảnh tĩnh từ composition dự kiến. Mỗi cảnh chính có một ảnh thể hiện chủ thể, màu, bố cục và độ chi tiết thực tế. Với bài dài có thể chọn các cảnh đại diện quan trọng. Nếu chủ đề cần hình cụ thể, dựng đúng đối tượng của chủ đề trước khi gửi duyệt.
-3. Gửi người dùng gói gồm hook và toàn bộ lời thoại, storyboard, ảnh từng cảnh chính và ghi chú theo cảnh về mục đích, chuyển động, chuyển cảnh, footage và công thức. Dừng ở đây và chờ phản hồi. Yêu cầu chỉnh sửa tạo một gói mới, cần duyệt lại.
-4. Chỉ render video sau khi người dùng duyệt bản hiện tại, ví dụ “duyệt”, “ok render” hoặc “tiến hành render”. “Bỏ preview” và “render luôn” là yêu cầu bỏ qua bước duyệt rõ ràng. Một chủ đề hoặc yêu cầu làm video thông thường đưa tới gói duyệt.
-5. Quy tắc áp dụng cả composition riêng, đường dẫn render trực tiếp, Studio và CI. Với pipeline chuẩn, dùng lệnh và mã phiên bản như trong [quy trình duyệt](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render). Với composition riêng, lưu kịch bản, storyboard và ảnh theo từng phiên bản để dùng bản vừa duyệt liền mạch khi render.
+1. Nghiên cứu chủ đề rồi xác định vấn đề cốt lõi. Áp dụng [kể chuyện kỹ thuật bằng hình ảnh](docs/engineering-storytelling.md) theo tình huống → vận hành → bộc lộ vấn đề → nguyên nhân và hậu quả → giải pháp từng bước → kết quả → tiết lộ thuật ngữ. Hook mở bằng hành động trong ba giây đầu.
+2. Gửi toàn bộ lời thoại, storyboard dự kiến theo từng câu, camera, kỹ thuật dựng, âm thanh và checklist kỹ thuật. Dừng chờ người dùng duyệt phiên bản kịch bản trước mọi công việc sản xuất, kể cả TTS và ảnh storyboard. Yêu cầu sửa nội dung cần bản duyệt mới.
+3. Sau khi kịch bản được duyệt, dựng theo đúng bản đã chốt. Căn hình và karaoke theo WAV Adam B. Mặc định gửi ảnh đại diện từ composition của các cảnh chính để duyệt trước MP4. Người dùng có thể yêu cầu bỏ bước xem ảnh sau khi đã duyệt kịch bản.
+4. Quy tắc áp dụng cả composition riêng, đường dẫn render trực tiếp, Studio và CI. Với pipeline chuẩn dùng mã phiên bản theo [quy trình duyệt](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render). Với composition riêng, lưu bản kịch bản đã duyệt cùng storyboard và ảnh theo phiên bản. Xác nhận nội dung và các hành động trong composition khớp bản duyệt trước khi xuất.
 
 ## Phong cách mặc định cho mọi video mới
 

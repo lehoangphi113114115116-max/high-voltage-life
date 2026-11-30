@@ -17,7 +17,7 @@ Cập nhật: 2026-11-30
 | Mặc định minh họa code động | Đã cập nhật | `CurrentFlow` hạt vàng theo dây thẳng/cong, chiều nguồn→tải, nháy đầu nối tùy chọn; tích hợp cảnh chim SVG và StoryMotion. Chưa render mới ở cập nhật này |
 | Storyboard Generator | Visual-first v5 | Chia theo câu/mệnh đề và timestamp; chọn góc nhìn, hành động và lớp giải thích |
 | Visual Director | Đã nối composition chính | Toàn/cận/sơ đồ, hoạt cảnh theo nhịp lời, chuyển cảnh và footage inset; chưa kiểm tra bằng video render |
-| Phong cách sản xuất mặc định | Điện gió V2 đã duyệt | Visual Director v12, Colorful Technical Animation. Điện gió V2 làm mốc phong cách, Sét đánh xuống biển bản 02 làm mốc chuyển động theo lớp và nhịp hé lộ. |
+| Phong cách sản xuất mặc định | Điện gió V2 đã duyệt | Visual Director v13, Colorful Technical Animation. Mở bằng hành động và kể theo chuỗi vận hành, vấn đề, nguyên nhân, giải pháp và kết quả. Tập Sét đánh xuống biển bản 02 làm mốc chuyển động theo lớp. |
 | Nhịp thuyết minh | Adam B đã duyệt | Expressive Science Storyteller, xử lý cục bộ cao độ, cường độ và trường độ theo vai trò. Các mốc karaoke và storyboard dựa vào WAV cuối. |
 | Demo màu tự nhiên 15 giây | Đã render, chờ đánh giá | `HVL-NATURAL-BIRD-15S`; ảnh mẫu + camera, lá/SVG động, sơ đồ nền sáng, Thái Sơn/karaoke; H.264 1080×1920/30 FPS |
 | Nhà máy điện → nhà dân | Đã render và QC | `HVL-POWER-JOURNEY-15S`; 450 frame, H.264/AAC 1080×1920/30 FPS; thư viện SVG độc lập, Thái Sơn, hạt năng lượng, camera parallax |
@@ -28,7 +28,7 @@ Cập nhật: 2026-11-30
 | Google Drive delivery | Đã nối upload, chờ OAuth | `agent/drive-upload.mjs`; sau QC khi `HVL_DRIVE_ENABLED=1`, retry MP4 riêng. Chưa có client OAuth/Picker/refresh token; chưa upload thật. Xem `docs/google-drive-delivery.md` |
 | GitHub Actions artifact | Đã cấu hình, chưa xác minh run | `.github/workflows/video-artifact.yml` sẽ render và upload artifact khi asset audio được chuẩn bị trong CI; MP4 hiện tại không thể chuyển từ workspace Codex vào run mà không commit/upload ngoài quyền hiện có |
 | Karaoke theo audio | Hoàn thành v1 | Dùng duration và vùng không im lặng của audio thực tế |
-| Automated Pipeline | Duyệt trước khi render | `--topic` xuất kịch bản, storyboard và ảnh PNG. Render dùng mã bản duyệt hoặc chỉ thị bỏ preview rõ ràng. |
+| Automated Pipeline | Duyệt kịch bản trước khi dựng | `--topic` xuất lời thoại, storyboard dự kiến và checklist. `--approve-script` mới chuẩn bị giọng và ảnh. Mặc định duyệt ảnh trước MP4. |
 | QC | Hoàn thành v1 | Kiểm tra spec, audio, karaoke, H.264/1080×1920/30 FPS |
 | Mô hình nguyên lý 3D | Đã nối Visual Director | Mặt cắt minh họa tiếp điểm, chuyển động theo frame; chưa render |
 

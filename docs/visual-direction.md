@@ -8,7 +8,7 @@ Cập nhật: ưu tiên minh họa bằng SVG/code trong Remotion, sạch, đơn
 
 Dây có điện dùng `CurrentFlow`: hạt vàng nhỏ chạy liên tục, hào quang nhẹ, đúng đường dây và hướng nguồn→tải đã khai báo. Hỗ trợ dây thẳng hoặc quadratic (control X ở trung điểm); nháy nhẹ đầu nối bằng `terminalPulse`. Đường hạt cần biến đổi cùng dây khi dây chuyển động. Khi cắt điện phải ẩn hoặc dừng hạt. Đây là biểu diễn truyền năng lượng quy ước; với AC không trình bày chuyển động một chiều của hạt như chiều dòng điện tức thời. Dùng pan/zoom/parallax nhẹ, chuyển cảnh mềm theo ý và animation thiết bị theo trạng thái; tránh slideshow chữ. Công thức/nhãn chỉ xuất hiện ngắn lúc cần giải thích.
 
-Nguồn cấu hình: `agent/visual-defaults.json`. Áp dụng cho mọi video tiếp theo. Mỗi video mới bắt đầu bằng gói duyệt kịch bản và ảnh cảnh chính.
+Nguồn cấu hình `agent/visual-defaults.json` áp dụng cho mọi video tiếp theo. Mỗi video mới bắt đầu bằng gói kịch bản duyệt. Hình ảnh giải thích theo [chuỗi vấn đề, nguyên nhân, giải pháp và kết quả](engineering-storytelling.md).
 
 Kể chuyện chủ yếu bằng hoạt cảnh đối tượng và minh họa kỹ thuật có chiều sâu. Chọn bố cục/phối cảnh/ánh sáng theo cảnh, giữ chuyển động tự nhiên. Dùng màu trời, cây, động vật và vật liệu thiết bị theo thực tế; logo, nhãn, karaoke và nhận diện giữ bảng màu thương hiệu. Không nhuộm toàn cảnh bằng navy/xanh điện/vàng.
 
@@ -36,11 +36,10 @@ Khi chủ đề bắt đầu từ một hiện tượng đời thường và c�
 
 ## Quy trình duyệt trước khi render
 
-- Chủ đề mới đi qua Technical Research rồi tới kịch bản, storyboard và lựa chọn hình ảnh. Gói duyệt ở `agent/runs/<chủ-đề>/draft-*/review.md` kèm ảnh PNG trong thư mục `frames/`. Kịch bản gồm hook và lời thoại theo cảnh. Mỗi cảnh ghi mục đích, loại hình, góc nhìn, chuyển động, chuyển cảnh, công thức hoặc footage nếu dùng.
-- Pipeline chuẩn lấy ảnh từ chính composition và dữ liệu đã chuẩn bị, ưu tiên thời điểm overlay hiện rõ hoặc sau hành động chính. Khi tự dựng composition dài, có thể chọn ảnh đại diện của các cảnh quan trọng. Agent xem lại từng ảnh trước khi gửi để kiểm tra bố cục, chủ thể, nhãn và footage. Gửi cả tài liệu và ảnh có thể mở trực tiếp trong Cloud, rồi dừng để chờ phản hồi.
-- Sau khi nhận lời duyệt cho gói hiện tại, chạy `npm run agent -- --topic "<chủ đề>" --approve <revision>`. Lấy `revision` từ kết quả `awaiting-approval`. Lệnh kiểm tra dữ liệu dựng, tài liệu duyệt, ảnh và media đã dùng trước khi render. Composition riêng cũng phải dùng đúng kịch bản và hình ảnh đã duyệt.
-- Khi cần chỉnh sửa, cập nhật nội dung, storyboard và xuất lại ảnh. Pipeline chuẩn có thể nhận `--script-file <kich-ban.txt>` với hook ở dòng đầu và phần lời thoại bên dưới. Sau khi gửi gói mới, chờ duyệt lại. Khi người dùng nói rõ “bỏ preview” hoặc “render luôn”, Agent có thể dùng `--skip-review` để chuẩn bị rồi render trong một lượt.
-- MP4 sau duyệt được ghi vào `out/`. Kết quả QC nằm cùng gói dựng đã duyệt.
+- `npm run agent -- --topic "<chủ đề>"` nghiên cứu rồi xuất `agent/runs/<chủ-đề>/script-*/script-review.md` với trạng thái `awaiting-script-approval`. Gói gồm hook, lời thoại đầy đủ, storyboard dự kiến và checklist kỹ thuật. Gửi bản này rồi dừng chờ duyệt. Dùng `--script-file <kich-ban.txt>` để giữ nguyên lời thoại có sẵn hoặc `--plan-file <storyboard.json>` theo [cấu trúc kịch bản](../agent/script-plan.schema.json) để nhập bản do Agent soạn trong phiên hiện tại nếu CLI con không chạy được. Mỗi lần gửi bản chỉnh sửa lấy mã mới.
+- Sau khi người dùng duyệt đúng phiên bản, chạy `npm run agent -- --topic "<chủ đề>" --approve-script <revision>`. Pipeline kiểm tra lời thoại, storyboard và hồ sơ nguồn, sau đó mới tạo TTS, căn thời gian theo WAV và xuất ảnh trong `draft-*/frames/`. Mở `draft-*/review.md` để đối chiếu cảnh đã dựng với hành động đã duyệt. Nếu bộ dựng chuẩn thiếu cảnh hoặc kỹ thuật, bổ sung composition theo storyboard đã duyệt rồi xuất ảnh của composition đó.
+- Gửi ảnh các cảnh chính để duyệt. Sau lời duyệt hình, dùng `npm run agent -- --topic "<chủ đề>" --approve <revision>` với mã từ `awaiting-approval`. Nếu người dùng đã duyệt kịch bản và yêu cầu bỏ bước xem ảnh, dùng `--approve-script <revision> --skip-review` với mã kịch bản. `--skip-review` đứng riêng bị từ chối.
+- Composition riêng, Studio và CI cũng chỉ bắt đầu sản xuất sau khi người dùng duyệt kịch bản. MP4 sau duyệt nằm trong `out/`, kết quả QC nằm cùng gói dựng.
 
 ## Công thức trong video mặc định
 

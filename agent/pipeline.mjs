@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import {copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, mkdtemp, readFile, rename, writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {basename, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {approvedProject, composition, prepareReview, reviewNames} from './review.mjs';
+import {approvedScript, prepareScriptReview, writeScriptPlan} from './script-plan.mjs';
 import visualDefaults from './visual-defaults.json' with {type:'json'};
 import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
@@ -124,18 +125,46 @@ const qcVideo = (videoPath, expectedFrames) => {
 };
 
 const approvalRequested = args.includes('--approve');
-const revision = valueAfter('--approve');
+const scriptApprovalRequested = args.includes('--approve-script');
+const approvalFlag = scriptApprovalRequested ? '--approve-script' : '--approve';
+const revision = valueAfter(approvalFlag);
 const skipReview = args.includes('--skip-review');
-const reviewOnly = args.includes('--research-only');
-if (approvalRequested && (!/^[a-f0-9]{64}$/u.test(revision ?? '') || skipReview || reviewOnly
-  || ['--refresh-research', '--research-file', '--script-file'].some(flag => args.includes(flag)))) {
-  throw new Error('--approve cần mã phiên bản của gói duyệt và chỉ dùng cùng --topic.');
+const researchOnly = args.includes('--research-only');
+if (skipReview && !scriptApprovalRequested) {
+  throw new Error('--skip-review chỉ bỏ qua duyệt ảnh và cần --approve-script của kịch bản đã duyệt.');
 }
-if (skipReview && reviewOnly) throw new Error('Chọn một trong --research-only và --skip-review.');
+if ((approvalRequested || scriptApprovalRequested) && (!/^[a-f0-9]{64}$/u.test(revision ?? '')
+  || (approvalRequested && scriptApprovalRequested) || researchOnly
+  || ['--refresh-research', '--research-file', '--script-file', '--plan-file'].some(flag => args.includes(flag)))) {
+  throw new Error(`${approvalFlag} cần đúng mã phiên bản của bản duyệt và chủ đề tương ứng.`);
+}
 
 const slug = slugify(topic);
 const topicDir = resolve(root, 'agent/runs', slug);
 const latest = resolve(topicDir, 'latest-review.txt');
+const latestScript = resolve(topicDir, 'latest-script.txt');
+const production = visualDefaults.production;
+
+async function pendingDirectory(pointer, pattern, label) {
+  const pending = (await readFile(pointer, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  })).trim();
+  if (!pattern.test(pending)) throw new Error(`Chưa có ${label} đang chờ duyệt cho chủ đề này.`);
+  return resolve(topicDir, pending);
+}
+
+async function readInput(flag) {
+  const path = valueAfter(flag);
+  if (args.includes(flag) && (!path || path.startsWith('--'))) throw new Error(`${flag} cần đường dẫn đến tệp.`);
+  return path ? readFile(resolve(path), 'utf8') : undefined;
+}
+
+async function publishPointer(pointer, runDir) {
+  const staged = resolve(runDir, basename(pointer));
+  await writeFile(staged, basename(runDir) + '\n');
+  await rename(staged, pointer);
+}
 
 function remotionArgs(project, runDir) {
   return ['src/index.ts', composition, `--props=${resolve(runDir, reviewNames.props)}`,
@@ -160,48 +189,49 @@ async function renderProject(project, runDir) {
 }
 
 if (approvalRequested) {
-  const pending = (await readFile(latest, 'utf8').catch(error => {
-    if (error.code !== 'ENOENT') throw error;
-    return '';
-  })).trim();
-  if (!/^draft-[a-zA-Z0-9]+$/u.test(pending)) throw new Error('Chưa có gói đang chờ duyệt cho chủ đề này.');
-  const runDir = resolve(topicDir, pending);
+  const runDir = await pendingDirectory(latest, /^draft-[a-zA-Z0-9]+$/u, 'gói hình ảnh');
   const project = await approvedProject({root, runDir, topic, revision});
+  const scriptDir = await pendingDirectory(latestScript, /^script-[a-zA-Z0-9]+$/u, 'kịch bản');
+  if (project.scriptApproval?.draft !== basename(scriptDir)) throw new Error('Gói hình ảnh thuộc kịch bản khác.');
+  await approvedScript({runDir: scriptDir, topic, revision: project.scriptApproval.revision});
   await renderProject(project, runDir);
   process.exit(process.exitCode ?? 0);
 }
 
-if (!reviewOnly) await rm(latest, {force: true});
-const sourceRecord = valueAfter('--research-file');
-if (args.includes('--research-file') && (!sourceRecord || sourceRecord.startsWith('--'))) {
-  throw new Error('--research-file cần đường dẫn đến hồ sơ đã kiểm chứng.');
-}
-const research = await researchTopic({
-  root, topic, refresh: args.includes('--refresh-research'),
-  recordPath: sourceRecord ? resolve(sourceRecord) : undefined,
-});
-if (args.includes('--research-only')) {
-  console.log(JSON.stringify(research, null, 2));
+if (!scriptApprovalRequested) {
+  const sourceRecord = valueAfter('--research-file');
+  if (args.includes('--research-file') && (!sourceRecord || sourceRecord.startsWith('--'))) {
+    throw new Error('--research-file cần đường dẫn đến hồ sơ đã kiểm chứng.');
+  }
+  const research = await researchTopic({
+    root, topic, refresh: args.includes('--refresh-research'),
+    recordPath: sourceRecord ? resolve(sourceRecord) : undefined,
+  });
+  if (researchOnly) {
+    console.log(JSON.stringify(research, null, 2));
+    process.exit(0);
+  }
+  const suppliedScript = (await readInput('--script-file'))?.trim();
+  if (suppliedScript === '') throw new Error('--script-file cần có hook và lời thoại.');
+  const suppliedPlan = await readInput('--plan-file');
+  const plan = suppliedPlan === undefined
+    ? await writeScriptPlan({root, topic, research, production, suppliedScript})
+    : JSON.parse(suppliedPlan);
+  await mkdir(topicDir, {recursive: true});
+  const scriptDir = await mkdtemp(resolve(topicDir, 'script-'));
+  const review = await prepareScriptReview({runDir: scriptDir, topic, plan, research, production, suppliedScript});
+  await publishPointer(latestScript, scriptDir);
+  console.log(JSON.stringify(review, null, 2));
   process.exit(0);
 }
-const scriptFile = valueAfter('--script-file');
-if (args.includes('--script-file') && (!scriptFile || scriptFile.startsWith('--'))) {
-  throw new Error('--script-file cần đường dẫn đến kịch bản có hook ở dòng đầu.');
-}
-const script = scriptFile ? (await readFile(resolve(scriptFile), 'utf8')).trim() : null;
-const defaultHook = /[?!]$/u.test(topic) ? topic : `${topic.replace(/\.$/u, '')}?`;
-const hook = script?.split(/\r?\n/u)[0].trim() ?? defaultHook;
-if (!hook || (script && !script.slice(hook.length).trim())) throw new Error('Kịch bản cần hook và lời thoại đầy đủ.');
-const content = {
-  headline: topic.toLocaleUpperCase('vi'),
-  narration: script ?? [hook, ...research.claims.map(claim => claim.narration.trim().replace(/(?<![.!?])$/u, '.'))].join('\n'),
-};
+
+const scriptDir = await pendingDirectory(latestScript, /^script-[a-zA-Z0-9]+$/u, 'kịch bản');
+const {plan, research, hook, narration} = await approvedScript({runDir: scriptDir, topic, revision});
 
 for (const required of ['node_modules/.bin/remotion', '.venv-tts/bin/python', 'voice/python/synthesize_vieneu.py']) {
   if (!existsSync(resolve(root, required))) throw new Error(`Thiếu thành phần đã cài: ${required}`);
 }
 
-await mkdir(topicDir, {recursive: true});
 const runDir = await mkdtemp(resolve(topicDir, 'draft-'));
 const publicSubdir = `generated/review/${slug}/${basename(runDir)}`;
 const publicDir = resolve(root, 'public', publicSubdir);
@@ -211,13 +241,13 @@ await writeFile(resolve(runDir, 'research.json'), `${JSON.stringify(research, nu
 const narrationPath = resolve(runDir, 'narration.txt');
 const manifestPath = resolve(runDir, 'voice.manifest.json');
 const audioPath = resolve(runDir, 'voice.wav');
-await writeFile(narrationPath, `${content.narration}\n`, 'utf8');
+await writeFile(narrationPath, `${narration}\n`, 'utf8');
 
 run('node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling']);
 run('.venv-tts/bin/python', ['voice/python/synthesize_vieneu.py', manifestPath, audioPath]);
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const audioDuration = probeDuration(audioPath);
-const fps = 30;
+const {fps, width, height} = production;
 const durationInFrames = Math.ceil((audioDuration + 0.35) * fps);
 const voiceReport = JSON.parse(await readFile(resolve(runDir, 'voice.report.json'), 'utf8'));
 const intervals = speechIntervals(audioPath, audioDuration);
@@ -238,19 +268,20 @@ const project = {
   depth: profile.depth,
   visualMode: profile.visual,
   visualDefaults,
-  headline: content.headline,
+  headline: topic.toLocaleUpperCase('vi'),
   hook,
   narration: manifest.displayText,
   spokenNarration: manifest.spokenText,
   research,
   audioPath: `${publicSubdir}/voice.wav`,
   fps,
-  width: 1080,
-  height: 1920,
+  width,
+  height,
   durationInFrames,
   audioDurationMs: Math.round(audioDuration * 1000),
   narrationTiming: {profile:voiceReport.narration?.profile, alignment:"estimated-words-on-final-wav", beats:beats??[]},
-  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research, hook}),
+  scriptApproval: {draft: basename(scriptDir), revision},
+  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research, hook, beats: plan.beats}),
   karaoke,
 };
 const insetLayout = autonomousFootageLayout(project.headline, false, project.scenes.some(scene => scene.visualDirection?.shot));
@@ -272,15 +303,16 @@ await writeFile(resolve(runDir,'footage-credits.txt'),project.footage.clips.map(
 await writeFile(resolve(runDir, 'project.json'), `${JSON.stringify(project, null, 2)}\n`);
 await writeFile(resolve(runDir, reviewNames.props), `${JSON.stringify({project}, null, 2)}\n`);
 
+if (await pendingDirectory(latestScript, /^script-[a-zA-Z0-9]+$/u, 'kịch bản') !== scriptDir) {
+  throw new Error('Kịch bản đã đổi trong khi chuẩn bị. Hãy trình duyệt bản mới.');
+}
+await approvedScript({runDir: scriptDir, topic, revision});
 if (skipReview) {
   await renderProject(project, runDir);
 } else {
-  if (visualDefaults.production.defaultOutput !== 'approval-package') throw new Error('Cấu hình mặc định phải dừng ở gói duyệt.');
   const [entry, id, ...options] = remotionArgs(project, runDir);
   const review = await prepareReview({root, runDir, project, still: (image, frame) => run('node_modules/.bin/remotion',
     ['still', entry, id, image, ...options, `--frame=${frame}`, '--image-format=png', '--scale=0.5'])});
-  const pointer = resolve(runDir, 'latest-review.txt');
-  await writeFile(pointer, basename(runDir) + '\n');
-  await rename(pointer, latest);
+  await publishPointer(latest, runDir);
   console.log(JSON.stringify(review, null, 2));
 }

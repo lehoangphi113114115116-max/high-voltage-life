@@ -20,7 +20,7 @@ Mặc định giới hạn khung phụ dưới 22% diện tích, tối thiểu 2
 
 ## Dùng lại
 
-`npm run agent -- --topic "..."` tự gọi Director sau Storyboard và trước render. Tắt bằng `agent/visual-defaults.json` → `footageDirector.enabled: false`.
+`npm run agent -- --topic "..." --approve-script <revision>` tự gọi Director sau khi kịch bản được duyệt và storyboard đã căn theo giọng đọc. Tắt bằng `agent/visual-defaults.json` → `footageDirector.enabled: false`.
 
 Với composition riêng, gọi `directFootage({topic,scenes,fps,layout})`, lưu plan vào project và thêm:
 

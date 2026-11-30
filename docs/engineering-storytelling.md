@@ -1,0 +1,25 @@
+# Kể chuyện kỹ thuật bằng hình ảnh
+
+HIGH VOLTAGE LIFE kết hợp Problem-Driven Engineering Storytelling, Problem–Solution Storytelling, Progressive Problem Solving, Visual Storytelling và Cause-and-Effect Animation. Đặt người xem vào vai người xây dựng, thiết kế hoặc quan sát hệ thống. Dẫn dắt bằng hành động, trạng thái và lựa chọn kỹ thuật. Đưa định nghĩa vào lúc người xem đã thấy chức năng cần gọi tên.
+
+## Kịch bản và storyboard
+
+1. **Thiết lập tình huống.** Trong ba giây đầu, cho thấy một hành động cụ thể và gieo câu hỏi về điều sắp xảy ra. Ví dụ “Bạn kéo ba sợi dây qua một cột điện.” Nối trực tiếp với vấn đề cốt lõi. Bỏ lời chào, câu dẫn chung chung và chi tiết giật tít sai sự thật.
+2. **Vận hành ban đầu.** Cho mô hình đơn giản vừa hình thành chạy thử. Vẽ được trạng thái ban đầu để làm mốc so sánh.
+3. **Bộc lộ vấn đề.** Cho hiện tượng trở nên nhìn thấy được trong chính hệ thống đang chạy. Dùng câu chuyển tự nhiên theo chủ đề. Đặt câu hỏi ngầm bằng một thay đổi mà cảnh sau sẽ giải thích.
+4. **Nguyên nhân và hậu quả.** Nối từng thay đổi vật lý với hệ quả quan sát được. Chọn đúng biểu diễn cho điện áp, điện trường, từ trường, lực, phát nhiệt, hồ quang, dòng sự cố hoặc chuyển trạng thái. Hạt trên dây AC minh họa hướng truyền năng lượng quy ước.
+5. **Giải pháp từng bước.** Tích hợp từng giải pháp vào hệ thống đang có và cho thấy chức năng của nó. Chỉ lặp chuỗi vấn đề → nguyên nhân → giải pháp nếu giới hạn của giải pháp trước thực sự dẫn tới vấn đề tiếp theo. Với chủ đề an toàn, có thể minh họa cách giảm nguy cơ trong mô hình chứ không biến video thành hướng dẫn thao tác thiết bị.
+6. **Kết quả.** Cho hệ thống hoạt động sau thay đổi. Dùng cùng điểm nhìn hoặc cùng dấu hiệu để thấy khác biệt trước và sau.
+7. **Tiết lộ thuật ngữ.** Gọi tên chính thức sau khi người xem hiểu cơ chế và vai trò. Giữ lời kết tự nhiên. Một bước có thể trải qua nhiều câu thoại, và các câu liên tiếp có thể cùng nằm trong một cảnh liên tục.
+
+Mỗi câu thoại có một nhịp hình đi kèm. Ghi mốc thời gian dự kiến, lời thoại, hành động nhìn thấy được, camera, kiểu dựng và hiệu ứng âm thanh khi cần. Khi nói tới thiết bị mới, cho thiết bị xuất hiện và gắn vào đúng vị trí. Khi nói tới sự cố, nguyên nhân, giải pháp hoặc kết quả, cho hệ thống đổi trạng thái đúng câu. Căn mốc cuối, karaoke và hoạt cảnh theo WAV Adam B sau khi kịch bản được duyệt. Giữ giọng nam TP.HCM đã chọn, khoảng nghỉ theo cụm ý, năng lượng ở hook, tương phản ở đoạn phát hiện và nhịp rõ ở đoạn giải thích. Tốc độ cơ sở Adam vẫn dùng cấu hình đã duyệt.
+
+## Dựng hình và kiểm chứng
+
+- Remotion là engine chính. Mặc định dọc 9:16, 1080 × 1920, 30 FPS, khoảng 90 giây tùy độ phức tạp, cho TikTok, Facebook Reels và YouTube Shorts.
+- Giữ cùng thiết bị, nhân vật và bối cảnh khi kể các trạng thái của một hệ thống. Mở bằng góc tổng thể rồi tiến đến chi tiết. Dùng pan, orbit, tracking, zoom hoặc chuyển động theo lớp khi chúng giúp theo dõi hành động. Trở về góc đủ rộng sau khi giải thích chi tiết.
+- Dùng component sẵn có. Chọn mặt cắt, exploded view, vỏ bán trong suốt hoặc 3D bằng Three.js/React Three Fiber khi cần hiểu vị trí và chuyển động. Dùng sơ đồ động cho logic. Sticker, icon, hạt, âm thanh nhẹ và footage có quyền dùng chỉ xuất hiện khi giúp hiểu một nhịp. Chữ, số và công thức phục vụ ý đang giải thích.
+- Technical Research chạy trước kịch bản. Đối chiếu tài liệu chính thức của nhà sản xuất, IEC, IEEE, quy chuẩn và văn bản từ cổng ban hành. Kiểm tra phạm vi, phiên bản, khu vực áp dụng và tình trạng hiệu lực khi đưa ra nhận định quy phạm. Mỗi khẳng định kỹ thuật trong lời và hình phải có căn cứ. Thiếu cấu tạo hoặc thông số thì giữ mô hình nguyên lý và ghi rõ phạm vi minh họa.
+- Gói kịch bản phải có checklist theo chủ đề kiểm tra cơ chế, thông số, hình học, chuyển động, trước/sau và khả năng phân biệt mô phỏng nguyên lý với hướng dẫn làm việc thực tế.
+
+Gửi lời thoại và storyboard dự kiến cùng checklist cho người dùng. Dừng ở bước duyệt kịch bản. Chỉ bắt đầu tạo giọng, dựng hình hoặc render sau khi người dùng duyệt phiên bản hiện tại. [Quy trình và lệnh duyệt](visual-direction.md#quy-trình-duyệt-trước-khi-render)

@@ -1,13 +1,18 @@
 {
-  "version": 12,
+  "version": 13,
   "toolDirector": {"manifest": "agent/tool-manifest.json", "plan": "tool-plan.json", "engine": "remotion"},
   "illustrationSystem": {"entrypoint": "src/illustration/index.ts", "guide": "docs/illustration-system.md", "example": "src/examples/ReusableIllustrationExample.tsx", "sf6Reference": "src/examples/sf6-v2/SF6BreakerScene.tsx"},
   "production": {
-    "defaultOutput": "approval-package",
+    "defaultOutput": "script-review",
     "approvalRequired": true,
-    "deliverables": ["full-script", "scene-storyboard", "scene-stills", "technical-notes"],
-    "approvalExamples": ["duyệt", "ok render", "tiến hành render"],
-    "explicitSkipExamples": ["bỏ preview", "render luôn"]
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetSeconds": 90,
+    "platforms": ["TikTok", "Facebook Reels", "YouTube Shorts"],
+    "deliverables": ["full-script", "estimated-scene-storyboard", "sentence-level-animation-and-camera", "technical-checklist"],
+    "storyGuide": "docs/engineering-storytelling.md"
   },
   "style": "colorful-technical-animation",
   "styleName": "Colorful Technical Animation",

@@ -37,7 +37,8 @@ npm run agent -- --topic "Điện năng lượng mặt trời được tạo ra 
 ```
 
 Lệnh thứ nhất chỉ lưu/in hồ sơ. Lệnh thứ hai dùng kết luận có nguồn để lập
-lời đọc, storyboard và xuất gói duyệt với ảnh từng cảnh. Hồ sơ theo chủ đề nằm trong
+lời đọc, storyboard dự kiến và checklist kỹ thuật, rồi dừng chờ duyệt kịch bản.
+Hồ sơ theo chủ đề nằm trong
 `agent/research/cache` và bản sao của lượt sản xuất nằm trong `agent/runs`.
 Dùng `--refresh-research` khi tiêu chuẩn/phiên bản thay đổi. Hồ sơ giữ link,
 phiên bản nếu có, ngày truy cập, vị trí trong tài liệu và diễn giải bằng lời

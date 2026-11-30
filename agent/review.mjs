@@ -44,6 +44,10 @@ export function reviewDocument(project, frames) {
       `## Cảnh ${i + 1} · ${timestamp(scene.startFrame, project.fps)}–${timestamp(scene.endFrame, project.fps)} giây`,
       `**Mục đích.** ${scene.purpose ?? scene.text}`,
       `**Lời thoại.** ${scene.text}`,
+      ...(scene.scriptBeat ? [
+        `**Hành động theo kịch bản · ${scene.scriptBeat.renderer}.** ${scene.scriptBeat.visual}`,
+        `**Camera và âm thanh dự kiến.** ${scene.scriptBeat.camera} · ${scene.scriptBeat.sound}`,
+      ] : []),
       `**Hình ảnh.** ${visuals}.`,
       `**Chuyển động và chuyển cảnh.** ${motion}.`,
       `**Công thức.** ${cards.map(card => {

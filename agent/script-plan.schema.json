@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["problem", "beats", "technicalChecks"],
+  "properties": {
+    "problem": {"type": "string"},
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["phase", "seconds", "narration", "visual", "framing", "camera", "sound", "renderer", "claims"],
+        "properties": {
+          "phase": {"type": "string", "enum": ["setup", "operation", "problem", "cause", "solution", "result", "technical-reveal"]},
+          "seconds": {"type": "number"},
+          "narration": {"type": "string"},
+          "visual": {"type": "string"},
+          "framing": {"type": "string", "enum": ["wide", "detail", "diagram"]},
+          "camera": {"type": "string"},
+          "sound": {"type": "string"},
+          "renderer": {"type": "string", "enum": ["2D", "2.5D", "3D"]},
+          "claims": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    },
+    "technicalChecks": {"type": "array", "items": {"type": "string"}}
+  }
+}
