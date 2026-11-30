@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises';
+import {copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
-import {resolve} from 'node:path';
+import {basename, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {approvedProject, composition, prepareReview, reviewNames} from './review.mjs';
+import visualDefaults from './visual-defaults.json' with {type:'json'};
 import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
 import {selectAgentSkills} from './skill-router.mjs';
@@ -37,7 +39,7 @@ const run = (command, commandArgs, options = {}) => {
     maxBuffer: 32 * 1024 * 1024,
   });
   if (result.status !== 0) {
-    throw new Error(`${command} thất bại (${result.status}).\n${result.stderr ?? ''}`);
+    throw new Error(`${command} thất bại (${result.error?.message ?? result.status}).\n${result.stderr ?? ''}`);
   }
   return result.stdout ?? '';
 };
@@ -121,6 +123,55 @@ const qcVideo = (videoPath, expectedFrames) => {
   return {checks, probe};
 };
 
+const approvalRequested = args.includes('--approve');
+const revision = valueAfter('--approve');
+const skipReview = args.includes('--skip-review');
+const reviewOnly = args.includes('--research-only');
+if (approvalRequested && (!/^[a-f0-9]{64}$/u.test(revision ?? '') || skipReview || reviewOnly
+  || ['--refresh-research', '--research-file', '--script-file'].some(flag => args.includes(flag)))) {
+  throw new Error('--approve cần mã phiên bản của gói duyệt và chỉ dùng cùng --topic.');
+}
+if (skipReview && reviewOnly) throw new Error('Chọn một trong --research-only và --skip-review.');
+
+const slug = slugify(topic);
+const topicDir = resolve(root, 'agent/runs', slug);
+const latest = resolve(topicDir, 'latest-review.txt');
+
+function remotionArgs(project, runDir) {
+  return ['src/index.ts', composition, `--props=${resolve(runDir, reviewNames.props)}`,
+    '--browser-executable=/usr/bin/chromium',
+    ...(project.scenes.some(scene => scene.visualDirection?.shot?.renderer === 'breaker-contact-3d') ? ['--gl=swangle'] : []),
+    '--is-production=false'];
+}
+
+async function renderProject(project, runDir) {
+  const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
+  const [entry, id, ...options] = remotionArgs(project, runDir);
+  run('node_modules/.bin/remotion', ['render', entry, id, output, ...options,
+    '--codec=h264', '--jpeg-quality=95', '--crf=18', '--concurrency=1']);
+  const qc = qcVideo(output, project.durationInFrames);
+  const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, karaokeWords: project.karaoke.length, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
+  await writeFile(resolve(runDir, 'qc.json'), `${JSON.stringify(report, null, 2)}\n`);
+  if (process.env.HVL_DRIVE_ENABLED === '1') {
+    try { console.log(JSON.stringify({delivery: await uploadVideo(output)})); }
+    catch (error) { console.error(`Bàn giao Drive chưa thành công: ${error.message}`); process.exitCode = 1; }
+  }
+  console.log(JSON.stringify({status: 'completed', topic, category: project.category, output, durationSeconds: project.durationInFrames / project.fps, qc: qc.checks}, null, 2));
+}
+
+if (approvalRequested) {
+  const pending = (await readFile(latest, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return '';
+  })).trim();
+  if (!/^draft-[a-zA-Z0-9]+$/u.test(pending)) throw new Error('Chưa có gói đang chờ duyệt cho chủ đề này.');
+  const runDir = resolve(topicDir, pending);
+  const project = await approvedProject({root, runDir, topic, revision});
+  await renderProject(project, runDir);
+  process.exit(process.exitCode ?? 0);
+}
+
+if (!reviewOnly) await rm(latest, {force: true});
 const sourceRecord = valueAfter('--research-file');
 if (args.includes('--research-file') && (!sourceRecord || sourceRecord.startsWith('--'))) {
   throw new Error('--research-file cần đường dẫn đến hồ sơ đã kiểm chứng.');
@@ -133,23 +184,29 @@ if (args.includes('--research-only')) {
   console.log(JSON.stringify(research, null, 2));
   process.exit(0);
 }
+const scriptFile = valueAfter('--script-file');
+if (args.includes('--script-file') && (!scriptFile || scriptFile.startsWith('--'))) {
+  throw new Error('--script-file cần đường dẫn đến kịch bản có hook ở dòng đầu.');
+}
+const script = scriptFile ? (await readFile(resolve(scriptFile), 'utf8')).trim() : null;
+const defaultHook = /[?!]$/u.test(topic) ? topic : `${topic.replace(/\.$/u, '')}?`;
+const hook = script?.split(/\r?\n/u)[0].trim() ?? defaultHook;
+if (!hook || (script && !script.slice(hook.length).trim())) throw new Error('Kịch bản cần hook và lời thoại đầy đủ.');
 const content = {
   headline: topic.toLocaleUpperCase('vi'),
-  narration: research.claims.map(claim => claim.narration.trim().replace(/(?<![.!?])$/u, '.')).join(' '),
+  narration: script ?? [hook, ...research.claims.map(claim => claim.narration.trim().replace(/(?<![.!?])$/u, '.'))].join('\n'),
 };
 
 for (const required of ['node_modules/.bin/remotion', '.venv-tts/bin/python', 'voice/python/synthesize_vieneu.py']) {
   if (!existsSync(resolve(root, required))) throw new Error(`Thiếu thành phần đã cài: ${required}`);
 }
 
-const slug = slugify(topic);
-const runDir = resolve(root, 'agent/runs', slug);
-const publicDir = resolve(root, 'public/generated/current');
-await mkdir(runDir, {recursive: true});
+await mkdir(topicDir, {recursive: true});
+const runDir = await mkdtemp(resolve(topicDir, 'draft-'));
+const publicSubdir = `generated/review/${slug}/${basename(runDir)}`;
+const publicDir = resolve(root, 'public', publicSubdir);
 await mkdir(publicDir, {recursive: true});
-
 const profile = classify(topic);
-const visualDefaults = JSON.parse(await readFile(resolve(root, 'agent/visual-defaults.json'), 'utf8'));
 await writeFile(resolve(runDir, 'research.json'), `${JSON.stringify(research, null, 2)}\n`);
 const narrationPath = resolve(runDir, 'narration.txt');
 const manifestPath = resolve(runDir, 'voice.manifest.json');
@@ -182,17 +239,18 @@ const project = {
   visualMode: profile.visual,
   visualDefaults,
   headline: content.headline,
+  hook,
   narration: manifest.displayText,
   spokenNarration: manifest.spokenText,
   research,
-  audioPath: 'generated/current/voice.wav',
+  audioPath: `${publicSubdir}/voice.wav`,
   fps,
   width: 1080,
   height: 1920,
   durationInFrames,
   audioDurationMs: Math.round(audioDuration * 1000),
   narrationTiming: {profile:voiceReport.narration?.profile, alignment:"estimated-words-on-final-wav", beats:beats??[]},
-  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research}),
+  scenes: buildStoryboard(karaoke, fps, visualDefaults, {topic, category: profile.id, research, hook}),
   karaoke,
 };
 const insetLayout = autonomousFootageLayout(project.headline, false, project.scenes.some(scene => scene.visualDirection?.shot));
@@ -212,15 +270,17 @@ await writeFile(resolve(runDir,'tool-plan.json'),`${JSON.stringify(project.toolP
 await writeFile(resolve(runDir,'footage-manifest.json'),`${JSON.stringify(project.footage,null,2)}\n`);
 await writeFile(resolve(runDir,'footage-credits.txt'),project.footage.clips.map(c=>`${c.rights.attribution}\nModifications: ${c.rights.modifications}`).join('\n\n')+'\n');
 await writeFile(resolve(runDir, 'project.json'), `${JSON.stringify(project, null, 2)}\n`);
-await writeFile(resolve(root, 'src/generated/current-video.json'), `${JSON.stringify(project, null, 2)}\n`);
+await writeFile(resolve(runDir, reviewNames.props), `${JSON.stringify({project}, null, 2)}\n`);
 
-const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
-run('node_modules/.bin/remotion', ['render', 'src/index.ts', 'HVL-AUTONOMOUS-EXPLAINER', output, '--codec=h264', '--browser-executable=/usr/bin/chromium', '--jpeg-quality=95', '--crf=18', '--concurrency=1', ...(project.scenes.some(scene => scene.visualDirection?.shot?.renderer === 'breaker-contact-3d') ? ['--gl=swangle'] : []), '--is-production=false']);
-const qc = qcVideo(output, durationInFrames);
-const report = {status: 'passed', topic, output, audioDuration, durationInFrames, karaokeWords: karaoke.length, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
-await writeFile(resolve(runDir, 'qc.json'), `${JSON.stringify(report, null, 2)}\n`);
-if (process.env.HVL_DRIVE_ENABLED === '1') {
-  try { console.log(JSON.stringify({delivery: await uploadVideo(output)})); }
-  catch (error) { console.error(`Bàn giao Drive chưa thành công: ${error.message}`); process.exitCode = 1; }
+if (skipReview) {
+  await renderProject(project, runDir);
+} else {
+  if (visualDefaults.production.defaultOutput !== 'approval-package') throw new Error('Cấu hình mặc định phải dừng ở gói duyệt.');
+  const [entry, id, ...options] = remotionArgs(project, runDir);
+  const review = await prepareReview({root, runDir, project, still: (image, frame) => run('node_modules/.bin/remotion',
+    ['still', entry, id, image, ...options, `--frame=${frame}`, '--image-format=png', '--scale=0.5'])});
+  const pointer = resolve(runDir, 'latest-review.txt');
+  await writeFile(pointer, basename(runDir) + '\n');
+  await rename(pointer, latest);
+  console.log(JSON.stringify(review, null, 2));
 }
-console.log(JSON.stringify({status: 'completed', topic, category: profile.id, output, durationSeconds: durationInFrames / fps, qc: qc.checks}, null, 2));

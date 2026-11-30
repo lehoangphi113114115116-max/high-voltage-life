@@ -91,14 +91,12 @@ Auto Footage Director đã nối vào pipeline: tự tìm footage Commons có li
 
 Phương pháp dựng hình dùng chung tại `src/illustration/index.ts`: components, style token, motion và transition. Xem [hướng dẫn tái sử dụng](docs/illustration-system.md); mẫu SF6 Remotion V2 của người dùng giữ riêng trong `src/examples/sf6-v2`, ví dụ tổng quát trong `src/examples/ReusableIllustrationExample.tsx`.
 
-Phong cách đã chốt: **Colorful Technical Animation** — hoạt cảnh Remotion + React + SVG với các đối tượng chuyển động độc lập, màu tự nhiên, phối cảnh/parallax và hạt vàng biểu diễn truyền năng lượng (không phải chuyển động electron). Footage/3D chỉ bổ trợ khi cần; mặc định không tạo preview nếu chưa được yêu cầu. Xem `agent/visual-defaults.json` và `docs/visual-direction.md`.
+Phong cách mặc định là **Colorful Technical Animation** với Remotion, giọng Adam và karaoke. Agent chọn hình 2D, 2.5D, 3D, footage có quyền sử dụng và công thức theo nội dung.
 
-Phong cách mặc định cho video tiếp theo nằm trong `agent/visual-defaults.json` và `docs/visual-direction.md`: kể chuyện bằng chuyển động, màu cảnh vật tự nhiên, minh họa có chiều sâu, footage có quyền sử dụng và ít chữ. Mặc định dựng video hoàn chỉnh; preview chỉ khi được yêu cầu. Pipeline lưu các chỉ dẫn này cùng project/storyboard để Agent áp dụng khi sản xuất.
-
-Tạo video mới từ một chủ đề bằng một lệnh:
+Bắt đầu từ chủ đề để tạo gói duyệt:
 
 ```bash
 npm run agent -- --topic "Vì sao chim đậu trên dây điện mà không bị giật?"
 ```
 
-Pipeline phân loại chủ đề, tạo research brief/kịch bản/storyboard, chọn visual mode, tổng hợp giọng Thái Sơn, căn karaoke theo audio thực tế, render H.264 và chạy QC. MP4 nằm trong `out/`; project/QC report nằm trong `agent/runs/`. Xem tiến độ module tại `PROJECT_STATUS.md`.
+Agent nghiên cứu, chuẩn bị kịch bản và storyboard, sau đó xuất ảnh PNG từng cảnh vào gói duyệt. Sau khi gửi gói, Agent chờ người dùng phản hồi. Xem [quy trình duyệt và lệnh render](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render).

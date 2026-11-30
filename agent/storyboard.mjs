@@ -15,8 +15,9 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
   const claimSpans = [];
   const claims = context.research?.claims ?? [];
   const claimWords = claims.map(claim => claim.narration.trim().replace(/(?<![.!?])$/u, '.').split(/\s+/u));
-  if (claimWords.flat().join(' ') === words.map(word => word.text).join(' ')) {
-    let offset = 0;
+  const evidenceOffset = context.hook?.trim().split(/\s+/u).length ?? 0;
+  if (claimWords.flat().join(' ') === words.slice(evidenceOffset).map(word => word.text).join(' ')) {
+    let offset = evidenceOffset;
     for (const [index, tokens] of claimWords.entries()) {
       claimSpans.push({claim: claims[index], index, from: offset, to: offset + tokens.length});
       offset += tokens.length;
@@ -56,6 +57,7 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
       technicalCue: subject !== 'abstract' && framing === 'diagram' ? 'potential' : null};
     previousShot = {...shotLayout, setting: detail?.setting};
     return {id: `sentence-${index}`, text, mode,
+      ...(context.hook && index === 0 ? {purpose: 'Mở bằng câu hỏi chính của video.'} : {}),
       startFrame: Math.round(group[0].startMs * fps / 1000),
       endFrame: Math.ceil(group.at(-1).endMs * fps / 1000),
       transition: index % 2 ? 'cross-dissolve' : 'directional-reveal',

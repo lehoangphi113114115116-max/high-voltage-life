@@ -8,7 +8,7 @@ Cập nhật: ưu tiên minh họa bằng SVG/code trong Remotion, sạch, đơn
 
 Dây có điện dùng `CurrentFlow`: hạt vàng nhỏ chạy liên tục, hào quang nhẹ, đúng đường dây và hướng nguồn→tải đã khai báo. Hỗ trợ dây thẳng hoặc quadratic (control X ở trung điểm); nháy nhẹ đầu nối bằng `terminalPulse`. Đường hạt cần biến đổi cùng dây khi dây chuyển động. Khi cắt điện phải ẩn hoặc dừng hạt. Đây là biểu diễn truyền năng lượng quy ước; với AC không trình bày chuyển động một chiều của hạt như chiều dòng điện tức thời. Dùng pan/zoom/parallax nhẹ, chuyển cảnh mềm theo ý và animation thiết bị theo trạng thái; tránh slideshow chữ. Công thức/nhãn chỉ xuất hiện ngắn lúc cần giải thích.
 
-Nguồn cấu hình: `agent/visual-defaults.json`. Áp dụng cho mọi video tiếp theo. Mặc định tạo video hoàn chỉnh; preview chỉ khi được yêu cầu. Nhiệm vụ cập nhật cấu hình này không render video.
+Nguồn cấu hình: `agent/visual-defaults.json`. Áp dụng cho mọi video tiếp theo. Mỗi video mới bắt đầu bằng gói duyệt kịch bản và ảnh cảnh chính.
 
 Kể chuyện chủ yếu bằng hoạt cảnh đối tượng và minh họa kỹ thuật có chiều sâu. Chọn bố cục/phối cảnh/ánh sáng theo cảnh, giữ chuyển động tự nhiên. Dùng màu trời, cây, động vật và vật liệu thiết bị theo thực tế; logo, nhãn, karaoke và nhận diện giữ bảng màu thương hiệu. Không nhuộm toàn cảnh bằng navy/xanh điện/vàng.
 
@@ -23,6 +23,14 @@ Chỉ cân nhắc footage khi nội dung thực sự cần hình quay thực. Tr
 Bộ dựng có hoạt cảnh chim đáp dây, sơ đồ hiệu điện thế, tiếp điểm minh họa và truyền tín hiệu 87L. Chủ đề chưa có minh họa riêng dùng đường dây khái niệm. Khi video cần mô tả thiết bị hoặc hiện tượng cụ thể hơn, chọn hình minh họa có căn cứ cho đề tài. Footage vẫn đi qua bộ chọn và khung inset hiện có. Kiểm tra hình và tiếng thực tế ở lần sản xuất tiếp theo trước khi báo đạt phong cách.
 
 Preview điện gió V2 đã được duyệt là mẫu chuẩn. Mã ở `src/compositions/WindPowerPreview.tsx`, composition `HVL-WIND-POWER-PREVIEW`, bản MP4 tham chiếu trong Cloud ở `out/hvl-wind-power-preview-v2.mp4`. Mã dựng, timeline karaoke và công cụ chuẩn bị WAV nằm trong Git. WAV và MP4 là đầu ra sinh tự động. Dùng mẫu để so sánh cách đặt điểm nhìn, ánh sáng, các lớp chuyển động, cú máy bám chủ thể và chuyển cảnh khớp hành động. Chọn diễn tiến hình ảnh mới cho mỗi chủ đề. Dùng footage có quyền sử dụng như một lớp bổ trợ khi nó làm rõ lời đọc.
+
+## Quy trình duyệt trước khi render
+
+- Chủ đề mới đi qua Technical Research rồi tới kịch bản, storyboard và lựa chọn hình ảnh. Gói duyệt ở `agent/runs/<chủ-đề>/draft-*/review.md` kèm ảnh PNG trong thư mục `frames/`. Kịch bản gồm hook và lời thoại theo cảnh. Mỗi cảnh ghi mục đích, loại hình, góc nhìn, chuyển động, chuyển cảnh, công thức hoặc footage nếu dùng.
+- Pipeline chuẩn lấy ảnh từ chính composition và dữ liệu đã chuẩn bị, ưu tiên thời điểm overlay hiện rõ hoặc sau hành động chính. Khi tự dựng composition dài, có thể chọn ảnh đại diện của các cảnh quan trọng. Agent xem lại từng ảnh trước khi gửi để kiểm tra bố cục, chủ thể, nhãn và footage. Gửi cả tài liệu và ảnh có thể mở trực tiếp trong Cloud, rồi dừng để chờ phản hồi.
+- Sau khi nhận lời duyệt cho gói hiện tại, chạy `npm run agent -- --topic "<chủ đề>" --approve <revision>`. Lấy `revision` từ kết quả `awaiting-approval`. Lệnh kiểm tra dữ liệu dựng, tài liệu duyệt, ảnh và media đã dùng trước khi render. Composition riêng cũng phải dùng đúng kịch bản và hình ảnh đã duyệt.
+- Khi cần chỉnh sửa, cập nhật nội dung, storyboard và xuất lại ảnh. Pipeline chuẩn có thể nhận `--script-file <kich-ban.txt>` với hook ở dòng đầu và phần lời thoại bên dưới. Sau khi gửi gói mới, chờ duyệt lại. Khi người dùng nói rõ “bỏ preview” hoặc “render luôn”, Agent có thể dùng `--skip-review` để chuẩn bị rồi render trong một lượt.
+- MP4 sau duyệt được ghi vào `out/`. Kết quả QC nằm cùng gói dựng đã duyệt.
 
 ## Công thức trong video mặc định
 

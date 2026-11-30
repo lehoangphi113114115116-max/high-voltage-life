@@ -14,11 +14,19 @@ Chọn công cụ theo [Auto Tool & Repository Director](docs/tool-director.md),
 
 Auto Footage Director: `agent/footage/director.mjs`, hướng dẫn `docs/auto-footage-director.md`. Pipeline đã nối tìm/license/tải/cắt/khung footage; ưu tiên SVG, chỉ thêm clip khớp câu và có safe slot. Layout mới phải khai báo reserved areas (thiết bị, sơ đồ, nhãn, karaoke) và candidate rectangles. Kiểm tra contentMatch/clip thực tế và credits trong QC trước khi bàn giao; không coi metadata match là xác minh thị giác. Không dùng clip chưa xác minh license.
 
+## Duyệt trước khi render mọi video mới
+
+1. Nghiên cứu chủ đề, viết hook và lời thoại đầy đủ, rồi chia storyboard theo nội dung. Chọn bố cục, góc camera, chuyển cảnh, hoạt cảnh 2D/2.5D/3D, footage có quyền dùng và công thức hoặc sơ đồ theo ý cần giải thích.
+2. Xuất ảnh tĩnh từ composition dự kiến. Mỗi cảnh chính có một ảnh thể hiện chủ thể, màu, bố cục và độ chi tiết thực tế. Với bài dài có thể chọn các cảnh đại diện quan trọng. Nếu chủ đề cần hình cụ thể, dựng đúng đối tượng của chủ đề trước khi gửi duyệt.
+3. Gửi người dùng gói gồm hook và toàn bộ lời thoại, storyboard, ảnh từng cảnh chính và ghi chú theo cảnh về mục đích, chuyển động, chuyển cảnh, footage và công thức. Dừng ở đây và chờ phản hồi. Yêu cầu chỉnh sửa tạo một gói mới, cần duyệt lại.
+4. Chỉ render video sau khi người dùng duyệt bản hiện tại, ví dụ “duyệt”, “ok render” hoặc “tiến hành render”. “Bỏ preview” và “render luôn” là yêu cầu bỏ qua bước duyệt rõ ràng. Một chủ đề hoặc yêu cầu làm video thông thường đưa tới gói duyệt.
+5. Quy tắc áp dụng cả composition riêng, đường dẫn render trực tiếp, Studio và CI. Với pipeline chuẩn, dùng lệnh và mã phiên bản như trong [quy trình duyệt](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render). Với composition riêng, lưu kịch bản, storyboard và ảnh theo từng phiên bản để dùng bản vừa duyệt liền mạch khi render.
+
 ## Phong cách mặc định cho mọi video mới
 
-Phong cách đã chốt: **Colorful Technical Animation** — Remotion + React + SVG, đối tượng riêng có thể animate độc lập, màu tự nhiên rõ ràng, nhiều lớp phối cảnh/parallax, camera mượt. Hành động phải phù hợp lời thoại: chim bay/đáp/vỗ cánh, mây trôi, khói bốc tan ở nơi thực sự có khói, thiết bị đổi trạng thái, hạt năng lượng chạy trên dây. Không ghép toàn cảnh thành ảnh tĩnh rồi chỉ di chuyển camera hoặc thêm chữ. Tái sử dụng component; chỉ bổ sung phần thiếu. Footage/3D chỉ bổ trợ khi chủ đề cần. Không tự tạo preview; nhiệm vụ cập nhật cấu hình không render video.
+Phong cách đã chốt: **Colorful Technical Animation** — Remotion + React + SVG, đối tượng riêng có thể animate độc lập, màu tự nhiên rõ ràng, nhiều lớp phối cảnh/parallax, camera mượt. Hành động phải phù hợp lời thoại: chim bay/đáp/vỗ cánh, mây trôi, khói bốc tan ở nơi thực sự có khói, thiết bị đổi trạng thái, hạt năng lượng chạy trên dây. Không ghép toàn cảnh thành ảnh tĩnh rồi chỉ di chuyển camera hoặc thêm chữ. Tái sử dụng component; chỉ bổ sung phần thiếu. Footage/3D chỉ bổ trợ khi chủ đề cần.
 
-Đọc và áp dụng `agent/visual-defaults.json` và `docs/visual-direction.md` khi lập storyboard hoặc dựng video. Mặc định sản xuất video hoàn chỉnh; chỉ làm preview khi người dùng yêu cầu. Yêu cầu cập nhật cấu hình/tài liệu không tự cấp phép render.
+Đọc và áp dụng `agent/visual-defaults.json` và `docs/visual-direction.md` khi lập storyboard hoặc dựng video.
 
 Mẫu phong cách đã duyệt là preview điện gió V2 (`HVL-WIND-POWER-PREVIEW`). Giữ mật độ hình có chủ đích, điểm nhìn chính rõ, chuyển động độc lập theo lớp, camera bám đối tượng và chuyển cảnh ăn khớp hình hoặc hành động. Mỗi nhịp 1–2 giây nên có một diễn biến có ý nghĩa. Chọn bối cảnh, hành động và sơ đồ theo chủ đề mới.
 

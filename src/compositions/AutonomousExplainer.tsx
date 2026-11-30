@@ -9,8 +9,22 @@ import {FootageLayer, type FootagePlan} from '../footage/FootageLayer';
 import {ScientificShots, type ScientificScene} from './ScientificShots';
 
 type KaraokeWord = {text: string; startMs: number; endMs: number};
-const videoData = currentVideo as unknown as Omit<typeof currentVideo, 'karaoke'> & {karaoke: KaraokeWord[]};
-const plannedScenes = (currentVideo.scenes as unknown as ScientificScene[]).filter(scene => scene.visualDirection?.shot);
+type ExplainerProject = {
+  topic: string;
+  category: string;
+  headline: string;
+  audioPath: string;
+  durationInFrames: number;
+  fps: number;
+  width: number;
+  height: number;
+  scenes: (MotionScene & {visualDirection?: ScientificScene['visualDirection']})[];
+  karaoke: KaraokeWord[];
+  footage?: FootagePlan;
+  formulas?: Parameters<typeof FormulaLayer>[0]['formulas'];
+};
+
+const videoData = currentVideo as unknown as ExplainerProject;
 
 export const Karaoke = ({untilMs = Infinity, words: inputWords = videoData.karaoke}: {untilMs?: number; words?: KaraokeWord[]}) => {
   const frame = useCurrentFrame();
@@ -75,20 +89,21 @@ const GenericElectricalScene = ({category}: {category: string}) => {
   );
 };
 
-export const AutonomousExplainer = ({motionPreview = false}: {motionPreview?: boolean}) => {
+export const AutonomousExplainer = ({motionPreview = false, project = videoData}: {motionPreview?: boolean; project?: ExplainerProject}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
+  const plannedScenes = project.scenes.filter((scene): scene is ScientificScene => Boolean(scene.visualDirection?.shot));
   const progress = frame / durationInFrames;
   const diagram = progress > 0.22;
   const danger = progress > 0.76;
   const reveal = interpolate(frame, [0, 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const pan = interpolate(progress, [0, 1], [-22, 26]);
-  const isBird = currentVideo.category === 'electricity-in-life' && currentVideo.topic.toLowerCase().includes('chim');
+  const isBird = project.category === 'electricity-in-life' && project.topic.toLowerCase().includes('chim');
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 30%, #173a58 0%, ${colors.navy} 54%, #050d18 100%)`, color: colors.white, overflow: 'hidden'}}>
-      <Audio src={staticFile(currentVideo.audioPath)} />
+      <Audio src={staticFile(project.audioPath)} />
       {(!plannedScenes.length || motionPreview) && <DepthGrid />}
-      {motionPreview ? <StoryMotion scenes={(currentVideo.scenes as unknown as MotionScene[]).filter(scene => scene.startFrame < durationInFrames)} /> : plannedScenes.length ? <ScientificShots scenes={plannedScenes}/> : isBird ? <div style={{position: 'absolute', inset: 0, transform: `translateX(${pan}px)`}}>
+      {motionPreview ? <StoryMotion scenes={project.scenes.filter(scene => scene.startFrame < durationInFrames)} /> : plannedScenes.length ? <ScientificShots scenes={plannedScenes}/> : isBird ? <div style={{position: 'absolute', inset: 0, transform: `translateX(${pan}px)`}}>
         <svg width="1080" height="1540" viewBox="0 0 1080 1540" style={{position: 'absolute', top: 190}}>
           <TransmissionPole x={105} scale={0.86} opacity={0.68} />
           <TransmissionPole x={975} scale={0.86} opacity={0.68} />
@@ -101,20 +116,20 @@ export const AutonomousExplainer = ({motionPreview = false}: {motionPreview?: bo
           {danger ? <path d="M 576 744 C 700 830, 820 910, 900 1020" fill="none" stroke={colors.arcOrange} strokeWidth="8" strokeDasharray="18 12" strokeDashoffset={-frame * 4} /> : null}
           {diagram ? <PotentialDiagram danger={danger} /> : null}
         </svg>
-      </div> : <GenericElectricalScene category={currentVideo.category} />}
+      </div> : <GenericElectricalScene category={project.category} />}
       {(!plannedScenes.length || motionPreview) && <div style={{position: 'absolute', top: 86, left: 62, right: 62, opacity: reveal}}>
-        <TechnicalLabel>{currentVideo.category.toUpperCase()} · TECHNICAL ILLUSTRATION</TechnicalLabel>
-        <div style={{fontFamily: technicalFont, fontSize: 59, fontWeight: 950, lineHeight: 1.02, marginTop: 26, maxWidth: 950, textTransform: 'uppercase'}}>{currentVideo.headline}</div>
+        <TechnicalLabel>{project.category.toUpperCase()} · TECHNICAL ILLUSTRATION</TechnicalLabel>
+        <div style={{fontFamily: technicalFont, fontSize: 59, fontWeight: 950, lineHeight: 1.02, marginTop: 26, maxWidth: 950, textTransform: 'uppercase'}}>{project.headline}</div>
         <div style={{width: 230, height: 7, marginTop: 22, background: colors.yellow, boxShadow: `0 0 20px ${colors.yellow}`}} />
       </div>}
       {isBird && !motionPreview && !plannedScenes.length ? <div style={{position: 'absolute', top: 950, left: 72, opacity: diagram ? 1 : 0, color: danger ? colors.arcOrange : colors.green, fontFamily: technicalFont, fontSize: 27, fontWeight: 900, letterSpacing: 2}}>
         {danger ? 'NGUY HIỂM: CHẠM HAI ĐIỆN THẾ KHÁC NHAU' : 'HAI CHÂN GẦN NHƯ CÙNG ĐIỆN THẾ'}
       </div> : null}
-      <Karaoke />
+      <Karaoke words={project.karaoke} />
       <Watermark />
       {!motionPreview && <>
-        <FootageLayer plan={(currentVideo as unknown as {footage?:FootagePlan}).footage}/>
-        <FormulaLayer formulas={(currentVideo as unknown as Parameters<typeof FormulaLayer>[0]).formulas}/>
+        <FootageLayer plan={project.footage}/>
+        <FormulaLayer formulas={project.formulas}/>
       </>}
     </AbsoluteFill>
   );

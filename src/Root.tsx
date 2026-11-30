@@ -1,4 +1,5 @@
-import {Composition} from 'remotion';
+import {Composition, type CalculateMetadataFunction} from 'remotion';
+import type {ComponentProps} from 'react';
 import {LineDifferential87LDemo} from './compositions/LineDifferential87LDemo';
 import {AutonomousExplainer} from './compositions/AutonomousExplainer';
 import {HighVoltageLife} from './HighVoltageLife';
@@ -11,6 +12,11 @@ import {CoronaRain} from './compositions/CoronaRain';
 import coronaRain from './generated/corona-rain.json';
 import {WindPowerPreview} from './compositions/WindPowerPreview';
 import {Wind100} from './compositions/Wind100';
+
+const explainerMetadata: CalculateMetadataFunction<ComponentProps<typeof AutonomousExplainer>> = ({props}) => {
+  const {durationInFrames, fps, width, height} = props.project ?? currentVideo;
+  return {durationInFrames, fps, width, height};
+};
 
 export const RemotionRoot = () => {
   return (
@@ -42,6 +48,7 @@ export const RemotionRoot = () => {
       <Composition
         id="HVL-AUTONOMOUS-EXPLAINER"
         component={AutonomousExplainer}
+        calculateMetadata={explainerMetadata}
         durationInFrames={currentVideo.durationInFrames}
         fps={currentVideo.fps}
         width={currentVideo.width}

@@ -1,6 +1,6 @@
 # Trạng thái HIGH VOLTAGE LIFE AI VIDEO AGENT
 
-Cập nhật: 2026-11-17
+Cập nhật: 2026-11-30
 
 | Module | Trạng thái | Ghi chú |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Cập nhật: 2026-11-17
 | Google Drive delivery | Đã nối upload, chờ OAuth | `agent/drive-upload.mjs`; sau QC khi `HVL_DRIVE_ENABLED=1`, retry MP4 riêng. Chưa có client OAuth/Picker/refresh token; chưa upload thật. Xem `docs/google-drive-delivery.md` |
 | GitHub Actions artifact | Đã cấu hình, chưa xác minh run | `.github/workflows/video-artifact.yml` sẽ render và upload artifact khi asset audio được chuẩn bị trong CI; MP4 hiện tại không thể chuyển từ workspace Codex vào run mà không commit/upload ngoài quyền hiện có |
 | Karaoke theo audio | Hoàn thành v1 | Dùng duration và vùng không im lặng của audio thực tế |
-| Automated Pipeline | Hoàn thành v1 | `npm run agent -- --topic "..."` |
+| Automated Pipeline | Duyệt trước khi render | `--topic` xuất kịch bản, storyboard và ảnh PNG. Render dùng mã bản duyệt hoặc chỉ thị bỏ preview rõ ràng. |
 | QC | Hoàn thành v1 | Kiểm tra spec, audio, karaoke, H.264/1080×1920/30 FPS |
 | Mô hình nguyên lý 3D | Đã nối Visual Director | Mặt cắt minh họa tiếp điểm, chuyển động theo frame; chưa render |
 
