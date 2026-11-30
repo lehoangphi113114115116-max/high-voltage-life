@@ -16,8 +16,8 @@ Auto Footage Director: `agent/footage/director.mjs`, hướng dẫn `docs/auto-f
 
 ## Duyệt trước khi render mọi video mới
 
-1. Nghiên cứu chủ đề rồi xác định vấn đề cốt lõi. Áp dụng [kể chuyện kỹ thuật bằng hình ảnh](docs/engineering-storytelling.md) theo tình huống → vận hành → bộc lộ vấn đề → nguyên nhân và hậu quả → giải pháp từng bước → kết quả → tiết lộ thuật ngữ. Hook mở bằng hành động trong ba giây đầu.
-2. Gửi toàn bộ lời thoại, storyboard dự kiến theo từng câu, camera, kỹ thuật dựng, âm thanh và checklist kỹ thuật. Dừng chờ người dùng duyệt phiên bản kịch bản trước mọi công việc sản xuất, kể cả TTS và ảnh storyboard. Yêu cầu sửa nội dung cần bản duyệt mới.
+1. Nghiên cứu chủ đề rồi xác định vấn đề cốt lõi. Áp dụng [kể chuyện kỹ thuật bằng hình ảnh](docs/engineering-storytelling.md) theo tình huống → vận hành → bộc lộ vấn đề → nguyên nhân và hậu quả → giải pháp từng bước → kết quả → tiết lộ thuật ngữ. Bắt đầu hành động và lời đọc ngay từ khung hình đầu tiên. Soạn và chấm ba phương án [High Retention Engineering Hook](docs/engineering-storytelling.md#high-retention-engineering-hook).
+2. Gửi ba hook đã chấm và phương án đề xuất kèm toàn bộ kịch bản, storyboard dự kiến, camera, kỹ thuật dựng, âm thanh và checklist. Dừng chờ người dùng duyệt kịch bản có hook đã chọn trước khi tạo giọng hoặc dựng ảnh. Đổi hook hoặc lời thoại thì gửi phiên bản mới để duyệt lại.
 3. Sau khi kịch bản được duyệt, hoàn thiện một WAV Adam B liền mạch trước khi dựng. Lấy mốc câu và cụm từ từ WAV để căn chuyển động, camera, mô phỏng 3D và karaoke. Mặc định gửi ảnh đại diện từ composition của các cảnh chính để duyệt trước MP4. Người dùng có thể yêu cầu bỏ bước xem ảnh sau khi đã duyệt kịch bản.
 4. Quy tắc áp dụng cả composition riêng, đường dẫn render trực tiếp, Studio và CI. Với pipeline chuẩn dùng mã phiên bản theo [quy trình duyệt](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render). Với composition riêng, lưu bản kịch bản đã duyệt cùng storyboard và ảnh theo phiên bản. Xác nhận nội dung và các hành động trong composition khớp bản duyệt trước khi xuất.
 

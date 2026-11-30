@@ -1,9 +1,45 @@
 {
   "type": "object",
   "additionalProperties": false,
-  "required": ["problem", "beats", "technicalChecks"],
+  "required": ["problem", "hook", "beats", "technicalChecks"],
   "properties": {
     "problem": {"type": "string"},
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected", "beatCount", "candidates"],
+      "properties": {
+        "selected": {"type": "string", "enum": ["A", "B", "C"]},
+        "beatCount": {"type": "integer"},
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "narration", "visual", "durationSeconds", "scores"],
+            "properties": {
+              "id": {"type": "string", "enum": ["A", "B", "C"]},
+              "narration": {"type": "string"},
+              "visual": {"type": "string"},
+              "durationSeconds": {"type": "number"},
+              "scores": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["firstSecond", "curiosity", "surprise", "animation3D", "connection", "retention"],
+                "properties": {
+                  "firstSecond": {"type": "integer"},
+                  "curiosity": {"type": "integer"},
+                  "surprise": {"type": "integer"},
+                  "animation3D": {"type": "integer"},
+                  "connection": {"type": "integer"},
+                  "retention": {"type": "integer"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "beats": {
       "type": "array",
       "items": {

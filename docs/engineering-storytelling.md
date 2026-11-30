@@ -4,7 +4,7 @@ HIGH VOLTAGE LIFE kết hợp Problem-Driven Engineering Storytelling, Problem�
 
 ## Kịch bản và storyboard
 
-1. **Thiết lập tình huống.** Trong ba giây đầu, cho thấy một hành động cụ thể và gieo câu hỏi về điều sắp xảy ra. Ví dụ “Bạn kéo ba sợi dây qua một cột điện.” Nối trực tiếp với vấn đề cốt lõi. Bỏ lời chào, câu dẫn chung chung và chi tiết giật tít sai sự thật.
+1. **Thiết lập tình huống.** Vào thẳng hành động từ khung đầu. Cho người xem thấy điều chạy đúng trước khi một hệ quả bất ngờ xuất hiện. Nối trực tiếp với vấn đề cốt lõi qua hook đã duyệt.
 2. **Vận hành ban đầu.** Cho mô hình đơn giản vừa hình thành chạy thử. Vẽ được trạng thái ban đầu để làm mốc so sánh.
 3. **Bộc lộ vấn đề.** Cho hiện tượng trở nên nhìn thấy được trong chính hệ thống đang chạy. Dùng câu chuyển tự nhiên theo chủ đề. Đặt câu hỏi ngầm bằng một thay đổi mà cảnh sau sẽ giải thích.
 4. **Nguyên nhân và hậu quả.** Nối từng thay đổi vật lý với hệ quả quan sát được. Chọn đúng biểu diễn cho điện áp, điện trường, từ trường, lực, phát nhiệt, hồ quang, dòng sự cố hoặc chuyển trạng thái. Hạt trên dây AC minh họa hướng truyền năng lượng quy ước.
@@ -13,6 +13,14 @@ HIGH VOLTAGE LIFE kết hợp Problem-Driven Engineering Storytelling, Problem�
 7. **Tiết lộ thuật ngữ.** Gọi tên chính thức sau khi người xem hiểu cơ chế và vai trò. Giữ lời kết tự nhiên. Một bước có thể trải qua nhiều câu thoại, và các câu liên tiếp có thể cùng nằm trong một cảnh liên tục.
 
 Mỗi câu thoại có một nhịp hình đi kèm. Ghi mốc thời gian dự kiến, lời thoại, hành động nhìn thấy được, camera, kiểu dựng và hiệu ứng âm thanh khi cần. Khi nói tới thiết bị mới, cho thiết bị xuất hiện và gắn vào đúng vị trí. Khi nói tới sự cố, nguyên nhân, giải pháp hoặc kết quả, cho hệ thống đổi trạng thái đúng câu. Căn mốc cuối, karaoke và hoạt cảnh theo WAV Adam B sau khi kịch bản được duyệt. Giữ giọng nam TP.HCM đã chọn, khoảng nghỉ theo cụm ý, năng lượng ở hook, tương phản ở đoạn phát hiện và nhịp rõ ở đoạn giải thích. Tốc độ cơ sở Adam vẫn dùng cấu hình đã duyệt.
+
+## High Retention Engineering Hook
+
+- **Bắt đầu ở khung đầu tiên.** Cho người xem thấy và nghe một hành động cụ thể. Để hệ thống vừa lắp xong có vẻ chạy đúng, rồi tạo thay đổi hình hoặc âm thanh khi hệ quả bất ngờ xuất hiện. Tăng mức độ của vấn đề nếu có căn cứ và để ngỏ một câu hỏi mà thân bài sẽ trả lời. Bỏ logo intro, màn hình tiêu đề tĩnh và lời chào.
+- **Cho tình huống đủ thời gian.** Dùng 5–8 giây khi cần để người xem thấy đủ hành động, trạng thái bình thường và hệ quả. Hook có thể ngắn hơn nếu ba ý đã rõ. Tránh câu hỏi đứng riêng, giật tít hoặc dựng hiện tượng trái nguồn kỹ thuật. Câu cuối nối thẳng vào lời giải thích trong cùng track.
+- **Diễn giọng Adam B.** Bắt đầu chắc và dứt khoát, giữ tốc độ đã duyệt nhanh hơn khoảng 10–15%. Tăng năng lượng và cao độ ở từ khóa bất ngờ, thay nhịp giữa các vế và chốt âm cuối gọn. Giữ âm lượng tự nhiên. Chuyển hình trong lúc giọng vẫn chạy, giữ quy tắc Continuous Narration và Audio-Driven Animation.
+- **Dựng hành động theo lời.** Ưu tiên toàn cảnh 3D có chiều sâu khi quan hệ không gian giúp kể chuyện. Cho thiết bị lắp ráp và vận hành ngay khi được nhắc đến. Dùng camera có chủ đích, nhấn hình và âm thanh nhẹ đúng hành động hoặc từ khóa. Đặt nhịp đầu theo WAV và kiểm tra hình cùng lời ngay từ đầu video.
+- **Duyệt trước khi làm.** Soạn ba phiên bản văn bản khác nhau kèm ý tưởng hình. Chấm 1–5 theo sáu mục gồm sức hút giây đầu, tò mò, bất ngờ, khả năng minh họa 3D, kết nối với thân bài và tiềm năng giữ chân. Điểm là đánh giá biên tập. Đề xuất bản có tổng điểm cao nhất và trình cùng kịch bản. Chờ duyệt phiên bản hiện tại trước TTS, dựng ảnh hoặc render.
 
 ## Giọng đọc liền mạch và dựng theo âm thanh
 

@@ -13,18 +13,22 @@ const classify = (text, index, sentences) => {
   return 'explanation';
 };
 
-export function directNarration(display, pronounce, direction) {
+export function directNarration(display, pronounce, direction, {hookBeats = 0} = {}) {
   const continuous = direction.mode === 'continuous';
   const sentences = [...segmenter.segment(display.replace(/\s+/gu,' '))]
     .map(({segment})=>segment.trim())
     .filter(Boolean);
+  if (hookBeats && hookBeats >= sentences.length) throw new Error('Hook phải có nội dung nối tiếp trong cùng track.');
   const beats = sentences.map((displayText,index)=>{
-    const role = direction.roles.intro && index === 0 && openingSurprise.test(sentences[1] ?? '') ? 'intro'
+    const inHook = index < hookBeats;
+    const role = inHook ? 'hook'
+      : direction.roles.intro && index === 0 && openingSurprise.test(sentences[1] ?? '') ? 'intro'
       : direction.roles.intro && index === 1 && openingSurprise.test(displayText) ? 'hook'
       : continuous && index === 0 ? 'hook' : classify(displayText,index,sentences);
     // Add a prosodic boundary only after an unambiguous opening expression.
     const phrased=displayText.replace(/^(hóa ra|thì ra|tóm lại|bất ngờ thay) +(?=[\p{L}\p{N}])/iu,'$1, ');
-    return {role,displayText,spokenText:pronounce(phrased), ...direction.roles[role]};
+    const contour = inHook && index > 0 && /\?$/u.test(displayText) ? 'question' : direction.roles[role].contour;
+    return {role,displayText,spokenText:pronounce(phrased), ...direction.roles[role], contour};
   });
   if (continuous) {
     const [minimum, maximum] = direction.ordinaryPauseMs;
@@ -42,7 +46,7 @@ export function directNarration(display, pronounce, direction) {
         beat.pauseAfterMs = Math.min(maximum, Math.max(minimum, beat.pauseAfterMs, next.pauseBeforeMs ?? 0));
       }
     }
-    return {profile: direction.profile, mode: direction.mode, beats};
+    return {profile: direction.profile, mode: direction.mode, ...(hookBeats ? {hookBeats} : {}), beats};
   }
   return {profile:direction.profile,beats};
 }

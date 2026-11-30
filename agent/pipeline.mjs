@@ -207,7 +207,8 @@ const manifestPath = resolve(runDir, 'voice.manifest.json');
 const audioPath = resolve(runDir, 'voice.wav');
 await writeFile(narrationPath, `${narration}\n`, 'utf8');
 
-run('node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling']);
+run('node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling',
+  ...(plan.hook ? [`--hook-beats=${plan.hook.beatCount}`] : [])]);
 run('.venv-tts/bin/python', ['voice/python/synthesize_vieneu.py', manifestPath, audioPath]);
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const {fps, width, height} = production;

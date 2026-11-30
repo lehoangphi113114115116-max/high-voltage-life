@@ -19,6 +19,26 @@ const plan = {problem: 'Tải cần điện xoay chiều.', technicalChecks: ['�
 ].map(([phase, narration], index) => ({phase, narration, seconds: index ? 8 : 3, framing: index < 2 ? 'wide' : 'diagram',
   visual: 'Thể hiện phần hệ thống đang giải thích.', camera: 'Giữ hướng nhìn.', sound: 'Không dùng.',
   renderer: index < 2 ? '2.5D' : '2D', claims: [index < 2 ? 0 : 1]}))};
+const score = (value) => ({firstSecond: value, curiosity: value, surprise: value, animation3D: value, connection: value, retention: value});
+plan.hook = {selected: 'A', beatCount: 1, candidates: [
+  {id: 'A', narration: plan.beats[0].narration, visual: 'Tấm pin bắt sáng.', durationSeconds: 3, scores: score(5)},
+  {id: 'B', narration: 'Tấm pin đã có điện mà thiết bị còn im.', visual: 'Thiết bị tối.', durationSeconds: 4, scores: score(4)},
+  {id: 'C', narration: 'Nắng chiếu xuống mái nhà, nhưng đường điện vẫn dừng trước thiết bị.', visual: 'Lần theo tuyến dây.', durationSeconds: 5, scores: score(3)},
+]};
+
+test('new drafts bind the chosen multi-beat hook to three scored alternatives', () => {
+  const beats = structuredClone(plan.beats);
+  beats.splice(1, 0, {...beats[0], seconds: 4, narration: 'Có điện rồi, nhưng phần tải vẫn nằm im.'});
+  const hook = structuredClone(plan.hook);
+  hook.beatCount = 2;
+  hook.candidates[0].durationSeconds = 7;
+  hook.candidates[0].narration += ' ' + beats[1].narration;
+  const revised = {...plan, beats, hook};
+  validateScriptPlan(revised, research);
+  assert.throws(() => validateScriptPlan({...revised, hook: undefined}, research), /ba hook/u);
+  assert.throws(() => validateScriptPlan({...revised, hook: {...hook, selected:'B'}}, research), /điểm cao nhất/u);
+  assert.throws(() => validateScriptPlan({...revised, beats: plan.beats}, research), /khớp lời thoại/u);
+});
 
 test('validate story progression and preserve approved beats on the audio timeline', () => {
   validateScriptPlan(plan, research);

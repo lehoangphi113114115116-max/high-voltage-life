@@ -36,3 +36,12 @@ test('action hook gets energy and ordinary narration keeps short pauses', () => 
   assert.ok(beats.slice(0, -1).every(beat => beat.pauseAfterMs >= 100 && beat.pauseAfterMs <= 250));
   assert.equal(beats.at(-1).pauseAfterMs, 0);
 });
+
+test('approved multi-sentence opening uses the hook delivery in one continuous track', () => {
+  const text = 'Bạn nối nhà máy với thành phố. Bỗng đường dây nóng lên. Chuyện gì đang xảy ra? Dây dẫn có điện trở.';
+  const plan = directNarration(text, value => value, direction, {hookBeats: 3});
+  assert.equal(plan.hookBeats, 3);
+  assert.deepEqual(plan.beats.map(beat => beat.role), ['hook', 'hook', 'hook', 'explanation']);
+  assert.equal(plan.beats[2].contour, 'question');
+  assert.equal(plan.beats.map(beat => beat.displayText).join(' '), text);
+});

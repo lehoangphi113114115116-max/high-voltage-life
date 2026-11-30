@@ -50,6 +50,7 @@ Weights chính thức được cache trong `voice/models/`. Policy Cloud phải 
 ## Voice Director cho video mới
 
 Pipeline mặc định dùng `--science-storytelling` để đọc cấu hình Adam B đã duyệt và hoàn thiện một WAV liền mạch cho cả tập.
+Sau khi hook được duyệt, `--hook-beats=N` áp dụng cách nhấn mạnh cho toàn bộ đoạn mở. Bộ tổng hợp giữ vài mili giây ở đầu phụ âm và đưa lời đầu tiên vào khung hình đầu.
 `config/narration-direction.json` nhận diện nhịp dẫn, cú bất ngờ, câu hỏi, giải thích, phát hiện và kết luận. Bộ lập kế hoạch giữ văn bản phụ đề, rồi áp dụng từ điển phát âm cho lời đưa vào máy đọc.
 
 VieNeu v3 Turbo cung cấp waveform của preset Adam. Phần diễn giọng dùng

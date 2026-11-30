@@ -3,7 +3,7 @@ import {dirname, resolve} from "node:path";
 
 import {directNarration} from './voice-director.mjs';
 
-const [, , inputArg, outputArg, mode] = process.argv;
+const [, , inputArg, outputArg, mode, opening] = process.argv;
 if (!inputArg || !outputArg) {
   console.error("Cách dùng: npm run voice:prepare -- <script.txt> <manifest.json>");
   process.exit(1);
@@ -27,7 +27,9 @@ const spokenText = pronounce(displayText);
 let narration;
 if (mode === '--science-storytelling') {
   const direction = JSON.parse(await readFile(resolve(root, 'voice/config/narration-direction.json'), 'utf8'));
-  narration = directNarration(displayText, pronounce, direction);
+  const hookBeats = opening === undefined ? 0 : Number(opening.match(/^--hook-beats=([1-9]\d*)$/u)?.[1]);
+  if (!Number.isSafeInteger(hookBeats)) throw new Error('--hook-beats cần số nhịp mở đầu đã duyệt.');
+  narration = directNarration(displayText, pronounce, direction, {hookBeats});
 }
 
 const outputPath = resolve(root, outputArg);

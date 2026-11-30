@@ -145,6 +145,14 @@ def main() -> None:
                 audible = np.flatnonzero(np.abs(samples) >= 0.004)
                 if not audible.size:
                     raise ValueError(f"Nhịp lời {index + 1} không có giọng đọc nghe được.")
+                if index == 0 and manifest["narration"].get("hookBeats"):
+                    # Retain a few milliseconds for the first consonant while
+                    # bringing the spoken onset into the first video frame.
+                    lead = max(0, audible[0] - round(0.008 * sample_rate))
+                    samples = samples[lead:].copy()
+                    audible = audible - lead
+                    fade = min(round(0.004 * sample_rate), samples.size)
+                    samples[:fade] *= np.linspace(0, 1, fade)
                 if index:
                     planned = round(beats[index - 1]["pauseAfterMs"] * sample_rate / 1000)
                     pad = max(0, planned - previous_tail - audible[0])
