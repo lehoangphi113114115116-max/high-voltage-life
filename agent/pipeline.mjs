@@ -136,7 +136,7 @@ function remotionArgs(project, runDir) {
 async function renderProject(project, runDir) {
   if (project.narrationTiming?.mode === 'continuous') {
     const {pacing} = analyzeNarration(resolve(root, 'public', project.audioPath), project.narrationTiming.beats);
-    if (pacing.status === 'revise') throw new Error('Kiểm tra waveform trước khi xuất thất bại. Sửa WAV và gửi bản duyệt mới.');
+    if (pacing.status === 'revise') throw new Error('Không phát hiện lời đọc trong WAV trước khi xuất. Kiểm tra nguồn âm thanh rồi gửi bản duyệt mới.');
   }
   const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
   const [entry, id, ...options] = remotionArgs(project, runDir);
@@ -216,7 +216,8 @@ const voiceReport = JSON.parse(await readFile(resolve(runDir, 'voice.report.json
 const beats = voiceReport.narration?.beats ?? [];
 const {duration: audioDuration, active, pacing} = analyzeNarration(audioPath, beats);
 await writeFile(resolve(runDir, 'voice-pacing.json'), JSON.stringify(pacing, null, 2) + '\n');
-if (pacing.status === 'revise') throw new Error('Nhịp lời có khoảng lặng bất thường. Kiểm tra voice-pacing.json và sửa WAV trước khi dựng hình.');
+if (pacing.status === 'revise') throw new Error('Không phát hiện lời đọc trong WAV. Kiểm tra nguồn âm thanh trước khi dựng hình.');
+if (pacing.status === 'review') console.warn('Nghe lại các mốc trong voice-pacing.json để đánh giá nhịp kể. Giữ khoảng nghỉ có chủ đích.');
 const durationInFrames = Math.ceil((audioDuration + 0.35) * fps);
 const alignment = alignNarration(manifest.displayText, beats, {duration: audioDuration, active});
 const {karaoke} = alignment;

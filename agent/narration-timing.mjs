@@ -4,10 +4,18 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import direction from '../voice/config/narration-direction.json' with {type: 'json'};
 
-const ordinaryPauseMs = direction.ordinaryPauseMs;
-const [minimumPauseMs, ordinaryLimitMs] = ordinaryPauseMs;
-const reviewLimitMs = 350;
-const emphasisLimitMs = 650;
+const {phraseMs, sentenceMs, anticipationMs, reflectionMs} = direction.pacing;
+const pauseRangesMs = {phrase: phraseMs, sentence: sentenceMs, reveal: anticipationMs,
+  suspense: anticipationMs, question: reflectionMs, climax: reflectionMs};
+
+function pauseContext(startMs, endMs, beats) {
+  const index = beats.findIndex((beat, i) => {
+    const next = beats[i+1];
+    return next && startMs >= beat.startMs && endMs <= next.endMs
+      && startMs <= beat.endMs + 40 && endMs >= next.startMs - 40;
+  });
+  return beats[index]?.pauseAfterReason ?? (index === -1 ? 'phrase' : 'sentence');
+}
 
 export function analyzeNarration(audioPath, beats = []) {
   const duration = Number(execFileSync('ffprobe', [
@@ -16,7 +24,7 @@ export function analyzeNarration(audioPath, beats = []) {
   if (!Number.isFinite(duration) || duration <= 0) throw new Error('WAV thuyết minh không có thời lượng hợp lệ.');
   // silencedetect reports to stderr, independently of the audio output.
   const result = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', audioPath,
-    '-af', `silencedetect=noise=-40dB:d=${minimumPauseMs / 1000}`, '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
+    '-af', `silencedetect=noise=-40dB:d=${phraseMs[0] / 1000}`, '-f', 'null', '-'], {encoding: 'utf8', maxBuffer: 8 * 1024 * 1024});
   if (result.status !== 0) throw new Error('Không đọc được waveform thuyết minh.', {cause: result.error ?? result.stderr});
   const silence = [];
   let start;
@@ -40,19 +48,18 @@ export function analyzeNarration(audioPath, beats = []) {
     const startMs = Math.round(gap.start * 1000);
     const endMs = Math.round(gap.end * 1000);
     const durationMs = endMs - startMs;
-    const index = beats.findIndex((beat, i) => beat.pauseAfterReason && beats[i+1]
-      && startMs <= beat.endMs + 40 && endMs >= beats[i+1].startMs - 40
-      && startMs >= beat.startMs && endMs <= beats[i+1].endMs);
-    const reason = index === -1 ? null : beats[index].pauseAfterReason;
-    const status = durationMs > (reason ? emphasisLimitMs : reviewLimitMs) ? 'revise'
-      : durationMs > ordinaryLimitMs && !reason ? 'review' : 'ok';
-    return {startMs, endMs, durationMs, reason, status};
+    const reason = pauseContext(startMs,endMs,beats);
+    const [minimum,maximum] = pauseRangesMs[reason] ?? sentenceMs;
+    const edge = startMs === 0 || endMs === Math.round(duration * 1000);
+    // The ranges prompt a listening check. Longer gulps of air or strategic
+    // silences can be appropriate and do not block production by duration alone.
+    const needsListening = edge ? durationMs > sentenceMs[1] : durationMs < minimum || durationMs > maximum;
+    return {startMs, endMs, durationMs, reason: edge ? 'edge' : reason, status: needsListening ? 'review' : 'ok'};
   });
   const pacing = {
-    status: !active.length || gaps.some(gap => gap.status === 'revise') ? 'revise'
-      : gaps.some(gap => gap.status === 'review') ? 'review' : 'passed',
+    status: !active.length ? 'revise' : gaps.some(gap => gap.status === 'review') ? 'review' : 'passed',
     durationMs: Math.round(duration * 1000),
-    ordinaryPauseMs,
+    rangesMs: pauseRangesMs,
     gaps,
   };
   return {duration, active, pacing};

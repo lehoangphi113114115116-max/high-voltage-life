@@ -125,12 +125,13 @@ def main() -> None:
             if not samples.size:
                 raise ValueError(f"Nhịp lời {index + 1} không có âm thanh.")
             if directed:
-                # Keep a quiet margin around the speech and remove only longer
-                # engine padding. A short taper avoids clicks at beat boundaries.
-                active = np.flatnonzero(np.abs(samples) >= 0.002)
+                # Only strip near-silent engine padding at the outer edges.
+                # Leave quiet breaths and any pauses inside the synthesized phrase.
+                padding_floor = 0.00016 if continuous else 0.002
+                active = np.flatnonzero(np.abs(samples) >= padding_floor)
                 if active.size:
                     first = max(0, active[0] - round(0.045 * sample_rate))
-                    last = min(samples.size, active[-1] + 1 + round(0.065 * sample_rate))
+                    last = min(samples.size, active[-1] + 1 + round((0.09 if continuous else 0.065) * sample_rate))
                     samples = samples[first:last].copy()
                     fade = min(round(0.006 * sample_rate), samples.size // 2)
                     if fade:
@@ -138,7 +139,7 @@ def main() -> None:
                         samples[:fade] *= ramp
                         samples[-fade:] *= ramp[::-1]
             if expressive:
-                samples = shape_beat(samples, sample_rate, beat["contour"])
+                samples = shape_beat(samples, sample_rate, beat["contour"], emphasis=beat.get("emphasis"))
             if continuous:
                 # Count the quiet edges already in the shaped speech as part
                 # of the semantic pause, rather than adding a second pause.
@@ -166,8 +167,10 @@ def main() -> None:
                 "startMs": round(cursor * 1000 / sample_rate),
                 "endMs": round((cursor + samples.size) * 1000 / sample_rate),
                 "speed": round(rate, 4),
-                **({"pauseAfterReason": beat["pauseAfterReason"]}
+                **({"pauseAfterMs": beat["pauseAfterMs"], "pauseAfterReason": beat["pauseAfterReason"]}
                    if continuous and "pauseAfterReason" in beat else {}),
+                **({"contour": beat["contour"]} if expressive else {}),
+                **({"emphasis": beat["emphasis"]["phrase"]} if "emphasis" in beat else {}),
             })
             pause_ms = 0
             if not continuous and index + 1 < len(beats):

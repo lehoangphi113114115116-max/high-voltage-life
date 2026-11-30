@@ -29,7 +29,10 @@ def estimate_seconds(seconds: float, contour: str) -> float:
     return float(fit_tier(*duration_tier(DIRECTING["curves"][contour], seconds))[-1])
 
 
-def shape_beat(samples: np.ndarray, sample_rate: int, contour: str, *, fit_samples: int | None = None) -> np.ndarray:
+def shape_beat(
+    samples: np.ndarray, sample_rate: int, contour: str, *,
+    fit_samples: int | None = None, emphasis: dict | None = None,
+) -> np.ndarray:
     """Adjust register, level and local timing over a beat while retaining its waveform and tones."""
     try:
         import parselmouth
@@ -44,10 +47,27 @@ def shape_beat(samples: np.ndarray, sample_rate: int, contour: str, *, fit_sampl
     original_pitch = call(manipulation, "Extract pitch tier")
     pitch = call("Create PitchTier", "Adam B pitch", 0, seconds)
     pitch_offset = PchipInterpolator(curve["x"], curve["pitch"])
-    for index in range(1, call(original_pitch, "Get number of points") + 1):
+
+    def focus(position: float) -> float:
+        if not emphasis:
+            return 0.0
+        start, end = emphasis["start"], emphasis["end"]
+        center = (start + end) / 2
+        width = max(0.065, (end - start) / 2.3)
+        accent = np.exp(-0.5 * ((position - center) / width) ** 2)
+        anticipation = np.exp(-0.5 * ((position - max(0.02, start - 0.065)) / 0.05) ** 2) if start > 0.13 else 0.0
+        # A broad curve raises the register over the phrase and leaves lexical tones intact.
+        return float(0.95 * accent - 0.42 * anticipation)
+
+    point_count = call(original_pitch, "Get number of points")
+    first_voice = call(original_pitch, "Get time from index", 1) if point_count else 0
+    last_voice = call(original_pitch, "Get time from index", point_count) if point_count > 1 else seconds
+    spoken_span = max(0.05, last_voice - first_voice)
+    for index in range(1, point_count + 1):
         time = call(original_pitch, "Get time from index", index)
         f0 = call(original_pitch, "Get value at index", index)
         semitones = float(pitch_offset(time / seconds)) * DIRECTING["pitchStrength"]
+        semitones += focus((time - first_voice) / spoken_span)
         call(pitch, "Add point", time, f0 * 2 ** (semitones / 12))
     if call(pitch, "Get number of points"):
         call([manipulation, pitch], "Replace pitch tier")

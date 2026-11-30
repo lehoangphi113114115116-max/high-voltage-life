@@ -12,7 +12,7 @@ test('choose roles per sentence while preserving technical names and caption tex
   assert.match(beats[3].spokenText,/^Hóa ra, /u);
   assert.equal(beats[2].pauseAfterMs, beats[3].pauseBeforeMs);
   assert.equal(beats[2].pauseAfterReason, 'reveal');
-  assert.ok(beats[4].speedFactor<beats[0].speedFactor);
+  assert.ok(beats[3].speedFactor<beats[0].speedFactor);
 });
 test('respect decimal points and wrapped terminology',()=>{
   const {beats}=directNarration('Điện áp là 22.5 kV ở máy\nbiến áp. Vì sao vậy?',text=>text,direction);
@@ -23,25 +23,40 @@ test('Adam B distinguishes lead-in, unexpected event and question',()=>{
   const text='Bạn đang bơi ngoài biển. Bỗng một tia sét đánh xuống mặt nước. Vì sao bạn vẫn có thể bị điện giật?';
   const plan=directNarration(text,value=>value,direction);
   assert.equal(plan.profile,'expressive-science-storyteller-b');
-  assert.deepEqual(plan.beats.map(beat=>beat.contour),['lead','hook','question']);
-  assert.equal(plan.beats[1].pauseAfterMs,318);
+  assert.deepEqual(plan.beats.map(beat=>beat.contour),['hook-lead','hook-surprise','question']);
+  assert.equal(plan.beats[1].pauseAfterMs,direction.pacing.beforeHookQuestionMs);
   assert.equal(plan.beats[1].pauseAfterReason,'suspense');
   assert.equal(plan.beats.map(beat=>beat.displayText).join(' '),text);
 });
 
-test('action hook gets energy and ordinary narration keeps short pauses', () => {
+test('action hook gets energy and sentence pauses follow meaning', () => {
   const {mode, beats} = directNarration('Thành phố bật thêm đèn. Dây dẫn bắt đầu nóng. Tóm lại, hãy so sánh cùng công suất.', value => value, direction);
   assert.equal(mode, 'continuous');
   assert.equal(beats[0].role, 'hook');
-  assert.ok(beats.slice(0, -1).every(beat => beat.pauseAfterMs >= 100 && beat.pauseAfterMs <= 250));
+  const [min,max] = direction.pacing.sentenceMs;
+  assert.ok(beats.slice(0,-1).every(beat=>beat.pauseAfterReason==='sentence' && beat.pauseAfterMs>=min && beat.pauseAfterMs<=max));
   assert.equal(beats.at(-1).pauseAfterMs, 0);
 });
 
 test('approved multi-sentence opening uses the hook delivery in one continuous track', () => {
-  const text = 'Bạn nối nhà máy với thành phố. Bỗng đường dây nóng lên. Chuyện gì đang xảy ra? Dây dẫn có điện trở.';
+  const text = 'Bạn nối nhà máy với thành phố. Đèn sáng rồi, nhưng càng nhiều nhà bật điện, sợi dây lại càng nóng. Chuyện gì đang xảy ra? Dây dẫn có điện trở.';
   const plan = directNarration(text, value => value, direction, {hookBeats: 3});
   assert.equal(plan.hookBeats, 3);
-  assert.deepEqual(plan.beats.map(beat => beat.role), ['hook', 'hook', 'hook', 'explanation']);
+  assert.deepEqual(plan.beats.map(beat => beat.role), ['intro', 'surprise', 'question', 'explanation']);
+  assert.equal(plan.beats[0].pauseAfterReason,'reveal');
+  assert.equal(plan.beats[1].pauseAfterReason,'suspense');
+  assert.equal(plan.beats[1].emphasis.phrase,'sợi dây lại càng nóng');
   assert.equal(plan.beats[2].contour, 'question');
+  assert.equal(plan.beats[2].pauseAfterReason, 'question');
+  assert.equal(plan.beats[2].pauseAfterMs, direction.pacing.afterHookQuestionMs);
   assert.equal(plan.beats.map(beat => beat.displayText).join(' '), text);
+});
+
+test('engine has a distinct contour for each story role in the production profile', async () => {
+  const {default: expressive} = await import('../config/expressive-b.json', {with:{type:'json'}});
+  const text = 'Bạn nối một tuyến điện. Ban đầu tải ở mức thấp. Vì thế dây dẫn phát nhiệt. Để giảm phát nhiệt ta nâng áp. Chạy lại, dây tỏa ít nhiệt hơn. Đó là lý do ta dùng máy biến áp.';
+  const {beats} = directNarration(text, value=>value,direction);
+  assert.deepEqual(beats.map(beat=>beat.role),['hook','setup','consequence','solution','result','conclusion']);
+  assert.equal(beats[4].pauseAfterReason,'climax');
+  assert.ok(Object.values(direction.roles).every(({contour})=>expressive.curves[contour]));
 });

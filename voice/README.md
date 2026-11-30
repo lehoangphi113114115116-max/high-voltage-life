@@ -51,14 +51,15 @@ Weights chính thức được cache trong `voice/models/`. Policy Cloud phải 
 
 Pipeline mặc định dùng `--science-storytelling` để đọc cấu hình Adam B đã duyệt và hoàn thiện một WAV liền mạch cho cả tập.
 Sau khi hook được duyệt, `--hook-beats=N` áp dụng cách nhấn mạnh cho toàn bộ đoạn mở. Bộ tổng hợp giữ vài mili giây ở đầu phụ âm và đưa lời đầu tiên vào khung hình đầu.
-`config/narration-direction.json` nhận diện nhịp dẫn, cú bất ngờ, câu hỏi, giải thích, phát hiện và kết luận. Bộ lập kế hoạch giữ văn bản phụ đề, rồi áp dụng từ điển phát âm cho lời đưa vào máy đọc.
+`config/narration-direction.json` nhận diện nhịp dẫn, cú bất ngờ, câu hỏi, thiết lập tình huống, hậu quả, giải thích, giải pháp, kết quả và kết luận. Bộ lập kế hoạch giữ văn bản phụ đề, rồi áp dụng từ điển phát âm cho lời đưa vào máy đọc.
 
 VieNeu v3 Turbo cung cấp waveform của preset Adam. Phần diễn giọng dùng
 `config/expressive-b.json` và `python/expressive_prosody.py`. Mỗi nhịp có đường
 cao độ, cường độ và trường độ riêng theo vai trò, xây trên cao độ hữu thanh
 của bản đọc. `atempo` giữ tốc độ đã chốt theo vai trò. Với chế độ `continuous`,
-phần yên ở hai mép của âm đã tính vào khoảng nghỉ 100–250 ms của mạch kể.
-Khoảng dài hơn được đánh dấu theo ngữ nghĩa cho cú hé lộ hoặc hồi hộp.
+phần yên ở hai mép của âm đã tính vào khoảng nghỉ theo ngữ nghĩa. Giữ hơi thở và khoảng nghỉ bên trong câu.
+Tham khảo 100–200 ms giữa cụm ý, 250–400 ms giữa câu, 300–500 ms trước cú bất ngờ và 400–700 ms sau câu hỏi hoặc cao trào.
+Cụm nhấn được ước lượng theo lời thoại; nghe lại để xác nhận điểm nhấn và thanh điệu.
 Hậu kỳ dùng bộ xử lý cục bộ `praat-parselmouth`
 đã ghim trong `requirements-cpu.txt`.
 
@@ -66,4 +67,4 @@ Mốc đầu và cuối câu được ghi từ số mẫu âm sau xử lý. Pipe
 đó và vùng có tiếng trong WAV cuối để ước lượng timestamp từng từ và cụm từ
 cho karaoke và storyboard. Kiểm tra điểm nhấn cần chính xác theo từ bằng cách
 nghe WAV và xác nhận trên waveform. `voice-pacing.json` báo khoảng nghỉ đo
-được và các đoạn cần nghe lại trước khi xuất. Manifest cũ vẫn dùng chế độ đã ghi.
+được và các mốc cần nghe lại trước khi dựng. Độ dài khoảng nghỉ là tín hiệu biên tập. Manifest cũ vẫn dùng vai trò và khoảng nghỉ đã ghi.
