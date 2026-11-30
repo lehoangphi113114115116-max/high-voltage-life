@@ -32,6 +32,8 @@ Dùng **Sét đánh xuống biển, bản 02** làm chuẩn về mức chuyển 
 
 `agent/visual-defaults.json` đặt nhịp chuyển động nền, tiền cảnh, góc máy và các mốc xuất hiện của sơ đồ cho pipeline chuẩn. Composition riêng dùng các chuyển động tương ứng với chủ thể và nguồn kỹ thuật. Hai hình ở hai thời điểm của một cảnh trọng tâm giúp người dùng xem trước diễn biến trong gói duyệt.
 
+Khi chủ đề bắt đầu từ một hiện tượng đời thường và cần thấy cơ chế bên trong, tham khảo [cách viết hook và dựng cảnh cận/mặt cắt](reference-reel-1140807808496612.md#áp-dụng-vào-high-voltage-life). Ở đoạn giải thích chính, ghép từng cụm lời với trạng thái hoặc chuyển động người xem cần thấy.
+
 ## Quy trình duyệt trước khi render
 
 - Chủ đề mới đi qua Technical Research rồi tới kịch bản, storyboard và lựa chọn hình ảnh. Gói duyệt ở `agent/runs/<chủ-đề>/draft-*/review.md` kèm ảnh PNG trong thư mục `frames/`. Kịch bản gồm hook và lời thoại theo cảnh. Mỗi cảnh ghi mục đích, loại hình, góc nhìn, chuyển động, chuyển cảnh, công thức hoặc footage nếu dùng.
