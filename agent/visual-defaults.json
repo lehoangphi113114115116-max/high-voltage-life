@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "toolDirector": {"manifest": "agent/tool-manifest.json", "plan": "tool-plan.json", "engine": "remotion"},
   "illustrationSystem": {"entrypoint": "src/illustration/index.ts", "guide": "docs/illustration-system.md", "example": "src/examples/ReusableIllustrationExample.tsx", "sf6Reference": "src/examples/sf6-v2/SF6BreakerScene.tsx"},
   "production": {
@@ -19,6 +19,13 @@
   "actionDirection": {"selection": "choose-only-actions-relevant-to-narration-and-physical-state", "examples": {"bird": ["fly", "flap-wings", "land", "perch"], "cloud": ["drift"], "smoke": ["rise-and-dissipate-only-where-physically-appropriate"], "equipment": ["change-operating-state-with-technical-evidence"], "energizedWire": ["continuous-energy-particles"]}, "cameraMotionAloneIsInsufficient": true},
   "depthDirection": {"layers": ["background", "midground", "foreground"], "perspective": "coherent", "parallax": "layer-dependent", "camera": "smooth-pan-or-zoom-motivated-by-story"},
   "scenePacing": "few-focused-scenes-with-motivated-transitions",
+  "motionReference": {
+    "episode": "Sét đánh xuống biển — bản 02",
+    "reviewGuide": "docs/visual-direction.md#chuyển-động-theo-lớp",
+    "staging": ["establish-the-subject", "reveal-the-process-in-steps", "show-its-effect"],
+    "independentLayers": ["subject-action", "context-motion", "motivated-camera"],
+    "reviewFrames": "show-two-distinct-stages-of-key-movements-when-useful"
+  },
   "electricalAnimation": {"requiredOnEnergizedWires": true, "particles": "small-yellow-dots-with-subtle-glow", "motion": "continuous-frame-driven-along-conductor", "direction": "declared-source-to-load-with-explicit-reverse", "terminalPulse": "subtle-optional", "deenergized": "no-flow", "meaning": "conventional-energy-flow-indicator-not-electron-speed-or-instantaneous-AC-current"},
   "storytelling": "visual-first-scientific-explainer",
   "approvedReference": {
@@ -40,11 +47,17 @@
   "text": {"allowed": ["karaoke", "essential-keywords", "essential-technical-labels"], "persistentHeadline": false, "paragraphs": false},
   "explanation": {"schematics": "only-when-needed", "formulas": "only-when-needed", "charts": "only-when-needed"},
   "sceneDetail": {
-    "backgroundTravel": 112,
-    "foregroundTravel": 96,
+    "backgroundTravel": 132,
+    "foregroundTravel": 158,
     "detailZoom": 1.32,
     "transitionSeconds": 0.46,
-    "cutawaySweep": 0.82
+    "cutawaySweep": 1.02,
+    "layeredMotion": {
+      "cameraDrift": 24,
+      "cloudTravel": 88,
+      "foregroundSway": 2.8,
+      "diagramRevealSeconds": 0.52
+    }
   },
   "sceneRenderers": {"breakerContact3D": true},
   "dimensions": {"default": "2.5D-illustration", "principles": "animated-2D", "3D": "only-when-spatial-understanding-requires-it"},

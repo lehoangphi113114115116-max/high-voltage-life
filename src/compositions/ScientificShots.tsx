@@ -19,6 +19,7 @@ type SceneDetail = {
   detailZoom: number;
   transitionSeconds: number;
   cutawaySweep: number;
+  layeredMotion?: {cameraDrift: number; cloudTravel: number; foregroundSway: number; diagramRevealSeconds: number};
 };
 export type ScientificScene = MotionScene & {
   visualDirection: {shot: Shot; technicalEvidence?: {depiction: string}; detail?: SceneDetail};
@@ -40,6 +41,7 @@ const SiteScenery = ({setting}: {setting: SceneDetail['setting']}) => {
 const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number; fps: number}) => {
   const {shot, detail: direction} = scene.visualDirection;
   const {subject, framing, action, actionFrame, technicalCue, renderer} = shot;
+  const layered = direction?.layeredMotion;
   const age = Math.max(0, frame - scene.startFrame);
   const move = motionProgress(age, 0, Math.max(1, scene.endFrame - scene.startFrame));
   const land = action === 'land' ? motionProgress(age, 0, Math.min(fps, Math.max(1, scene.endFrame - scene.startFrame))) : 1;
@@ -50,7 +52,19 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   const diagram = framing === 'diagram';
   const danger = action === 'compare-paths';
   const sky = diagram ? '#e0eff0' : '#84c6eb';
-  const cameraX = move * (direction?.backgroundTravel ?? 65);
+  const seconds = age / fps;
+  const cloudOffset = (layer: number) => layered
+    ? Math.sin(seconds * (.68 + layer * .24) + layer) * layered.cloudTravel * (.27 + layer * .14)
+    : 0;
+  const treeSway = (phase: number) => layered ? Math.sin(seconds * 2.1 + phase) * layered.foregroundSway : 0;
+  const drift = layered ? layered.cameraDrift * Math.sin(seconds * .57) : 0;
+  const cameraX = move * (direction?.backgroundTravel ?? 65) + drift;
+  const revealFrames = (layered?.diagramRevealSeconds ?? 0) * fps;
+  const cueOpacity = (index: number) => {
+    if (!layered) return 1;
+    const start = revealFrames * index * .58;
+    return motionProgress(age, start, start + revealFrames);
+  };
   const closeup = direction
     ? `translate(${540 - move * 46} 960) scale(${1.12 + (direction.detailZoom - 1.12) * move}) translate(-540 -960)`
     : `translate(${-190 - move * 40} -300) scale(1.4)`;
@@ -58,9 +72,10 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   return <AbsoluteFill style={{background: `linear-gradient(${sky}, #f1f5dc 72%, #77a677)`}}>
     <IllustrationScene
       background={useDepth && <ParallaxLayer cameraX={cameraX} depth={.3}>
-        <Cloud x={180} y={620} scale={1.3}/><Cloud x={855} y={680}/>
+        <Cloud x={180 + cloudOffset(0)} y={620} scale={1.3}/>
+        <Cloud x={855 + cloudOffset(1)} y={680}/>
         {direction && <>
-          <Cloud x={485} y={575} scale={.62}/>
+          <Cloud x={485 + cloudOffset(2)} y={575} scale={.62}/>
           <path d="M -150 1190 Q 153 880 418 1115 T 1250 1000 V 1470 H -150Z" fill="#a2c2b1"/>
         </>}
         <path d="M -100 1350 Q 200 1000 570 1290 Q 900 1110 1200 1290 V 1920 H -100 Z" fill="#83ad8f"/>
@@ -87,8 +102,9 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
           </>}
         </g>}
       </>}
-      foreground={useDepth && (framing === 'wide' || Boolean(direction)) && <ParallaxLayer cameraX={move*(direction?.foregroundTravel ?? 55)} depth={1}>
-        <Tree x={75} y={1470}/><Tree x={1030} y={1500}/>
+      foreground={useDepth && (framing === 'wide' || Boolean(direction)) && <ParallaxLayer cameraX={move*(direction?.foregroundTravel ?? 55) + drift*.74} depth={1}>
+        <g transform={`rotate(${treeSway(.3)} 75 1470)`}><Tree x={75} y={1470}/></g>
+        <g transform={`rotate(${treeSway(2.7)} 1030 1500)`}><Tree x={1030} y={1500}/></g>
         {direction && <g transform="translate(200 655) scale(.54)" opacity=".8">
           <Tree x={160} y={1510}/><Tree x={1420} y={1550}/>
         </g>}
@@ -96,12 +112,12 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
       labels={scene.visualDirection.technicalEvidence && <div style={{position: 'absolute', top: '69%', width: '100%',
         textAlign: 'center', color: '#203e4f', font: '700 32px Arial'}}>Minh họa nguyên lý</div>}
       technicalOverlay={technicalCue === 'potential' && <g fontFamily="Arial" fontWeight="700" fill="#203e4f" textAnchor="middle">
-        {subject === 'bird' && danger && <path d="M 350 990 Q 490 850 730 878" stroke="#c95427" strokeWidth="5" fill="none" strokeDasharray="14 8" strokeDashoffset={-age * 2}/>}
-        {[350,730].map((x,i) => <g key={x} transform={`translate(${x} ${danger && i ? 878 : 990})`}>
+        {subject === 'bird' && danger && <path d="M 350 990 Q 490 850 730 878" stroke="#c95427" strokeWidth="5" fill="none" strokeDasharray="14 8" strokeDashoffset={-age * 2} opacity={cueOpacity(2)}/>}
+        {[350,730].map((x,i) => <g key={x} opacity={cueOpacity(i)} transform={`translate(${x} ${danger && i ? 878 : 990})`}>
           <circle r={12 + 2*Math.sin(age / 8)} fill={danger && i ? '#c95427' : '#f5b921'}/>
           <text y={-29} fontSize="33">{i ? 'V₂' : 'V₁'}</text>
         </g>)}
-        <text x="540" y="1120" fontSize="44">{subject === 'bird' && !danger ? 'V₁ ≈ V₂' : 'ΔV = V₁ − V₂'}</text>
+        <text x="540" y="1120" fontSize="44" opacity={cueOpacity(2)}>{subject === 'bird' && !danger ? 'V₁ ≈ V₂' : 'ΔV = V₁ − V₂'}</text>
       </g>}
     />
   </AbsoluteFill>;

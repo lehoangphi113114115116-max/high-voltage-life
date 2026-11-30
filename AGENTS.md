@@ -28,6 +28,8 @@ Phong cách đã chốt: **Colorful Technical Animation** — Remotion + React +
 
 Đọc và áp dụng `agent/visual-defaults.json` và `docs/visual-direction.md` khi lập storyboard hoặc dựng video.
 
+Bản “Sét đánh xuống biển” 02 là mẫu về mức chuyển động. Tách hành động chính, chuyển động bối cảnh và camera. Dựng hành động theo ba nhịp, cho thấy chủ thể trước, hé lộ diễn biến theo lời đọc rồi thể hiện kết quả. Chọn điểm nhìn rõ và giữ có chủ đích khi cần quan sát. Với cảnh trọng tâm, dùng hai khung hình ở hai nhịp khác nhau nếu cần để người dùng thấy thay đổi. Xem [chuyển động theo lớp](docs/visual-direction.md#chuyển-động-theo-lớp).
+
 Mẫu phong cách đã duyệt là preview điện gió V2 (`HVL-WIND-POWER-PREVIEW`). Giữ mật độ hình có chủ đích, điểm nhìn chính rõ, chuyển động độc lập theo lớp, camera bám đối tượng và chuyển cảnh ăn khớp hình hoặc hành động. Mỗi nhịp 1–2 giây nên có một diễn biến có ý nghĩa. Chọn bối cảnh, hành động và sơ đồ theo chủ đề mới.
 
 Thuyết minh khoa học dùng Adam và hồ sơ `voice/config/narration-direction.json`. Voice Director tự chọn nhịp câu mở, giới thiệu hiện tượng, giải thích, phát hiện và kết luận. Viết câu hỏi thật ngắn để mở ý và dành câu riêng cho phát hiện quan trọng để Voice Director có thể tạo khoảng nghỉ trước đó. Giữ từ điển phát âm, đối chiếu karaoke với WAV đã hoàn tất. VieNeu v3 Turbo không đọc chỉ thị cảm xúc riêng.

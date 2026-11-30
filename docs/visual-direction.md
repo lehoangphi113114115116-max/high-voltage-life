@@ -24,6 +24,14 @@ Bộ dựng có hoạt cảnh chim đáp dây, sơ đồ hiệu điện thế, t
 
 Preview điện gió V2 đã được duyệt là mẫu chuẩn. Mã ở `src/compositions/WindPowerPreview.tsx`, composition `HVL-WIND-POWER-PREVIEW`, bản MP4 tham chiếu trong Cloud ở `out/hvl-wind-power-preview-v2.mp4`. Mã dựng, timeline karaoke và công cụ chuẩn bị WAV nằm trong Git. WAV và MP4 là đầu ra sinh tự động. Dùng mẫu để so sánh cách đặt điểm nhìn, ánh sáng, các lớp chuyển động, cú máy bám chủ thể và chuyển cảnh khớp hành động. Chọn diễn tiến hình ảnh mới cho mỗi chủ đề. Dùng footage có quyền sử dụng như một lớp bổ trợ khi nó làm rõ lời đọc.
 
+## Chuyển động theo lớp
+
+Dùng **Sét đánh xuống biển, bản 02** làm chuẩn về mức chuyển động. Người bơi quạt tay theo nhịp riêng. Sóng, gợn nước và mây chuyển động ở các lớp khác nhau. Góc máy hạ thấp khi cần thấy đường dòng điện dưới mặt nước. Nhãn hiện cùng câu giải thích, và đồng hồ thay đổi trạng thái đúng lúc lời đọc nói tới tiếng sấm mới.
+
+Áp dụng nguyên tắc này cho từng chủ đề. Tạo điểm nhìn rõ, chia diễn biến theo lời đọc và đặt chuyển động nền, chủ thể, camera ở các nhịp độc lập. Cảnh giải thích có thể chuyển từ bối cảnh tới chi tiết, sau đó trở về toàn cảnh để thấy kết quả. Khi sơ đồ cần nhiều mốc, lần lượt vẽ từng mốc và làm sáng đúng phần đang giải thích. Giữ máy ổn định khi người xem cần đọc một quan hệ kỹ thuật.
+
+`agent/visual-defaults.json` đặt nhịp chuyển động nền, tiền cảnh, góc máy và các mốc xuất hiện của sơ đồ cho pipeline chuẩn. Composition riêng dùng các chuyển động tương ứng với chủ thể và nguồn kỹ thuật. Hai hình ở hai thời điểm của một cảnh trọng tâm giúp người dùng xem trước diễn biến trong gói duyệt.
+
 ## Quy trình duyệt trước khi render
 
 - Chủ đề mới đi qua Technical Research rồi tới kịch bản, storyboard và lựa chọn hình ảnh. Gói duyệt ở `agent/runs/<chủ-đề>/draft-*/review.md` kèm ảnh PNG trong thư mục `frames/`. Kịch bản gồm hook và lời thoại theo cảnh. Mỗi cảnh ghi mục đích, loại hình, góc nhìn, chuyển động, chuyển cảnh, công thức hoặc footage nếu dùng.
