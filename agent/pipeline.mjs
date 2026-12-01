@@ -4,7 +4,7 @@ import {existsSync} from 'node:fs';
 import {basename, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {approvedProject, composition, prepareReview, reviewNames} from './review.mjs';
-import {approvedScript, prepareScriptReview, writeScriptPlan} from './script-plan.mjs';
+import {approvedScript, prepareScriptReview, scriptFiles, writeScriptPlan} from './script-plan.mjs';
 import visualDefaults from './visual-defaults.json' with {type:'json'};
 import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
@@ -136,7 +136,8 @@ function remotionArgs(project, runDir) {
 
 async function renderProject(project, runDir) {
   if (project.narrationTiming?.mode === 'continuous') {
-    const {pacing} = analyzeNarration(resolve(root, 'public', project.audioPath), project.narrationTiming.beats);
+    const {beats, profile} = project.narrationTiming;
+    const {pacing} = analyzeNarration(resolve(root, 'public', project.audioPath), beats, profile);
     if (pacing.status === 'revise') throw new Error('Không phát hiện lời đọc trong WAV trước khi xuất. Kiểm tra nguồn âm thanh rồi gửi bản duyệt mới.');
   }
   const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
@@ -218,13 +219,14 @@ const audioPath = resolve(runDir, 'voice.wav');
 await writeFile(narrationPath, `${narration}\n`, 'utf8');
 
 run('node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling',
+  `--story-plan=${resolve(scriptDir, scriptFiles.plan)}`,
   ...(plan.hook ? [`--hook-beats=${plan.hook.beatCount}`] : [])]);
 run('.venv-tts/bin/python', ['voice/python/synthesize_vieneu.py', manifestPath, audioPath]);
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const {fps, width, height} = production;
 const voiceReport = JSON.parse(await readFile(resolve(runDir, 'voice.report.json'), 'utf8'));
 const beats = voiceReport.narration?.beats ?? [];
-const {duration: audioDuration, active, pacing} = analyzeNarration(audioPath, beats);
+const {duration: audioDuration, active, pacing} = analyzeNarration(audioPath, beats, voiceReport.narration?.profile);
 await writeFile(resolve(runDir, 'voice-pacing.json'), JSON.stringify(pacing, null, 2) + '\n');
 if (pacing.status === 'revise') throw new Error('Không phát hiện lời đọc trong WAV. Kiểm tra nguồn âm thanh trước khi dựng hình.');
 if (pacing.status === 'review') console.warn('Nghe lại các mốc trong voice-pacing.json để đánh giá nhịp kể. Giữ khoảng nghỉ có chủ đích.');

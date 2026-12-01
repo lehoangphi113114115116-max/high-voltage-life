@@ -6,7 +6,7 @@ Kể theo **Chained Problem–Solution Storytelling**, kết hợp **Progressive
 
 Lấy tập **“Vì sao tua-bin điện gió thường có ba cánh?”** làm mẫu dẫn chuyện. Đối trọng giải quyết cân bằng khối lượng của rotor một cánh. Cánh thứ hai mở tiếp vấn đề tải khi xoay đón gió. Phương án ba cánh dẫn tới phép thử thêm cánh trong cùng vòng quét, rồi tới cách mở rộng vòng quét bằng bán kính. Tái sử dụng cách đặt và trả lời câu hỏi theo kết quả vừa quan sát.
 
-Viết lời thoại một mạch cho Adam B, giọng nam TP.HCM, theo phong cách **Expressive Science Storyteller**. Hook có lực và trọng âm. Thay cao độ, tốc độ và sắc thái theo phát hiện, nguyên nhân, giải pháp và kết quả. Đặt khoảng nghỉ theo ngữ nghĩa và để hình tiếp tục chuyển động. Căn karaoke và mốc hành động theo WAV đã duyệt.
+Viết lời thoại một mạch cho Quốc Tuấn, giọng nam miền Bắc, theo preset **Energetic Science Storyteller V2**. Hook có lực và mỗi micro-hook có cách diễn riêng. Thay cao độ, cường độ và trường độ theo vai trò, nhấn cụm mang nghĩa ở cuối câu khi phù hợp và giữ thanh điệu tiếng Việt. Đặt khoảng nghỉ theo ngữ nghĩa và để hình tiếp tục chuyển động. Căn karaoke và mốc hành động theo WAV đã duyệt.
 
 Dựng **Colorful Technical Animation** bằng Remotion kết hợp Three.js. Mỗi tập có ít nhất một cảnh 3D phù hợp và dựa trên tài liệu kỹ thuật. Nếu thiếu cấu tạo cụ thể, chọn một quan hệ không gian đã xác minh để dựng mô hình nguyên lý. Đi từ góc tổng thể tới chi tiết. Giữ hệ thống nhất quán qua các thay đổi. Cho đối tượng chính, lớp phụ, môi trường và camera chuyển động có mục đích. Thể hiện bằng hoạt cảnh từng vấn đề, hành động khắc phục và kết quả. Dùng 2D/2.5D khi làm rõ sơ đồ hoặc phép so sánh.
 

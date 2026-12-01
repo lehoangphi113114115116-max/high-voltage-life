@@ -1,0 +1,263 @@
+[
+  {
+    "line": "Bật bơm lên, nước chạy ngược lên núi!",
+    "role": "hook",
+    "emphasis": "ngược lên núi",
+    "pauseAfter": {
+      "ms": 226,
+      "reason": "suspense"
+    },
+    "ending": {
+      "phrase": "ngược lên núi",
+      "contour": "buoyant"
+    }
+  },
+  {
+    "line": "Sao một nhà máy phát điện lại đi xài điện để bơm nước?",
+    "role": "question",
+    "emphasis": "xài điện để bơm nước",
+    "pauseAfter": {
+      "ms": 340,
+      "reason": "question"
+    },
+    "ending": {
+      "phrase": "bơm nước",
+      "contour": "open"
+    }
+  },
+  {
+    "line": "Nghe như tự làm tốn điện, cho tới khi bạn nhìn thấy hồ thứ hai.",
+    "role": "discovery",
+    "emphasis": "hồ thứ hai",
+    "pauseAfter": {
+      "ms": 242,
+      "reason": "climax"
+    },
+    "ending": {
+      "phrase": "hồ thứ hai",
+      "contour": "reveal"
+    }
+  },
+  {
+    "line": "Điện làm động cơ quay, kéo bơm đưa nước từ hồ dưới lên hồ trên.",
+    "role": "explanation",
+    "emphasis": "từ hồ dưới lên hồ trên",
+    "pauseAfter": {
+      "ms": 209,
+      "reason": "sentence"
+    },
+    "ending": {
+      "phrase": "hồ trên",
+      "contour": "grounded"
+    }
+  },
+  {
+    "line": "Nước lên cao thì có thế năng, vậy là mình đã cất được năng lượng.",
+    "role": "explanation",
+    "emphasis": "thế năng",
+    "pauseAfter": {
+      "ms": 238,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Lúc cần, cho nước chảy xuống qua tua-bin để kéo máy phát.",
+    "role": "solution",
+    "emphasis": "kéo máy phát",
+    "pauseAfter": {
+      "ms": 236,
+      "reason": "sentence"
+    },
+    "ending": {
+      "phrase": "kéo máy phát",
+      "contour": "resolved"
+    }
+  },
+  {
+    "line": "Nhưng cất điện để làm gì, trong khi mình có thể dùng ngay?",
+    "role": "microhook",
+    "emphasis": "cất điện để làm gì",
+    "pauseAfter": {
+      "ms": 290,
+      "reason": "question"
+    },
+    "ending": {
+      "phrase": "dùng ngay",
+      "contour": "pivot"
+    }
+  },
+  {
+    "line": "Giả sử ban trưa điện mặt trời đang dư, nhà máy lấy một phần để bơm nước.",
+    "role": "setup",
+    "emphasis": "ban trưa điện mặt trời đang dư",
+    "pauseAfter": {
+      "ms": 205,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Tới tối, điện mặt trời giảm đúng lúc nhiều nhà bật đèn.",
+    "role": "discovery",
+    "emphasis": "nhiều nhà bật đèn",
+    "pauseAfter": {
+      "ms": 255,
+      "reason": "reveal"
+    },
+    "ending": {
+      "phrase": "nhiều nhà bật đèn",
+      "contour": "reveal"
+    }
+  },
+  {
+    "line": "Nước từ hồ trên chảy xuống, kéo tua-bin để phát điện bù vào lưới.",
+    "role": "solution",
+    "emphasis": "phát điện bù vào lưới",
+    "pauseAfter": {
+      "ms": 216,
+      "reason": "sentence"
+    },
+    "ending": {
+      "phrase": "bù vào lưới",
+      "contour": "resolved"
+    }
+  },
+  {
+    "line": "Vậy là phần điện dư ban trưa giúp đáp ứng nhu cầu buổi tối.",
+    "role": "result",
+    "emphasis": "nhu cầu buổi tối",
+    "pauseAfter": {
+      "ms": 232,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Nhưng bơm lên rồi phát xuống, đâu có lấy lại được hết điện ban đầu?",
+    "role": "microhook",
+    "emphasis": "hết điện ban đầu",
+    "pauseAfter": {
+      "ms": 322,
+      "reason": "question"
+    },
+    "ending": {
+      "phrase": "hết điện ban đầu",
+      "contour": "open"
+    }
+  },
+  {
+    "line": "Ví dụ, bỏ vào mười phần điện để bơm, mình có thể thu lại khoảng tám phần.",
+    "role": "discovery",
+    "emphasis": "khoảng tám phần",
+    "pauseAfter": {
+      "ms": 250,
+      "reason": "climax"
+    },
+    "ending": {
+      "phrase": "khoảng tám phần",
+      "contour": "reveal"
+    }
+  },
+  {
+    "line": "Một phần hao hụt qua tổ máy và do ma sát khi nước chảy trong đường ống.",
+    "role": "explanation",
+    "emphasis": "ma sát",
+    "pauseAfter": {
+      "ms": 198,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Vẫn đáng làm vì điện có giá trị hơn vào lúc lưới đang cần cấp thêm.",
+    "role": "solution",
+    "emphasis": "lưới đang cần cấp thêm",
+    "pauseAfter": {
+      "ms": 233,
+      "reason": "sentence"
+    },
+    "ending": {
+      "phrase": "cần cấp thêm",
+      "contour": "resolved"
+    }
+  },
+  {
+    "line": "Vậy sao mình không dùng pin để lưu trữ luôn?",
+    "role": "microhook",
+    "emphasis": "dùng pin",
+    "pauseAfter": {
+      "ms": 295,
+      "reason": "question"
+    },
+    "ending": {
+      "phrase": "lưu trữ",
+      "contour": "reveal"
+    }
+  },
+  {
+    "line": "Được chứ, pin cũng có thể nhận điện rồi trả lại lúc cần.",
+    "role": "solution",
+    "emphasis": "trả lại lúc cần",
+    "pauseAfter": {
+      "ms": 198,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Với hai hồ đủ lớn và chênh cao phù hợp, mình có thể tích trữ ở quy mô lớn.",
+    "role": "explanation",
+    "emphasis": "chênh cao phù hợp",
+    "pauseAfter": {
+      "ms": 203,
+      "reason": "sentence"
+    },
+    "ending": {
+      "phrase": "quy mô lớn",
+      "contour": "grounded"
+    }
+  },
+  {
+    "line": "Nhà máy có thể phát trong nhiều giờ, nhưng phải có địa hình phù hợp để xây.",
+    "role": "explanation",
+    "emphasis": "địa hình phù hợp",
+    "pauseAfter": {
+      "ms": 252,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Bơm lúc dư, phát lúc cần.",
+    "role": "conclusion",
+    "emphasis": "phát lúc cần",
+    "pauseAfter": {
+      "ms": 246,
+      "reason": "sentence"
+    },
+    "ending": {
+      "phrase": "phát lúc cần",
+      "contour": "resolved"
+    }
+  },
+  {
+    "line": "Đó là cách thủy điện tích năng hoạt động.",
+    "role": "conclusion",
+    "emphasis": "thủy điện tích năng",
+    "pauseAfter": {
+      "ms": 255,
+      "reason": "sentence"
+    },
+    "ending": false
+  },
+  {
+    "line": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+    "role": "cta",
+    "emphasis": "comment cho mình biết",
+    "ending": {
+      "phrase": "mình xin 1 follow",
+      "contour": "friendly"
+    }
+  }
+]

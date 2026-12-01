@@ -14,6 +14,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "voice/config/local-vieneu.json"
+ENERGETIC_CONFIG = PROJECT_ROOT / "voice/config/energetic-science-storyteller-v2.json"
 
 
 def parse_args() -> argparse.Namespace:
@@ -53,6 +54,20 @@ def main() -> None:
     if not text:
         raise ValueError("Manifest không có spokenText.")
 
+    narration = manifest.get("narration", {})
+    beats = narration.get("beats", [])
+    profile = narration.get("profile")
+    energetic = None
+    if profile == "energetic-science-storyteller-v2":
+        energetic = json.loads(ENERGETIC_CONFIG.read_text(encoding="utf-8"))
+        config = {**config, **energetic["synthesis"]}
+        voice = args.voice or energetic["selectedVoice"]
+        if voice not in energetic["candidates"]:
+            raise ValueError("Chọn một preset miền Bắc trong danh sách ứng viên Energetic V2.")
+    else:
+        voice = args.voice or config.get("voice")
+        if not voice:
+            raise ValueError("Hãy truyền --voice với một preset đã duyệt.")
     speed = args.speed if args.speed is not None else float(config["speed"])
     if not 0.8 <= speed <= 1.25:
         raise ValueError("speed phải nằm trong khoảng 0.8–1.25.")
@@ -82,11 +97,6 @@ def main() -> None:
         raise
     load_seconds = time.perf_counter() - load_started
 
-    voice = args.voice or config.get("voice")
-    if not voice:
-        raise ValueError(
-            "Chưa chọn preset mặc định. Hãy truyền --voice với một giọng miền Nam đã duyệt."
-        )
     infer_started = time.perf_counter()
     sample_rate = int(config["sampleRate"])
     sampling = dict(
@@ -95,13 +105,12 @@ def main() -> None:
         top_p=float(config["topP"]),
         repetition_penalty=float(config["repetitionPenalty"]),
     )
-    beats = manifest.get("narration", {}).get("beats", [])
     beat_timings = []
-    profile = manifest.get("narration", {}).get("profile")
-    expressive = profile == "expressive-science-storyteller-b" and bool(beats)
-    continuous = expressive and manifest["narration"].get("mode") == "continuous"
+    expressive = (profile == "expressive-science-storyteller-b" or energetic is not None) and bool(beats)
+    continuous = expressive and narration.get("mode") == "continuous"
     if expressive:
-        from expressive_prosody import mastering_filter, shape_beat
+        from expressive_prosody import DIRECTING, mastering_filter, shape_beat
+        directing = energetic["prosody"] if energetic else DIRECTING
 
     if beats:
         import numpy as np
@@ -139,7 +148,8 @@ def main() -> None:
                         samples[:fade] *= ramp
                         samples[-fade:] *= ramp[::-1]
             if expressive:
-                samples = shape_beat(samples, sample_rate, beat["contour"], emphasis=beat.get("emphasis"))
+                samples = shape_beat(samples, sample_rate, beat["contour"], emphasis=beat.get("emphasis"),
+                                     directing=directing, ending=beat.get("ending") if energetic else None)
             if continuous:
                 # Count the quiet edges already in the shaped speech as part
                 # of the semantic pause, rather than adding a second pause.
@@ -171,6 +181,7 @@ def main() -> None:
                    if continuous and "pauseAfterReason" in beat else {}),
                 **({"contour": beat["contour"]} if expressive else {}),
                 **({"emphasis": beat["emphasis"]["phrase"]} if "emphasis" in beat else {}),
+                **({"ending": beat["ending"]} if energetic and "ending" in beat else {}),
             })
             pause_ms = 0
             if not continuous and index + 1 < len(beats):

@@ -3,10 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import direction from '../voice/config/narration-direction.json' with {type: 'json'};
-
-const {phraseMs, sentenceMs, anticipationMs, reflectionMs} = direction.pacing;
-const pauseRangesMs = {phrase: phraseMs, sentence: sentenceMs, reveal: anticipationMs,
-  suspense: anticipationMs, question: reflectionMs, climax: reflectionMs};
+import energetic from '../voice/config/energetic-science-storyteller-v2.json' with {type: 'json'};
 
 function pauseContext(startMs, endMs, beats) {
   const index = beats.findIndex((beat, i) => {
@@ -17,7 +14,11 @@ function pauseContext(startMs, endMs, beats) {
   return beats[index]?.pauseAfterReason ?? (index === -1 ? 'phrase' : 'sentence');
 }
 
-export function analyzeNarration(audioPath, beats = []) {
+export function analyzeNarration(audioPath, beats = [], profile) {
+  const {phraseMs, sentenceMs, anticipationMs, reflectionMs} =
+    profile === energetic.direction.profile ? energetic.direction.pacing : direction.pacing;
+  const pauseRangesMs = {phrase: phraseMs, sentence: sentenceMs, reveal: anticipationMs,
+    suspense: anticipationMs, question: reflectionMs, climax: reflectionMs};
   const duration = Number(execFileSync('ffprobe', [
     '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', audioPath,
   ], {encoding: 'utf8'}).trim());
@@ -119,8 +120,8 @@ export function alignNarration(displayText, beats, {duration, active}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [, , audio, voiceReport] = process.argv;
   if (!audio) throw new Error('Cách dùng. node agent/narration-timing.mjs <voice.wav> [voice.report.json]');
-  const beats = voiceReport ? JSON.parse(await readFile(voiceReport, 'utf8')).narration?.beats : [];
-  const {pacing} = analyzeNarration(audio, beats);
+  const report = voiceReport ? JSON.parse(await readFile(voiceReport, 'utf8')).narration : undefined;
+  const {pacing} = analyzeNarration(audio, report?.beats, report?.profile);
   console.log(JSON.stringify(pacing, null, 2));
   if (pacing.status === 'revise') process.exitCode = 1;
 }

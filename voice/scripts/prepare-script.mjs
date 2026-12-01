@@ -3,7 +3,7 @@ import {dirname, resolve} from "node:path";
 
 import {directNarration} from './voice-director.mjs';
 
-const [, , inputArg, outputArg, mode, opening] = process.argv;
+const [, , inputArg, outputArg, ...options] = process.argv;
 if (!inputArg || !outputArg) {
   console.error("Cách dùng: npm run voice:prepare -- <script.txt> <manifest.json>");
   process.exit(1);
@@ -25,11 +25,20 @@ const pronounce = (value) => pronunciation.reduce((text, entry) => {
 const spokenText = pronounce(displayText);
 
 let narration;
-if (mode === '--science-storytelling') {
-  const direction = JSON.parse(await readFile(resolve(root, 'voice/config/narration-direction.json'), 'utf8'));
+const preset = JSON.parse(await readFile(resolve(root, 'voice/config/energetic-science-storyteller-v2.json'), 'utf8'));
+const useEnergetic = options.includes('--energetic-v2') || Boolean(preset.selectedVoice);
+if (options.includes('--science-storytelling') || useEnergetic) {
+  const direction = useEnergetic ? preset.direction
+    : JSON.parse(await readFile(resolve(root, 'voice/config/narration-direction.json'), 'utf8'));
+  const opening = options.find(option => option.startsWith('--hook-beats='));
+  const mapPath = options.find(option => option.startsWith('--direction-map='))?.slice('--direction-map='.length);
+  const planPath = options.find(option => option.startsWith('--story-plan='))?.slice('--story-plan='.length);
   const hookBeats = opening === undefined ? 0 : Number(opening.match(/^--hook-beats=([1-9]\d*)$/u)?.[1]);
   if (!Number.isSafeInteger(hookBeats)) throw new Error('--hook-beats cần số nhịp mở đầu đã duyệt.');
-  narration = directNarration(displayText, pronounce, direction, {hookBeats});
+  const directions = mapPath ? JSON.parse(await readFile(resolve(root, mapPath), 'utf8')) : undefined;
+  const storyBeats = planPath ? JSON.parse(await readFile(resolve(root, planPath), 'utf8')).beats : undefined;
+  const voicePronunciation = useEnergetic ? text => pronounce(text).replace(/\b1 (?=follow\b)/giu, 'một ') : pronounce;
+  narration = directNarration(displayText, voicePronunciation, direction, {hookBeats, directions, storyBeats});
 }
 
 const outputPath = resolve(root, outputArg);

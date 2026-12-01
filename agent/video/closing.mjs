@@ -9,7 +9,7 @@ export function closingBeat(previous) {
     framing: previous.framing, renderer: previous.renderer,
     visual: `Tiếp tục cảnh kết đang chuyển động. Hiện tên ${cta.channel}, biểu tượng bình luận và Follow theo lời đọc.`,
     camera: 'Tiếp tục chuyển động camera của cảnh kết.',
-    sound: 'Adam B đọc thân thiện, gần gũi, giữ nhịp nói tự nhiên.',
+    sound: 'Quốc Tuấn đọc thân thiện, gần gũi, giữ nhịp nói tự nhiên.',
     motion: {
       primary: previous.motion.primary,
       secondary: 'Hiện nhận diện và hai biểu tượng theo từng cụm mời tương tác.',

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import direction from '../config/narration-direction.json' with {type:'json'};
+import energetic from '../config/energetic-science-storyteller-v2.json' with {type:'json'};
 import {directNarration} from './voice-director.mjs';
 
 test('choose roles per sentence while preserving technical names and caption text',()=>{
@@ -70,4 +71,24 @@ test('the fixed closing uses a friendly delivery without changing its wording', 
   assert.equal(beats.at(-1).role,'cta');
   assert.equal(beats.at(-1).displayText,story.cta.narration);
   assert.equal(beats.at(-1).pauseAfterMs,0);
+});
+
+test('V2 distinguishes successive problems and accents meaningful endings selectively', () => {
+  const lines = [
+    'Bật bơm lên, nước chạy ngược lên núi!',
+    'Sao nước lại chảy lên cao?',
+    'Hồ trên giữ thế năng của nước.',
+    'Nhưng cất điện để làm gì, nếu mình có thể dùng ngay?',
+    'Vậy có lấy lại hết điện ban đầu không?',
+    'Thế sao không dùng pin để lưu trữ luôn?',
+  ];
+  const phases = ['setup','problem','solution','problem','problem','problem'];
+  const storyBeats = lines.map((narration,index)=>({phase:phases[index],narration}));
+  const {beats} = directNarration(lines.join(' '), value=>value, energetic.direction, {hookBeats:2,storyBeats});
+  assert.equal(energetic.selectedVoice,'Quốc Tuấn');
+  assert.deepEqual(beats.map(({role})=>role),['surprise','question','solution','microhook','microhook','microhook']);
+  assert.deepEqual(beats.slice(3).map(({ending})=>ending.contour),['pivot','open','reveal']);
+  assert.doesNotMatch(beats.at(-1).ending.phrase,/luôn$/u);
+  assert.equal(beats[0].ending.phrase,'ngược lên núi');
+  assert.equal(beats.map(({displayText})=>displayText).join(' '),lines.join(' '));
 });
