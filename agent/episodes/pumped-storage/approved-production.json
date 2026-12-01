@@ -1,0 +1,7 @@
+{
+  "scriptRevision": "cd407b669e393df1c325bd6a6279963bff7788ec522c8518df6ecd718fb2e771",
+  "composition": "HVL-Pumped-Storage",
+  "fps": 30,
+  "durationInFrames": 2050,
+  "entry": "src/episodes/pumped-storage/episode.tsx"
+}

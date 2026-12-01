@@ -15,6 +15,28 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "voice/config/local-vieneu.json"
 ENERGETIC_CONFIG = PROJECT_ROOT / "voice/config/energetic-science-storyteller-v2.json"
+CLOUD_MODELS = PROJECT_ROOT / "cloud/tts-models.json"
+
+
+def cloud_model_options(cache: Path) -> dict[str, str]:
+    """Use the released backbone and codec snapshots for the default FP32 setup."""
+    pins = json.loads(CLOUD_MODELS.read_text(encoding="utf-8"))["models"]
+    directories = {}
+    for role, model in pins.items():
+        folder = cache / "hub" / ("models--" + model["repository"].replace("/", "--"))
+        snapshot = folder / "snapshots" / model["revision"]
+        if any(not (snapshot / file).is_file() for file in model["files"]):
+            raise ValueError("Thiếu model đã khóa. Chạy scripts/setup-cloud.sh hoặc voice/scripts/setup-local-tts.sh.")
+        if role == "codec":
+            reference = folder / "refs/main"
+            if not reference.is_file() or reference.read_text(encoding="utf-8").strip() != model["revision"]:
+                raise ValueError("Codec chưa trỏ tới revision đã khóa. Chạy lại script thiết lập.")
+        directories[role] = snapshot
+    os.environ["HF_HOME"] = str(cache)
+    os.environ["HF_HUB_CACHE"] = str(cache / "hub")
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    return {"backbone_repo": str(directories["backbone"]),
+            "onnx_dir": str(directories["backbone"] / "onnx_update")}
 
 
 def parse_args() -> argparse.Namespace:
@@ -76,6 +98,8 @@ def main() -> None:
     model_cache.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("HF_HOME", str(model_cache))
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
+    model_options = (cloud_model_options(model_cache)
+                     if args.config.resolve() == DEFAULT_CONFIG and config["precision"] == "fp32" else {})
 
     from vieneu import Vieneu
     import soundfile as sf
@@ -87,6 +111,7 @@ def main() -> None:
             backend="onnx",
             precision=config["precision"],
             threads=int(config["threads"]),
+            **model_options,
         )
     except Exception as error:
         if "403" in str(error) or "ProxyError" in type(error).__name__:

@@ -1,0 +1,352 @@
+{
+  "profileId": "energetic-science-storyteller-v2",
+  "engine": "vieneu-v3-turbo",
+  "modelRepository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "voice": "Quốc Tuấn",
+  "voiceKind": "built-in-preset",
+  "cloning": false,
+  "displayText": "Bật bơm lên, nước chạy ngược lên núi!\nSao một nhà máy phát điện lại đi xài điện để bơm nước?\nNghe như tự làm tốn điện, cho tới khi bạn nhìn thấy hồ thứ hai.\nĐiện làm động cơ quay, kéo bơm đưa nước từ hồ dưới lên hồ trên.\nNước lên cao thì có thế năng, vậy là mình đã cất được năng lượng.\nLúc cần, cho nước chảy xuống qua tua-bin để kéo máy phát.\nNhưng cất điện để làm gì, trong khi mình có thể dùng ngay?\nGiả sử ban trưa điện mặt trời đang dư, nhà máy lấy một phần để bơm nước.\nTới tối, điện mặt trời giảm đúng lúc nhiều nhà bật đèn.\nNước từ hồ trên chảy xuống, kéo tua-bin để phát điện bù vào lưới.\nVậy là phần điện dư ban trưa giúp đáp ứng nhu cầu buổi tối.\nNhưng bơm lên rồi phát xuống, đâu có lấy lại được hết điện ban đầu?\nVí dụ, bỏ vào mười phần điện để bơm, mình có thể thu lại khoảng tám phần.\nMột phần hao hụt qua tổ máy và do ma sát khi nước chảy trong đường ống.\nVẫn đáng làm vì điện có giá trị hơn vào lúc lưới đang cần cấp thêm.\nVậy sao mình không dùng pin để lưu trữ luôn?\nĐược chứ, pin cũng có thể nhận điện rồi trả lại lúc cần.\nVới hai hồ đủ lớn và chênh cao phù hợp, mình có thể tích trữ ở quy mô lớn.\nNhà máy có thể phát trong nhiều giờ, nhưng phải có địa hình phù hợp để xây.\nBơm lúc dư, phát lúc cần.\nĐó là cách thủy điện tích năng hoạt động.\nCác bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+  "spokenText": "Bật bơm lên, nước chạy ngược lên núi!\nSao một nhà máy phát điện lại đi xài điện để bơm nước?\nNghe như tự làm tốn điện, cho tới khi bạn nhìn thấy hồ thứ hai.\nĐiện làm động cơ quay, kéo bơm đưa nước từ hồ dưới lên hồ trên.\nNước lên cao thì có thế năng, vậy là mình đã cất được năng lượng.\nLúc cần, cho nước chảy xuống qua tua-bin để kéo máy phát.\nNhưng cất điện để làm gì, trong khi mình có thể dùng ngay?\nGiả sử ban trưa điện mặt trời đang dư, nhà máy lấy một phần để bơm nước.\nTới tối, điện mặt trời giảm đúng lúc nhiều nhà bật đèn.\nNước từ hồ trên chảy xuống, kéo tua-bin để phát điện bù vào lưới.\nVậy là phần điện dư ban trưa giúp đáp ứng nhu cầu buổi tối.\nNhưng bơm lên rồi phát xuống, đâu có lấy lại được hết điện ban đầu?\nVí dụ, bỏ vào mười phần điện để bơm, mình có thể thu lại khoảng tám phần.\nMột phần hao hụt qua tổ máy và do ma sát khi nước chảy trong đường ống.\nVẫn đáng làm vì điện có giá trị hơn vào lúc lưới đang cần cấp thêm.\nVậy sao mình không dùng pin để lưu trữ luôn?\nĐược chứ, pin cũng có thể nhận điện rồi trả lại lúc cần.\nVới hai hồ đủ lớn và chênh cao phù hợp, mình có thể tích trữ ở quy mô lớn.\nNhà máy có thể phát trong nhiều giờ, nhưng phải có địa hình phù hợp để xây.\nBơm lúc dư, phát lúc cần.\nĐó là cách thủy điện tích năng hoạt động.\nCác bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+  "speed": 1.075,
+  "sampleRate": 48000,
+  "loadSeconds": 4.266,
+  "inferenceSeconds": 57.625,
+  "durationSeconds": 67.96,
+  "rtf": 0.8479,
+  "narration": {
+    "profile": "energetic-science-storyteller-v2",
+    "beats": [
+      {
+        "role": "hook",
+        "displayText": "Bật bơm lên, nước chạy ngược lên núi!",
+        "startMs": 0,
+        "endMs": 1633,
+        "speed": 1.1341,
+        "pauseAfterMs": 226,
+        "pauseAfterReason": "suspense",
+        "contour": "hook",
+        "emphasis": "ngược lên núi",
+        "ending": {
+          "phrase": "ngược lên núi",
+          "start": 0.6216216216216216,
+          "end": 0.972972972972973,
+          "contour": "buoyant"
+        }
+      },
+      {
+        "role": "question",
+        "displayText": "Sao một nhà máy phát điện lại đi xài điện để bơm nước?",
+        "startMs": 1712,
+        "endMs": 4154,
+        "speed": 1.0804,
+        "pauseAfterMs": 340,
+        "pauseAfterReason": "question",
+        "contour": "hook-question",
+        "emphasis": "xài điện để bơm nước",
+        "ending": {
+          "phrase": "bơm nước",
+          "start": 0.8333333333333334,
+          "end": 0.9814814814814815,
+          "contour": "open"
+        }
+      },
+      {
+        "role": "discovery",
+        "displayText": "Nghe như tự làm tốn điện, cho tới khi bạn nhìn thấy hồ thứ hai.",
+        "startMs": 4249,
+        "endMs": 7633,
+        "speed": 1.0772,
+        "pauseAfterMs": 242,
+        "pauseAfterReason": "climax",
+        "contour": "discovery",
+        "emphasis": "hồ thứ hai",
+        "ending": {
+          "phrase": "hồ thứ hai",
+          "start": 0.8253968253968254,
+          "end": 0.9841269841269841,
+          "contour": "reveal"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Điện làm động cơ quay, kéo bơm đưa nước từ hồ dưới lên hồ trên.",
+        "startMs": 7680,
+        "endMs": 10965,
+        "speed": 1.0438,
+        "pauseAfterMs": 209,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "từ hồ dưới lên hồ trên",
+        "ending": {
+          "phrase": "hồ trên",
+          "start": 0.873015873015873,
+          "end": 0.9841269841269841,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Nước lên cao thì có thế năng, vậy là mình đã cất được năng lượng.",
+        "startMs": 11005,
+        "endMs": 14492,
+        "speed": 1.0438,
+        "pauseAfterMs": 238,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "thế năng"
+      },
+      {
+        "role": "solution",
+        "displayText": "Lúc cần, cho nước chảy xuống qua tua-bin để kéo máy phát.",
+        "startMs": 14521,
+        "endMs": 17212,
+        "speed": 1.0825,
+        "pauseAfterMs": 236,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "kéo máy phát",
+        "ending": {
+          "phrase": "kéo máy phát",
+          "start": 0.7719298245614035,
+          "end": 0.9824561403508771,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "microhook",
+        "displayText": "Nhưng cất điện để làm gì, trong khi mình có thể dùng ngay?",
+        "startMs": 17371,
+        "endMs": 20161,
+        "speed": 1.1137,
+        "pauseAfterMs": 290,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "cất điện để làm gì",
+        "ending": {
+          "phrase": "dùng ngay",
+          "start": 0.8275862068965517,
+          "end": 0.9827586206896551,
+          "contour": "pivot"
+        }
+      },
+      {
+        "role": "setup",
+        "displayText": "Giả sử ban trưa điện mặt trời đang dư, nhà máy lấy một phần để bơm nước.",
+        "startMs": 20299,
+        "endMs": 23990,
+        "speed": 1.0933,
+        "pauseAfterMs": 205,
+        "pauseAfterReason": "sentence",
+        "contour": "setup",
+        "emphasis": "ban trưa điện mặt trời đang dư"
+      },
+      {
+        "role": "discovery",
+        "displayText": "Tới tối, điện mặt trời giảm đúng lúc nhiều nhà bật đèn.",
+        "startMs": 23999,
+        "endMs": 26755,
+        "speed": 1.0772,
+        "pauseAfterMs": 255,
+        "pauseAfterReason": "reveal",
+        "contour": "discovery",
+        "emphasis": "nhiều nhà bật đèn",
+        "ending": {
+          "phrase": "nhiều nhà bật đèn",
+          "start": 0.6727272727272727,
+          "end": 0.9818181818181818,
+          "contour": "reveal"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Nước từ hồ trên chảy xuống, kéo tua-bin để phát điện bù vào lưới.",
+        "startMs": 26841,
+        "endMs": 30143,
+        "speed": 1.0825,
+        "pauseAfterMs": 216,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "phát điện bù vào lưới",
+        "ending": {
+          "phrase": "bù vào lưới",
+          "start": 0.8153846153846154,
+          "end": 0.9846153846153847,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "result",
+        "displayText": "Vậy là phần điện dư ban trưa giúp đáp ứng nhu cầu buổi tối.",
+        "startMs": 30174,
+        "endMs": 33308,
+        "speed": 1.0815,
+        "pauseAfterMs": 232,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "nhu cầu buổi tối"
+      },
+      {
+        "role": "microhook",
+        "displayText": "Nhưng bơm lên rồi phát xuống, đâu có lấy lại được hết điện ban đầu?",
+        "startMs": 33368,
+        "endMs": 36428,
+        "speed": 1.1137,
+        "pauseAfterMs": 322,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "hết điện ban đầu",
+        "ending": {
+          "phrase": "hết điện ban đầu",
+          "start": 0.746268656716418,
+          "end": 0.9850746268656716,
+          "contour": "open"
+        }
+      },
+      {
+        "role": "discovery",
+        "displayText": "Ví dụ, bỏ vào mười phần điện để bơm, mình có thể thu lại khoảng tám phần.",
+        "startMs": 36624,
+        "endMs": 40452,
+        "speed": 1.0772,
+        "pauseAfterMs": 250,
+        "pauseAfterReason": "climax",
+        "contour": "discovery",
+        "emphasis": "khoảng tám phần",
+        "ending": {
+          "phrase": "khoảng tám phần",
+          "start": 0.7808219178082192,
+          "end": 0.9863013698630136,
+          "contour": "reveal"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Một phần hao hụt qua tổ máy và do ma sát khi nước chảy trong đường ống.",
+        "startMs": 40477,
+        "endMs": 44043,
+        "speed": 1.0438,
+        "pauseAfterMs": 198,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "ma sát"
+      },
+      {
+        "role": "solution",
+        "displayText": "Vẫn đáng làm vì điện có giá trị hơn vào lúc lưới đang cần cấp thêm.",
+        "startMs": 44052,
+        "endMs": 47424,
+        "speed": 1.0825,
+        "pauseAfterMs": 233,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "lưới đang cần cấp thêm",
+        "ending": {
+          "phrase": "cần cấp thêm",
+          "start": 0.8059701492537313,
+          "end": 0.9850746268656716,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "microhook",
+        "displayText": "Vậy sao mình không dùng pin để lưu trữ luôn?",
+        "startMs": 47485,
+        "endMs": 49611,
+        "speed": 1.1137,
+        "pauseAfterMs": 295,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "dùng pin",
+        "ending": {
+          "phrase": "lưu trữ",
+          "start": 0.7045454545454546,
+          "end": 0.8636363636363636,
+          "contour": "reveal"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Được chứ, pin cũng có thể nhận điện rồi trả lại lúc cần.",
+        "startMs": 49703,
+        "endMs": 52537,
+        "speed": 1.0825,
+        "pauseAfterMs": 198,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "trả lại lúc cần"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Với hai hồ đủ lớn và chênh cao phù hợp, mình có thể tích trữ ở quy mô lớn.",
+        "startMs": 52590,
+        "endMs": 56568,
+        "speed": 1.0438,
+        "pauseAfterMs": 203,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "chênh cao phù hợp",
+        "ending": {
+          "phrase": "quy mô lớn",
+          "start": 0.8513513513513513,
+          "end": 0.9864864864864865,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Nhà máy có thể phát trong nhiều giờ, nhưng phải có địa hình phù hợp để xây.",
+        "startMs": 56574,
+        "endMs": 60072,
+        "speed": 1.0438,
+        "pauseAfterMs": 252,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "địa hình phù hợp"
+      },
+      {
+        "role": "conclusion",
+        "displayText": "Bơm lúc dư, phát lúc cần.",
+        "startMs": 60128,
+        "endMs": 61599,
+        "speed": 1.0685,
+        "pauseAfterMs": 246,
+        "pauseAfterReason": "sentence",
+        "contour": "closing",
+        "emphasis": "phát lúc cần",
+        "ending": {
+          "phrase": "phát lúc cần",
+          "start": 0.48,
+          "end": 0.96,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "conclusion",
+        "displayText": "Đó là cách thủy điện tích năng hoạt động.",
+        "startMs": 61723,
+        "endMs": 63582,
+        "speed": 1.0685,
+        "pauseAfterMs": 255,
+        "pauseAfterReason": "sentence",
+        "contour": "closing",
+        "emphasis": "thủy điện tích năng"
+      },
+      {
+        "role": "cta",
+        "displayText": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+        "startMs": 63659,
+        "endMs": 67960,
+        "speed": 1.0772,
+        "contour": "friendly",
+        "emphasis": "comment cho mình biết",
+        "ending": {
+          "phrase": "mình xin 1 follow",
+          "start": 0.7608695652173914,
+          "end": 0.9456521739130435,
+          "contour": "friendly"
+        }
+      }
+    ],
+    "mode": "continuous"
+  }
+}

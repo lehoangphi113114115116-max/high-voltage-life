@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "bundle": {
+    "repository": "lehoangphi113114115116-max/high-voltage-life",
+    "tag": "hvl-cloud-v1.0",
+    "name": "hvl-approved-assets-v1.0.tar.gz",
+    "sha256": "0bca2bb20d8eb86d051b4a32c7ae955e3ebf2bdfb0efd91bc4d6c769a3514f72",
+    "bytes": 70172219
+  },
+  "files": {
+    "public/generated/autotransformer/adam.wav": {
+      "bytes": 8640078,
+      "sha256": "e992eb8ae247eb716e7f101e74dd8ab5052d84bb64c7412368985ce3ccdd3cf4"
+    },
+    "public/generated/lightning-500kv/adam.wav": {
+      "bytes": 8640044,
+      "sha256": "ba10fe9f79afa126504bf075f8ac194e40021693867f810da70b79c49184986b"
+    },
+    "public/generated/pumped-storage/adam.wav": {
+      "bytes": 8155996,
+      "sha256": "5551584d3bc7879e2ae7e97331c68dd0429639c2ff262c7d7345e09631934705"
+    },
+    "public/generated/pumped-storage/quoc-tuan-v2.wav": {
+      "bytes": 6524254,
+      "sha256": "e2cb4fbb6477ff1543b41b4e428094c354a518e58843d5baa05aeb0e3f846453"
+    },
+    "public/generated/sea-lightning/adam.wav": {
+      "bytes": 8640044,
+      "sha256": "5f83b5cc21cb3b93b425c2fe1ecc9ff9b087eec6611fd2b5f47961f2220dd5e8"
+    },
+    "public/generated/sea-lightning-adam-b/adam.wav": {
+      "bytes": 12960102,
+      "sha256": "f918882364703c4f0b1577d934e40e54b7352ad129e7bb8b8736ee93113946a9"
+    },
+    "public/generated/transmission-heat/adam.wav": {
+      "bytes": 12960044,
+      "sha256": "76c2bb780d8ef56da86534468a5b69eb350ac5de303cf75827b8e321636d94d7"
+    },
+    "public/generated/transmission-heat-final/adam.wav": {
+      "bytes": 8952182,
+      "sha256": "de02f50b6775dd6d0c65e55ed811cf4c548603f930cd10b63a94c89ddc73fef9"
+    },
+    "public/generated/transmission-heat-final/sfx.wav": {
+      "bytes": 8952148,
+      "sha256": "29e49243beede297edc0605d0a4440324f0577b6bc1b3b3dfbbcf803c9aca22d"
+    },
+    "public/generated/transmission-heat-v3/adam.wav": {
+      "bytes": 8406330,
+      "sha256": "59fadb1766dd3279d41093e3bbd639ffd78cf91b3fe8b3c84d17012885ca6693"
+    },
+    "public/generated/transmission-heat-v3/sfx.wav": {
+      "bytes": 8406330,
+      "sha256": "c6862cf68407e3386cb6ad746b37e4ff4bc9342a78e5d1554902e01eed68e59a"
+    },
+    "public/generated/wind-blade-count-v2/adam.wav": {
+      "bytes": 7128282,
+      "sha256": "be953e40af88b9b3071f0f19e58bf9d57e1a2f7ec9c956070c681268634aa657"
+    }
+  },
+  "unavailableLegacyPaths": [
+    "public/generated/current/voice.wav",
+    "public/generated/power-journey/voice.wav",
+    "public/generated/sf6-principle/voice.wav",
+    "public/generated/wind-preview/voice.wav",
+    "public/generated/corona-rain/voice.wav",
+    "public/generated/footage/c2880a8a21cf2218c687.mp4"
+  ]
+}

@@ -1,6 +1,6 @@
 # HIGH VOLTAGE LIFE
 
-Dự án Remotion, React và Three.js trên Codex Cloud. Đọc phần liên quan của [PROJECT_STATUS.md](PROJECT_STATUS.md) khi tiếp tục công việc. Kiểm tra thay đổi hiện có trước khi sửa.
+Dự án Remotion, React và Three.js trên Codex Cloud. Khi mở môi trường mới, dùng [RESTORE.md](RESTORE.md). Đọc phần liên quan của [PROJECT_STATUS.md](PROJECT_STATUS.md) khi tiếp tục công việc. Kiểm tra thay đổi hiện có trước khi sửa.
 
 ## Ngân sách ngữ cảnh
 

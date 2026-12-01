@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "name": "anatomy",
+      "repository": "wheresryan22/anatomy",
+      "revision": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "path": "SKILL.md",
+      "version": null,
+      "entrySha256": "3423ada45a05033bb6e320dfc3b3ac832569969a5afb059bbfc9096c5cf0c71b"
+    },
+    {
+      "name": "remotion-best-practices",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-best-practices/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "c491302acdc7b659c11f23c7898f519c4cf6c2bb8b186ade2aeab1bcaca25be0"
+    },
+    {
+      "name": "remotion-captions",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-captions/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "c08b52bfa3813f39a8ff95256607bebaccd2cee19f5b88d5e2b19bd206ecc7e8"
+    },
+    {
+      "name": "remotion-create",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-create/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "7892df3fdd021f7024da6359dbeab451eb29f414e710bea8b687301bb245e2ff"
+    },
+    {
+      "name": "remotion-docs",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-docs/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "9bf31669a3eb946f814db42e30ad7a3cce55f87cda049f31a5a6f3e330ee4892"
+    },
+    {
+      "name": "remotion-interactivity",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-interactivity/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "70f67a8427330076538d8e93788994fbe0730762717a70f0286145541589fbc9"
+    },
+    {
+      "name": "remotion-license",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-license/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "79e71584bd09d81a044acf11c04cb34998e091ca19ba164333310d4cf074cd2d"
+    },
+    {
+      "name": "remotion-maps",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-maps/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "f623f9ae66d44400846dc35124d32d4501ae0349d041d64ad0daa70a5f8dc920"
+    },
+    {
+      "name": "remotion-markup",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-markup/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "8650285547e38233ec7c7b95faf88fb7941b170579f87159b42a5bdc40672d94"
+    },
+    {
+      "name": "remotion-multimedia",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-multimedia/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "29164a346d0ba9549de08f1e5051d5ba4fc608e58334a908f63759e5e62a7da5"
+    },
+    {
+      "name": "remotion-render",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-render/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "b59b979e360bb0ba615373cc7c2542115f7feee6be36f3f6bb9c5b63491325bb"
+    },
+    {
+      "name": "remotion-saas",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-saas/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "9dad5026098719d03b0baf2bc5d32055b64357e125186433586603ff202cc407"
+    },
+    {
+      "name": "remotion-studio",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-studio/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "0b0592686d2be506d22311b463972f1ae3b8b2650dabb30c6bbb2f4b9658909a"
+    },
+    {
+      "name": "remotion-upgrade",
+      "repository": "remotion-dev/skills",
+      "revision": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "path": "skills/remotion-upgrade/SKILL.md",
+      "version": "4.0.543",
+      "entrySha256": "7fcc89867dd57219e6c89fa77da6efd51d57970b60cad2b6f7dd1cfb1e4d3666"
+    },
+    {
+      "name": "scientific-critical-thinking",
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "revision": "ec59a29a03d5c40f73ab40878df04860bc00e876",
+      "path": "skills/scientific-critical-thinking/SKILL.md",
+      "version": "1.5",
+      "entrySha256": "563af70571b7dcd6a96bf2e303bedfdcba623b4e9f082d58f04aacbc961fdae4"
+    },
+    {
+      "name": "social",
+      "repository": "coreyhaines31/marketingskills",
+      "revision": "1f837447b20bb6f0e72d87b80ece1c221c362c7d",
+      "path": "skills/social/SKILL.md",
+      "version": "2.5.2",
+      "entrySha256": "2e259195e4e72e475609feebaae810a386f4e2896a1889af62f7f158a8fecd79"
+    }
+  ]
+}

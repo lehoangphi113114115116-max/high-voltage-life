@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "topic": "Tại sao có nhà máy thủy điện lại dùng điện để bơm nước ngược lên núi?",
+  "sources": [
+    {
+      "id": "doe-works",
+      "title": "How Pumped Storage Hydropower Works",
+      "publisher": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works",
+      "version": null,
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "ge-cutaway",
+      "title": "Converter system solutions for pumped storage hydroelectric power stations",
+      "publisher": "GE Vernova",
+      "url": "https://www.gevernova.com/power-conversion/sites/default/files/2024-08/GEA35529_Hydro_COE_Converter-system-solutions-for-pumped-storage-hydroelectric-power-stations_20240820.pdf#page=3",
+      "version": "GEA35529, 2024",
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "doe-solar",
+      "title": "Solar Integration: Solar Energy and Storage Basics",
+      "publisher": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics",
+      "version": null,
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "eia",
+      "title": "Utility-scale batteries and pumped storage return about 80% of the electricity they store",
+      "publisher": "U.S. Energy Information Administration",
+      "url": "https://www.eia.gov/todayinEnergy/detail.php?id=46756",
+      "version": "12/02/2021, dữ liệu Hoa Kỳ năm 2019",
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "doe-assess",
+      "title": "Pumped Storage Hydropower Technology Strategy Assessment",
+      "publisher": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/sites/default/files/2023-07/Technology%20Strategy%20Assessment%20-%20Pumped%20Storage%20Hydropower_0.pdf",
+      "version": "DOE/OE-0036, 07/2023",
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "sandia",
+      "title": "Energy Storage Pricing Survey",
+      "publisher": "Sandia National Laboratories",
+      "url": "https://www.osti.gov/servlets/purl/1866526#page=49",
+      "version": "SAND2021-14700",
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "nrel",
+      "title": "Closed-Loop Pumped Storage Hydropower Resource Assessment for the United States",
+      "publisher": "National Renewable Energy Laboratory",
+      "url": "https://www.nrel.gov/docs/fy22osti/81277.pdf",
+      "version": "NREL/TP-6A20-81277, 2022",
+      "accessedOn": "2026-11-30"
+    },
+    {
+      "id": "doe-glossary",
+      "title": "Glossary of Hydropower Terms",
+      "publisher": "U.S. Department of Energy",
+      "url": "https://www.energy.gov/cmei/water/glossary-hydropower-terms",
+      "version": null,
+      "accessedOn": "2026-11-30"
+    }
+  ],
+  "claims": [
+    {
+      "narration": "Tổ máy tích năng khả nghịch dùng điện để bơm nước lên hồ cao, rồi phát điện khi nước chảy xuống qua tua-bin.",
+      "limits": "Cấu hình bơm–tua-bin và động cơ–máy phát khả nghịch của mô hình nguyên lý. Tổ máy khác có thể dùng bơm và tua-bin riêng.",
+      "visual": "abstract",
+      "visualReview": "Mặt cắt hai hồ lệch cao độ có đường dẫn nước qua cùng một tổ máy. Hai chế độ xuất hiện nối tiếp với thời gian chuyển được lược giản.",
+      "citations": [
+        {
+          "sourceId": "doe-works",
+          "locator": "How Exactly is Electricity Generated?",
+          "paraphrase": "Hai hồ khác cao độ. Nước được bơm trở lại hồ trên để có thể phát điện về sau."
+        },
+        {
+          "sourceId": "ge-cutaway",
+          "locator": "Trang 3, sơ đồ mặt cắt Pumped Hydro",
+          "paraphrase": "Hai mũi tên trên tuyến thủy lực biểu thị hai chế độ đối chiều."
+        }
+      ]
+    },
+    {
+      "narration": "Năng lượng được tích dưới dạng thế năng trọng trường của nước ở hồ trên.",
+      "limits": "Dung lượng gắn với lượng nước hữu ích và cột nước; dung lượng điện thu lại còn phụ thuộc hiệu suất.",
+      "visual": "abstract",
+      "visualReview": "Hồ trên dâng khi bơm, hồ dưới hạ. Khi phát, mức nước thay đổi theo chiều ngược lại. Hạt trên ống biểu diễn chiều nước, hạt trên dây biểu diễn truyền công suất.",
+      "citations": [
+        {
+          "sourceId": "doe-works",
+          "locator": "How Does Pumped Storage Hydropower Work?",
+          "paraphrase": "Di chuyển nước giữa hai hồ ở hai cao độ tạo khả năng lưu và phát điện."
+        },
+        {
+          "sourceId": "sandia",
+          "locator": "§5.1.1 Technology Description & System Design",
+          "paraphrase": "Cấu hình hai hồ và đường ống khai thác chênh lệch cao độ."
+        }
+      ]
+    },
+    {
+      "narration": "Có thể lưu phần điện dư khi nguồn dồi dào và phát bù khi cung và cầu đổi vào buổi tối.",
+      "limits": "Ngày nắng dư và buổi tối thiếu là tình huống minh họa. Lịch vận hành thực tế theo điều độ lưới, nguồn phát, nhu cầu và trạng thái hồ.",
+      "visual": "abstract",
+      "visualReview": "Hai đường nguồn và nhu cầu có nhãn. Ban ngày đi vào bơm; chiều tối nhánh phát thêm từ nhà máy thu hẹp phần thiếu.",
+      "citations": [
+        {
+          "sourceId": "doe-solar",
+          "locator": "Solar energy storage benefits; Pumped-Storage Hydropower",
+          "paraphrase": "Lưu lúc phát nhiều và dùng ít. Phát lại lúc nhu cầu tăng, kể cả sau khi tắt nắng."
+        },
+        {
+          "sourceId": "eia",
+          "locator": "Đoạn dẫn về nguồn phát biến thiên và nhu cầu",
+          "paraphrase": "Lưu trữ hỗ trợ đáp ứng nhu cầu dao động khi phối hợp với điện mặt trời và điện gió."
+        }
+      ]
+    },
+    {
+      "narration": "Hiệu suất cả chu kỳ khoảng tám phần mười trong ví dụ tham chiếu.",
+      "limits": "Điện phát chia cho điện bơm trong cùng một chu kỳ, với trạng thái lưu trữ đầu và cuối tương đương. 80% là mức minh họa, còn hiệu suất thực tế khác theo tổ máy và chế độ.",
+      "visual": "abstract",
+      "visualReview": "Mười ô vào, khoảng tám ô ra. Hai ô mờ dần ở phía tổn hao trong sơ đồ minh họa; không gán riêng tỷ lệ cho từng thiết bị.",
+      "citations": [
+        {
+          "sourceId": "doe-assess",
+          "locator": "Trang 3, hiệu suất vòng và Bảng 1 trang 4",
+          "paraphrase": "Khoảng 80% cho nhà máy mới, cũng là giả định cơ sở trong bảng."
+        },
+        {
+          "sourceId": "eia",
+          "locator": "Round-trip efficiency, dữ liệu năm 2019",
+          "paraphrase": "79% là mức trung bình theo tháng của nhóm công trình tích năng trong dữ liệu Hoa Kỳ năm 2019."
+        },
+        {
+          "sourceId": "doe-glossary",
+          "locator": "Head loss; Penstock",
+          "paraphrase": "Chuyển động của nước trong tuyến dẫn có tổn hao do ma sát."
+        }
+      ]
+    },
+    {
+      "narration": "Giá trị của điện phụ thuộc thời điểm có thể cấp bổ sung cho lưới.",
+      "limits": "Chênh lệch giá trị theo giờ có thể bù hao hụt; kết luận kinh tế của dự án còn tùy thị trường, chi phí và điều kiện vận hành.",
+      "visual": "abstract",
+      "visualReview": "Giữ lưới đang vận hành; nhánh công suất mới chỉ góp phần thu hẹp khoảng thiếu, không làm cả thành phố chuyển đột ngột từ mất điện sang có điện.",
+      "citations": [
+        {
+          "sourceId": "doe-glossary",
+          "locator": "Energy arbitrage; Peaking",
+          "paraphrase": "Chuyển năng lượng từ giờ giá thấp sang giờ giá cao và cấp công suất trong thời kỳ cao điểm."
+        },
+        {
+          "sourceId": "eia",
+          "locator": "Electric energy storage and fluctuating demand",
+          "paraphrase": "Lưu trữ giúp hệ thống đáp ứng nhu cầu thay đổi theo thời gian."
+        }
+      ]
+    },
+    {
+      "narration": "Pin cũng làm được nhiệm vụ dịch chuyển theo giờ; tích năng phù hợp lưu trữ quy mô lớn trong nhiều giờ ở địa điểm phù hợp.",
+      "limits": "Hai công nghệ cùng có ứng dụng quy mô lưới. Chọn theo thời lượng, quy mô, địa hình, hạ tầng và chi phí cụ thể. Cột nước và lượng nước có thể dùng quyết định năng lượng vật lý tại một địa điểm.",
+      "visual": "abstract",
+      "visualReview": "Đặt cụm pin và mô hình hai hồ trong cùng khung so sánh. Cột nước và phần dung tích hữu ích có ký hiệu riêng; không vẽ tỷ lệ công suất, giá hay thời lượng giữa hai bên.",
+      "citations": [
+        {
+          "sourceId": "doe-solar",
+          "locator": "Types of Energy Storage; Pumped-Storage Hydropower",
+          "paraphrase": "Pin là một lựa chọn lưu trữ. Thủy điện tích năng cần địa hình và hồ phù hợp, vốn ban đầu lớn."
+        },
+        {
+          "sourceId": "sandia",
+          "locator": "§5.1.1 Technology Description & System Design",
+          "paraphrase": "Thời lượng phát có thể kéo dài nhiều giờ và phụ thuộc thiết kế."
+        },
+        {
+          "sourceId": "nrel",
+          "locator": "Executive Summary, ghép hồ và sàng lọc địa điểm",
+          "paraphrase": "Sàng lọc theo chênh cao, khoảng cách, thể tích hồ và các giới hạn sử dụng đất."
+        }
+      ]
+    }
+  ]
+}

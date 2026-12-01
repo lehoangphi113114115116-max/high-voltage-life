@@ -1,0 +1,779 @@
+{
+  "problem": "Vì sao một nhà máy đang dùng điện để bơm lên cao lại có ích cho lưới, dù thu lại ít điện hơn, và vì sao dùng hồ thay cho pin?",
+  "hook": {
+    "selected": "A",
+    "beatCount": 2,
+    "candidates": [
+      {
+        "id": "A",
+        "narration": "Bật bơm lên, nước chạy ngược lên núi! Sao một nhà máy phát điện lại đi xài điện để bơm nước?",
+        "visual": "Ống áp lực sáng xanh dọc sườn núi. Camera bám theo dòng nước đang đi lên và kéo ra lộ hai hồ lệch cao độ.",
+        "durationSeconds": 7.5,
+        "scores": {
+          "firstSecond": 5,
+          "curiosity": 5,
+          "surprise": 5,
+          "animation3D": 5,
+          "connection": 5,
+          "retention": 5
+        }
+      },
+      {
+        "id": "B",
+        "narration": "Bạn cho nước chảy xuống để phát điện, rồi lại tốn điện bơm nó lên. Vậy làm chi cho mất công?",
+        "visual": "Cắt nối cùng một đường ống ở hai thời điểm. Sườn núi giữ nguyên, hướng nước đi đổi giữa hai chế độ.",
+        "durationSeconds": 7.5,
+        "scores": {
+          "firstSecond": 4,
+          "curiosity": 4,
+          "surprise": 4,
+          "animation3D": 5,
+          "connection": 5,
+          "retention": 4
+        }
+      },
+      {
+        "id": "C",
+        "narration": "Nhìn cái hồ trên núi này nè. Nhà máy lấy điện của lưới để đổ đầy nó, rồi chờ trời tối!",
+        "visual": "Camera nghiêng từ dây điện sang hồ trên đang dâng. Bóng mây tăng tốc nối sang cảnh hoàng hôn minh họa.",
+        "durationSeconds": 7.5,
+        "scores": {
+          "firstSecond": 4,
+          "curiosity": 4,
+          "surprise": 4,
+          "animation3D": 4,
+          "connection": 4,
+          "retention": 4
+        }
+      }
+    ]
+  },
+  "beats": [
+    {
+      "phase": "setup",
+      "seconds": 3,
+      "narration": "Bật bơm lên, nước chạy ngược lên núi!",
+      "visual": "Bơm đã vận hành ở khung đầu tiên. Vệt nước xanh chuyển động trong ống áp lực từ hồ dưới lên hồ trên.",
+      "framing": "wide",
+      "camera": "Tracking ngược dốc cùng vệt nước, tilt lên theo đích đến, rồi orbit nhẹ để thấy cả hồ dưới ở tiền cảnh và hồ trên ở hậu cảnh.",
+      "sound": "Tiếng bơm lên nhẹ và một nhịp nước vào hồ dưới từ khóa “lên núi”.",
+      "renderer": "3D",
+      "claims": [
+        0
+      ],
+      "motion": {
+        "primary": "Bơm đã vận hành ở khung đầu tiên. Vệt nước xanh chuyển động trong ống áp lực từ hồ dưới lên hồ trên.",
+        "secondary": "Hạt vàng chạy trên dây theo hướng lưới → nhà máy. Mặt hồ trên gợn ở cửa vào; đường bờ làm rõ mực nước đang dâng.",
+        "environment": "Dãy núi, mây trôi và cây gần khung hình tạo ba lớp parallax. Hai hồ tách nhau rõ theo chiều cao.",
+        "effects": "Tiếng bơm lên nhẹ và một nhịp nước vào hồ dưới từ khóa “lên núi”.",
+        "transition": "Giữ trục của tuyến ống khi chuyển từ toàn cảnh sang mặt cắt.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Bật bơm lên",
+            "change": "Ống sáng ở phía hồ dưới."
+          },
+          {
+            "atSeconds": 1.5,
+            "phrase": "ngược lên núi",
+            "change": "Vệt nước vọt lên theo dốc."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "operation",
+      "seconds": 4.5,
+      "narration": "Sao một nhà máy phát điện lại đi xài điện để bơm nước?",
+      "visual": "Bơm đã vận hành ở khung đầu tiên. Vệt nước xanh chuyển động trong ống áp lực từ hồ dưới lên hồ trên.",
+      "framing": "wide",
+      "camera": "Tracking ngược dốc cùng vệt nước, tilt lên theo đích đến, rồi orbit nhẹ để thấy cả hồ dưới ở tiền cảnh và hồ trên ở hậu cảnh.",
+      "sound": "Tiếng bơm lên nhẹ và một nhịp nước vào hồ dưới từ khóa “lên núi”.",
+      "renderer": "3D",
+      "claims": [
+        0
+      ],
+      "motion": {
+        "primary": "Bơm đã vận hành ở khung đầu tiên. Vệt nước xanh chuyển động trong ống áp lực từ hồ dưới lên hồ trên.",
+        "secondary": "Hạt vàng chạy trên dây theo hướng lưới → nhà máy. Mặt hồ trên gợn ở cửa vào; đường bờ làm rõ mực nước đang dâng.",
+        "environment": "Dãy núi, mây trôi và cây gần khung hình tạo ba lớp parallax. Hai hồ tách nhau rõ theo chiều cao.",
+        "effects": "Tiếng bơm lên nhẹ và một nhịp nước vào hồ dưới từ khóa “lên núi”.",
+        "transition": "Giữ trục của tuyến ống khi chuyển từ toàn cảnh sang mặt cắt.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "một nhà máy phát điện",
+            "change": "Lộ nhà máy giữa hai hồ."
+          },
+          {
+            "atSeconds": 2.2,
+            "phrase": "xài điện",
+            "change": "Hạt vàng chạy về tổ máy."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "problem",
+      "seconds": 4,
+      "narration": "Nghe như tự làm tốn điện, cho tới khi bạn nhìn thấy hồ thứ hai.",
+      "visual": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+      "framing": "detail",
+      "camera": "Dolly qua mép mặt cắt, orbit nhẹ quanh trục đứng rồi tracking theo đường ống ngược lên hồ trên. Kéo ra để thấy hai cao độ trong một khung.",
+      "sound": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+      "renderer": "3D",
+      "claims": [
+        0
+      ],
+      "motion": {
+        "primary": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+        "secondary": "Khi bơm, hạt vàng vào động cơ, trục quay, nước đi từ phía hồ dưới lên ống áp lực. Khi phát, dùng một nhịp lược thời gian để cho nước đi xuống và trục dẫn máy phát.",
+        "environment": "Phản sáng kim loại dịch theo góc máy. Cửa nước có gợn và mực nước hai hồ biến đổi ngược chiều nhau.",
+        "effects": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+        "transition": "Nối bằng mặt nước hồ trên sang cùng mặt hồ dưới nắng trưa.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "tốn điện",
+            "change": "Gian máy tiếp tục nhận điện."
+          },
+          {
+            "atSeconds": 2.3,
+            "phrase": "hồ thứ hai",
+            "change": "Lớp địa hình mở để lộ hồ trên."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cause",
+      "seconds": 4.1,
+      "narration": "Điện làm động cơ quay, kéo bơm đưa nước từ hồ dưới lên hồ trên.",
+      "visual": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+      "framing": "detail",
+      "camera": "Dolly qua mép mặt cắt, orbit nhẹ quanh trục đứng rồi tracking theo đường ống ngược lên hồ trên. Kéo ra để thấy hai cao độ trong một khung.",
+      "sound": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+      "renderer": "3D",
+      "claims": [
+        0,
+        1
+      ],
+      "motion": {
+        "primary": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+        "secondary": "Khi bơm, hạt vàng vào động cơ, trục quay, nước đi từ phía hồ dưới lên ống áp lực. Khi phát, dùng một nhịp lược thời gian để cho nước đi xuống và trục dẫn máy phát.",
+        "environment": "Phản sáng kim loại dịch theo góc máy. Cửa nước có gợn và mực nước hai hồ biến đổi ngược chiều nhau.",
+        "effects": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+        "transition": "Nối bằng mặt nước hồ trên sang cùng mặt hồ dưới nắng trưa.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "động cơ quay",
+            "change": "Tô sáng cụm điện, trục rồi bánh công tác."
+          },
+          {
+            "atSeconds": 2.1,
+            "phrase": "từ hồ dưới",
+            "change": "Hạt nước đi qua tổ máy về hồ trên."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 4.5,
+      "narration": "Nước lên cao thì có thế năng, vậy là mình đã cất được năng lượng.",
+      "visual": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+      "framing": "detail",
+      "camera": "Dolly qua mép mặt cắt, orbit nhẹ quanh trục đứng rồi tracking theo đường ống ngược lên hồ trên. Kéo ra để thấy hai cao độ trong một khung.",
+      "sound": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+      "renderer": "3D",
+      "claims": [
+        1
+      ],
+      "motion": {
+        "primary": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+        "secondary": "Khi bơm, hạt vàng vào động cơ, trục quay, nước đi từ phía hồ dưới lên ống áp lực. Khi phát, dùng một nhịp lược thời gian để cho nước đi xuống và trục dẫn máy phát.",
+        "environment": "Phản sáng kim loại dịch theo góc máy. Cửa nước có gợn và mực nước hai hồ biến đổi ngược chiều nhau.",
+        "effects": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+        "transition": "Nối bằng mặt nước hồ trên sang cùng mặt hồ dưới nắng trưa.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Nước lên cao",
+            "change": "Mực nước hồ trên dâng."
+          },
+          {
+            "atSeconds": 2.3,
+            "phrase": "cất được năng lượng",
+            "change": "Dải cao độ và nhãn “Thế năng” hiện nhẹ."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 4.4,
+      "narration": "Lúc cần, cho nước chảy xuống qua tua-bin để kéo máy phát.",
+      "visual": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+      "framing": "detail",
+      "camera": "Dolly qua mép mặt cắt, orbit nhẹ quanh trục đứng rồi tracking theo đường ống ngược lên hồ trên. Kéo ra để thấy hai cao độ trong một khung.",
+      "sound": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+      "renderer": "3D",
+      "claims": [
+        0
+      ],
+      "motion": {
+        "primary": "Một lớp đá trượt ra, để lộ đường dẫn nước và gian máy. Cụm động cơ–máy phát nằm trên, trục đứng nối xuống bánh công tác trong phần thủy lực.",
+        "secondary": "Khi bơm, hạt vàng vào động cơ, trục quay, nước đi từ phía hồ dưới lên ống áp lực. Khi phát, dùng một nhịp lược thời gian để cho nước đi xuống và trục dẫn máy phát.",
+        "environment": "Phản sáng kim loại dịch theo góc máy. Cửa nước có gợn và mực nước hai hồ biến đổi ngược chiều nhau.",
+        "effects": "Dùng màu xanh cho nước, vàng cho truyền năng lượng trên dây. Nhãn ngắn “Thế năng” xuất hiện cạnh hồ trên.",
+        "transition": "Nối bằng mặt nước hồ trên sang cùng mặt hồ dưới nắng trưa.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Lúc cần",
+            "change": "Lược thời gian, mô hình chuyển sang chế độ phát."
+          },
+          {
+            "atSeconds": 2.2,
+            "phrase": "kéo máy phát",
+            "change": "Nổi trục và cụm máy phát, hạt vàng đi ra lưới."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "problem",
+      "seconds": 3.7,
+      "narration": "Nhưng cất điện để làm gì, trong khi mình có thể dùng ngay?",
+      "visual": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+      "framing": "wide",
+      "camera": "Pan men theo đường dây từ các tấm pin đến nhà máy; chuyển sang dolly xuống theo vệt nước trong ống. Ghim một phần bờ hồ làm mốc để giữ hướng nhìn.",
+      "sound": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+      "renderer": "3D",
+      "claims": [
+        2
+      ],
+      "motion": {
+        "primary": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+        "secondary": "Lớp SVG mỏng cho đường công suất nguồn mặt trời và nhu cầu cùng thời điểm. Khi phát, nhánh tích năng góp phần thu hẹp khoảng thiếu.",
+        "environment": "Mặt trời hạ xuống, bóng sườn núi dịch, thành phố bật đèn theo lớp để biểu diễn phụ tải.",
+        "effects": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+        "transition": "Bám nhánh hạt vàng đi ra lưới và match cut sang các ô biểu diễn năng lượng.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "cất điện để làm gì",
+            "change": "Giữ hồ trên trong khung."
+          },
+          {
+            "atSeconds": 1.9,
+            "phrase": "dùng ngay",
+            "change": "Pan về khu dân cư và dàn pin."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cause",
+      "seconds": 4.5,
+      "narration": "Giả sử ban trưa điện mặt trời đang dư, nhà máy lấy một phần để bơm nước.",
+      "visual": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+      "framing": "wide",
+      "camera": "Pan men theo đường dây từ các tấm pin đến nhà máy; chuyển sang dolly xuống theo vệt nước trong ống. Ghim một phần bờ hồ làm mốc để giữ hướng nhìn.",
+      "sound": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+      "renderer": "3D",
+      "claims": [
+        2
+      ],
+      "motion": {
+        "primary": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+        "secondary": "Lớp SVG mỏng cho đường công suất nguồn mặt trời và nhu cầu cùng thời điểm. Khi phát, nhánh tích năng góp phần thu hẹp khoảng thiếu.",
+        "environment": "Mặt trời hạ xuống, bóng sườn núi dịch, thành phố bật đèn theo lớp để biểu diễn phụ tải.",
+        "effects": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+        "transition": "Bám nhánh hạt vàng đi ra lưới và match cut sang các ô biểu diễn năng lượng.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "ban trưa",
+            "change": "Sáng rõ trên dàn pin và hiện đường công suất."
+          },
+          {
+            "atSeconds": 2.5,
+            "phrase": "để bơm nước",
+            "change": "Hạt vàng vào nhà máy, hạt nước đi lên."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cause",
+      "seconds": 4,
+      "narration": "Tới tối, điện mặt trời giảm đúng lúc nhiều nhà bật đèn.",
+      "visual": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+      "framing": "wide",
+      "camera": "Pan men theo đường dây từ các tấm pin đến nhà máy; chuyển sang dolly xuống theo vệt nước trong ống. Ghim một phần bờ hồ làm mốc để giữ hướng nhìn.",
+      "sound": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+      "renderer": "3D",
+      "claims": [
+        2
+      ],
+      "motion": {
+        "primary": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+        "secondary": "Lớp SVG mỏng cho đường công suất nguồn mặt trời và nhu cầu cùng thời điểm. Khi phát, nhánh tích năng góp phần thu hẹp khoảng thiếu.",
+        "environment": "Mặt trời hạ xuống, bóng sườn núi dịch, thành phố bật đèn theo lớp để biểu diễn phụ tải.",
+        "effects": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+        "transition": "Bám nhánh hạt vàng đi ra lưới và match cut sang các ô biểu diễn năng lượng.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Tới tối",
+            "change": "Bóng núi dịch nhanh, lược thời gian."
+          },
+          {
+            "atSeconds": 2.1,
+            "phrase": "nhiều nhà bật đèn",
+            "change": "Cửa sổ sáng và khoảng thiếu hiện trên đồ thị."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 4,
+      "narration": "Nước từ hồ trên chảy xuống, kéo tua-bin để phát điện bù vào lưới.",
+      "visual": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+      "framing": "wide",
+      "camera": "Pan men theo đường dây từ các tấm pin đến nhà máy; chuyển sang dolly xuống theo vệt nước trong ống. Ghim một phần bờ hồ làm mốc để giữ hướng nhìn.",
+      "sound": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+      "renderer": "3D",
+      "claims": [
+        0,
+        2
+      ],
+      "motion": {
+        "primary": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+        "secondary": "Lớp SVG mỏng cho đường công suất nguồn mặt trời và nhu cầu cùng thời điểm. Khi phát, nhánh tích năng góp phần thu hẹp khoảng thiếu.",
+        "environment": "Mặt trời hạ xuống, bóng sườn núi dịch, thành phố bật đèn theo lớp để biểu diễn phụ tải.",
+        "effects": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+        "transition": "Bám nhánh hạt vàng đi ra lưới và match cut sang các ô biểu diễn năng lượng.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "chảy xuống",
+            "change": "Camera xuống theo dòng nước."
+          },
+          {
+            "atSeconds": 2.3,
+            "phrase": "bù vào lưới",
+            "change": "Cụm phát sáng và hạt vàng đi từ nhà máy ra lưới."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 3.3,
+      "narration": "Vậy là phần điện dư ban trưa giúp đáp ứng nhu cầu buổi tối.",
+      "visual": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+      "framing": "wide",
+      "camera": "Pan men theo đường dây từ các tấm pin đến nhà máy; chuyển sang dolly xuống theo vệt nước trong ống. Ghim một phần bờ hồ làm mốc để giữ hướng nhìn.",
+      "sound": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+      "renderer": "3D",
+      "claims": [
+        2
+      ],
+      "motion": {
+        "primary": "Một lượt chuyển ngày sang tối trên cùng địa hình. Buổi trưa lưới cấp điện cho bơm. Buổi tối nước đi xuống qua tổ máy, nhà máy phát trả điện lên lưới.",
+        "secondary": "Lớp SVG mỏng cho đường công suất nguồn mặt trời và nhu cầu cùng thời điểm. Khi phát, nhánh tích năng góp phần thu hẹp khoảng thiếu.",
+        "environment": "Mặt trời hạ xuống, bóng sườn núi dịch, thành phố bật đèn theo lớp để biểu diễn phụ tải.",
+        "effects": "Nhịp gián đoạn chuyển chế độ nằm trong phép lược thời gian trưa–tối. Nhãn “Bơm” và “Phát” lần lượt xuất hiện trên cùng mặt cắt.",
+        "transition": "Bám nhánh hạt vàng đi ra lưới và match cut sang các ô biểu diễn năng lượng.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "ban trưa",
+            "change": "Hiện nhanh mốc lưu."
+          },
+          {
+            "atSeconds": 1.7,
+            "phrase": "nhu cầu buổi tối",
+            "change": "Nhánh tích năng lấp một phần khoảng thiếu."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "problem",
+      "seconds": 4,
+      "narration": "Nhưng bơm lên rồi phát xuống, đâu có lấy lại được hết điện ban đầu?",
+      "visual": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+      "framing": "diagram",
+      "camera": "Tracking ảo theo dải ô năng lượng, rồi pan ngang từ giờ dồi dào đến giờ cần bổ sung.",
+      "sound": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+      "renderer": "2D",
+      "claims": [
+        3
+      ],
+      "motion": {
+        "primary": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+        "secondary": "Tám ô còn lại đi trên trục Trưa → Tối và dừng ở đoạn hệ thống cần cấp điện bổ sung. Không có bảng giá giả định.",
+        "environment": "Silhouette hai hồ đã có từ cảnh trước đưa về phía sau. Hồ, mây và đường dây vẫn chuyển động bên dưới đồ họa.",
+        "effects": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+        "transition": "Một ô năng lượng biến thành hình mô-đun pin, nối sang phép so sánh.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "bơm lên rồi phát xuống",
+            "change": "Hai chế độ chuyển thành mười ô đầu vào."
+          },
+          {
+            "atSeconds": 2.2,
+            "phrase": "hết điện ban đầu",
+            "change": "Dải đầu ra xuất hiện với số ô ít hơn."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cause",
+      "seconds": 5,
+      "narration": "Ví dụ, bỏ vào mười phần điện để bơm, mình có thể thu lại khoảng tám phần.",
+      "visual": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+      "framing": "diagram",
+      "camera": "Tracking ảo theo dải ô năng lượng, rồi pan ngang từ giờ dồi dào đến giờ cần bổ sung.",
+      "sound": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+      "renderer": "2D",
+      "claims": [
+        3
+      ],
+      "motion": {
+        "primary": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+        "secondary": "Tám ô còn lại đi trên trục Trưa → Tối và dừng ở đoạn hệ thống cần cấp điện bổ sung. Không có bảng giá giả định.",
+        "environment": "Silhouette hai hồ đã có từ cảnh trước đưa về phía sau. Hồ, mây và đường dây vẫn chuyển động bên dưới đồ họa.",
+        "effects": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+        "transition": "Một ô năng lượng biến thành hình mô-đun pin, nối sang phép so sánh.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "mười phần điện",
+            "change": "Mười ô chạy về nhà máy."
+          },
+          {
+            "atSeconds": 2.65,
+            "phrase": "khoảng tám phần",
+            "change": "Tám ô trở vào lưới, hai ô tách nhẹ sang dải tổn hao."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cause",
+      "seconds": 4.5,
+      "narration": "Một phần hao hụt qua tổ máy và do ma sát khi nước chảy trong đường ống.",
+      "visual": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+      "framing": "diagram",
+      "camera": "Tracking ảo theo dải ô năng lượng, rồi pan ngang từ giờ dồi dào đến giờ cần bổ sung.",
+      "sound": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+      "renderer": "2D",
+      "claims": [
+        3
+      ],
+      "motion": {
+        "primary": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+        "secondary": "Tám ô còn lại đi trên trục Trưa → Tối và dừng ở đoạn hệ thống cần cấp điện bổ sung. Không có bảng giá giả định.",
+        "environment": "Silhouette hai hồ đã có từ cảnh trước đưa về phía sau. Hồ, mây và đường dây vẫn chuyển động bên dưới đồ họa.",
+        "effects": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+        "transition": "Một ô năng lượng biến thành hình mô-đun pin, nối sang phép so sánh.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "tổ máy",
+            "change": "Sáng viền cụm điện và thủy lực."
+          },
+          {
+            "atSeconds": 2.3,
+            "phrase": "đường ống",
+            "change": "Lướt theo mép ống. Không ghi tỷ lệ riêng."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 6.5,
+      "narration": "Vẫn đáng làm vì điện có giá trị hơn vào lúc lưới đang cần cấp thêm.",
+      "visual": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+      "framing": "diagram",
+      "camera": "Tracking ảo theo dải ô năng lượng, rồi pan ngang từ giờ dồi dào đến giờ cần bổ sung.",
+      "sound": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+      "renderer": "2D",
+      "claims": [
+        4
+      ],
+      "motion": {
+        "primary": "Mười ô năng lượng vào, khoảng tám ô đi ra. Phần chênh hiện ở dải tổn hao cạnh ống và tổ máy, dưới dạng minh họa cả chu kỳ.",
+        "secondary": "Tám ô còn lại đi trên trục Trưa → Tối và dừng ở đoạn hệ thống cần cấp điện bổ sung. Không có bảng giá giả định.",
+        "environment": "Silhouette hai hồ đã có từ cảnh trước đưa về phía sau. Hồ, mây và đường dây vẫn chuyển động bên dưới đồ họa.",
+        "effects": "Nhịp âm thanh nhỏ khi hai ô tách khỏi dải. Cạnh số tám hiện chữ “Ví dụ hiệu suất cả chu kỳ”.",
+        "transition": "Một ô năng lượng biến thành hình mô-đun pin, nối sang phép so sánh.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Vẫn đáng làm",
+            "change": "Trục giờ mở từ trái sang phải."
+          },
+          {
+            "atSeconds": 2.4,
+            "phrase": "giá trị hơn",
+            "change": "Dời dải điện từ ô ban trưa tới ô ban tối."
+          },
+          {
+            "atSeconds": 4.7,
+            "phrase": "cần cấp thêm",
+            "change": "Dải điện giúp thu hẹp đoạn thiếu."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "problem",
+      "seconds": 3.3,
+      "narration": "Vậy sao mình không dùng pin để lưu trữ luôn?",
+      "visual": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+      "framing": "wide",
+      "camera": "Orbit nhẹ từ dãy mô-đun pin về sườn núi, crane lên để thấy hai mực nước, dolly vừa đủ để đọc thước trừu tượng.",
+      "sound": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+      "renderer": "3D",
+      "claims": [
+        5
+      ],
+      "motion": {
+        "primary": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+        "secondary": "Với hồ, hiện hai mặt phẳng mực nước và thước chênh cao. Lớp màu cho thấy phần nước có thể dùng, không tô toàn bộ thể tích hồ.",
+        "environment": "Dốc núi, cửa nước, cột điện và đường tiếp cận giữ chiều sâu. Giữ nguyên vị trí nhà máy qua toàn cảnh.",
+        "effects": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+        "transition": "Ẩn thước và panel pin trong lúc camera mở ra hệ thống ở đoạn chốt.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "dùng pin",
+            "change": "Cụm pin lộ ở tiền cảnh."
+          },
+          {
+            "atSeconds": 1.6,
+            "phrase": "lưu trữ luôn",
+            "change": "Pin nhận hạt vàng từ nhánh lưới."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cause",
+      "seconds": 3.4,
+      "narration": "Được chứ, pin cũng có thể nhận điện rồi trả lại lúc cần.",
+      "visual": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+      "framing": "wide",
+      "camera": "Orbit nhẹ từ dãy mô-đun pin về sườn núi, crane lên để thấy hai mực nước, dolly vừa đủ để đọc thước trừu tượng.",
+      "sound": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+      "renderer": "3D",
+      "claims": [
+        5
+      ],
+      "motion": {
+        "primary": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+        "secondary": "Với hồ, hiện hai mặt phẳng mực nước và thước chênh cao. Lớp màu cho thấy phần nước có thể dùng, không tô toàn bộ thể tích hồ.",
+        "environment": "Dốc núi, cửa nước, cột điện và đường tiếp cận giữ chiều sâu. Giữ nguyên vị trí nhà máy qua toàn cảnh.",
+        "effects": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+        "transition": "Ẩn thước và panel pin trong lúc camera mở ra hệ thống ở đoạn chốt.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Được chứ",
+            "change": "Viền thùng pin sáng."
+          },
+          {
+            "atSeconds": 1.7,
+            "phrase": "trả lại lúc cần",
+            "change": "Hạt vàng đổi chiều sau một nhịp lược thời gian."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 4.4,
+      "narration": "Với hai hồ đủ lớn và chênh cao phù hợp, mình có thể tích trữ ở quy mô lớn.",
+      "visual": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+      "framing": "wide",
+      "camera": "Orbit nhẹ từ dãy mô-đun pin về sườn núi, crane lên để thấy hai mực nước, dolly vừa đủ để đọc thước trừu tượng.",
+      "sound": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+      "renderer": "3D",
+      "claims": [
+        1,
+        5
+      ],
+      "motion": {
+        "primary": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+        "secondary": "Với hồ, hiện hai mặt phẳng mực nước và thước chênh cao. Lớp màu cho thấy phần nước có thể dùng, không tô toàn bộ thể tích hồ.",
+        "environment": "Dốc núi, cửa nước, cột điện và đường tiếp cận giữ chiều sâu. Giữ nguyên vị trí nhà máy qua toàn cảnh.",
+        "effects": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+        "transition": "Ẩn thước và panel pin trong lúc camera mở ra hệ thống ở đoạn chốt.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "hai hồ đủ lớn",
+            "change": "Camera nâng lên để thấy phần nước hữu ích."
+          },
+          {
+            "atSeconds": 2.3,
+            "phrase": "chênh cao phù hợp",
+            "change": "Thước đứng nối hai mực nước."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "solution",
+      "seconds": 4.4,
+      "narration": "Nhà máy có thể phát trong nhiều giờ, nhưng phải có địa hình phù hợp để xây.",
+      "visual": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+      "framing": "wide",
+      "camera": "Orbit nhẹ từ dãy mô-đun pin về sườn núi, crane lên để thấy hai mực nước, dolly vừa đủ để đọc thước trừu tượng.",
+      "sound": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+      "renderer": "3D",
+      "claims": [
+        5
+      ],
+      "motion": {
+        "primary": "Đặt cụm pin lưu trữ cạnh mặt cắt hai hồ trong cùng một cảnh. Cho pin nhận rồi trả điện bằng hai trạng thái nối tiếp.",
+        "secondary": "Với hồ, hiện hai mặt phẳng mực nước và thước chênh cao. Lớp màu cho thấy phần nước có thể dùng, không tô toàn bộ thể tích hồ.",
+        "environment": "Dốc núi, cửa nước, cột điện và đường tiếp cận giữ chiều sâu. Giữ nguyên vị trí nhà máy qua toàn cảnh.",
+        "effects": "Nhãn ngắn “Pin lưu trữ”, “Hai hồ”, “Chênh cao”. Cả hai cùng đưa điện lên một sơ đồ lưới khi so sánh.",
+        "transition": "Ẩn thước và panel pin trong lúc camera mở ra hệ thống ở đoạn chốt.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "phát trong nhiều giờ",
+            "change": "Mực nước giảm qua các mốc thời gian tượng trưng."
+          },
+          {
+            "atSeconds": 2.3,
+            "phrase": "địa hình phù hợp",
+            "change": "Camera mở rộng để thấy vị trí hai hồ và tuyến ống."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "result",
+      "seconds": 2.6,
+      "narration": "Bơm lúc dư, phát lúc cần.",
+      "visual": "Hiện nhanh hai trạng thái trên cùng hệ thống, chia theo nhịp lời. Kết thúc ở trạng thái phát điện có nước chảy và hạt vàng chạy ra lưới.",
+      "framing": "wide",
+      "camera": "Dolly out chậm để liên kết hồ trên, hồ dưới và nhánh đấu lưới.",
+      "sound": "Một nhịp nhạc nhẹ khi hiện “Thủy điện tích năng”.",
+      "renderer": "3D",
+      "claims": [
+        2,
+        4
+      ],
+      "motion": {
+        "primary": "Hiện nhanh hai trạng thái trên cùng hệ thống, chia theo nhịp lời. Kết thúc ở trạng thái phát điện có nước chảy và hạt vàng chạy ra lưới.",
+        "secondary": "Nhãn tên xuất hiện nhỏ cạnh sườn núi khi người đọc gọi đúng tên. Hai hồ vẫn có gợn và đường dây tiếp tục có tín hiệu năng lượng.",
+        "environment": "Toàn cảnh chạng vạng, khu dân cư xa và lớp cây gần tách rõ chiều sâu.",
+        "effects": "Một nhịp nhạc nhẹ khi hiện “Thủy điện tích năng”.",
+        "transition": "Giữ nguyên camera và chế độ vận hành khi chuyển sang CTA.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Bơm lúc dư",
+            "change": "Vệt nước hướng lên trong thẻ trạng thái ban trưa."
+          },
+          {
+            "atSeconds": 1.25,
+            "phrase": "phát lúc cần",
+            "change": "Cùng bố cục ở ban tối, vệt nước hướng xuống."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "technical-reveal",
+      "seconds": 2.9,
+      "narration": "Đó là cách thủy điện tích năng hoạt động.",
+      "visual": "Hiện nhanh hai trạng thái trên cùng hệ thống, chia theo nhịp lời. Kết thúc ở trạng thái phát điện có nước chảy và hạt vàng chạy ra lưới.",
+      "framing": "wide",
+      "camera": "Dolly out chậm để liên kết hồ trên, hồ dưới và nhánh đấu lưới.",
+      "sound": "Một nhịp nhạc nhẹ khi hiện “Thủy điện tích năng”.",
+      "renderer": "3D",
+      "claims": [
+        0,
+        4
+      ],
+      "motion": {
+        "primary": "Hiện nhanh hai trạng thái trên cùng hệ thống, chia theo nhịp lời. Kết thúc ở trạng thái phát điện có nước chảy và hạt vàng chạy ra lưới.",
+        "secondary": "Nhãn tên xuất hiện nhỏ cạnh sườn núi khi người đọc gọi đúng tên. Hai hồ vẫn có gợn và đường dây tiếp tục có tín hiệu năng lượng.",
+        "environment": "Toàn cảnh chạng vạng, khu dân cư xa và lớp cây gần tách rõ chiều sâu.",
+        "effects": "Một nhịp nhạc nhẹ khi hiện “Thủy điện tích năng”.",
+        "transition": "Giữ nguyên camera và chế độ vận hành khi chuyển sang CTA.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Đó là cách",
+            "change": "Kéo ra toàn hệ thống."
+          },
+          {
+            "atSeconds": 1.15,
+            "phrase": "thủy điện tích năng",
+            "change": "Hiện tên trên bối cảnh đang chuyển động."
+          }
+        ]
+      }
+    },
+    {
+      "phase": "cta",
+      "seconds": 5.4,
+      "narration": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+      "claims": [],
+      "framing": "wide",
+      "renderer": "3D",
+      "visual": "Tiếp tục cảnh kết đang chuyển động. Hiện tên HIGH VOLTAGE LIFE, biểu tượng bình luận và Follow theo lời đọc.",
+      "camera": "Tiếp tục chuyển động camera của cảnh kết.",
+      "sound": "Adam B đọc thân thiện, gần gũi, giữ nhịp nói tự nhiên.",
+      "motion": {
+        "primary": "Hiện nhanh hai trạng thái trên cùng hệ thống, chia theo nhịp lời. Kết thúc ở trạng thái phát điện có nước chảy và hạt vàng chạy ra lưới.",
+        "secondary": "Hiện nhận diện và hai biểu tượng theo từng cụm mời tương tác.",
+        "environment": "Toàn cảnh chạng vạng, khu dân cư xa và lớp cây gần tách rõ chiều sâu.",
+        "effects": "Hiện dần và dịch nhẹ, chừa vùng karaoke.",
+        "transition": "Giữ nguyên cảnh, nối chuyển động và lời.",
+        "cues": [
+          {
+            "atSeconds": 0,
+            "phrase": "Các bạn",
+            "change": "Tên HIGH VOLTAGE LIFE xuất hiện nhẹ."
+          },
+          {
+            "atSeconds": 2.35,
+            "phrase": "comment",
+            "change": "Hiện biểu tượng bình luận."
+          },
+          {
+            "atSeconds": 4.45,
+            "phrase": "1 follow",
+            "change": "Hiện biểu tượng Follow."
+          }
+        ]
+      }
+    }
+  ],
+  "technicalChecks": [
+    "Đúng chuỗi lưới → động cơ → bơm → hồ trên và hồ trên → tua-bin → máy phát → lưới; nước hồi về hồ dưới khi phát.",
+    "Chỉ dùng một cấu hình tổ máy khả nghịch. Cảnh chuyển giữa hai chế độ có lược thời gian; không dạy trình tự thao tác.",
+    "Dòng nước, hướng truyền công suất và đồ thị công suất có ký hiệu tách biệt; hình hạt trên dây là quy ước hướng truyền năng lượng.",
+    "Tỷ lệ 10 vào và khoảng 8 ra chỉ minh họa hiệu suất chu kỳ. Dùng mốc trưa–tối như kịch bản giả định, không dùng giá điện hoặc số liệu của một lưới cụ thể.",
+    "Pin và thủy điện tích năng đều được dùng cho lưới. So sánh định tính, không suy ra công nghệ nào luôn rẻ hơn, dài hơn hoặc tốt hơn.",
+    "Một WAV Adam B làm timeline chính; nghe lại hook, khoảng nghỉ chiến lược và phát âm, khóa các cue hình và karaoke theo lời thực tế. Chờ duyệt trước khi tạo giọng và ảnh."
+  ],
+  "storyPolicy": "chained-problem-solution-v1"
+}
