@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import direction from '../voice/config/narration-direction.json' with {type: 'json'};
 import energetic from '../voice/config/energetic-science-storyteller-v2.json' with {type: 'json'};
+import master from './video/production-master-v4.json' with {type: 'json'};
 
 function pauseContext(startMs, endMs, beats) {
   const index = beats.findIndex((beat, i) => {
@@ -15,10 +16,11 @@ function pauseContext(startMs, endMs, beats) {
 }
 
 export function analyzeNarration(audioPath, beats = [], profile) {
-  const {phraseMs, sentenceMs, anticipationMs, reflectionMs} =
-    profile === energetic.direction.profile ? energetic.direction.pacing : direction.pacing;
+  const pacingPolicy = profile === energetic.direction.profile ? master.voice.pacing : direction.pacing;
+  const {phraseMs, sentenceMs, anticipationMs, reflectionMs, resultMs, transitionMs, discoveryMs} = pacingPolicy;
   const pauseRangesMs = {phrase: phraseMs, sentence: sentenceMs, reveal: anticipationMs,
-    suspense: anticipationMs, question: reflectionMs, climax: reflectionMs};
+    suspense: anticipationMs, question: reflectionMs, climax: discoveryMs ?? reflectionMs,
+    observe: resultMs ?? sentenceMs, transition: transitionMs ?? anticipationMs};
   const duration = Number(execFileSync('ffprobe', [
     '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', audioPath,
   ], {encoding: 'utf8'}).trim());

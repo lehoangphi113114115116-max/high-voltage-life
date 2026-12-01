@@ -1,0 +1,376 @@
+{
+  "status": "review",
+  "durationMs": 116797,
+  "rangesMs": {
+    "phrase": [
+      150,
+      300
+    ],
+    "sentence": [
+      350,
+      600
+    ],
+    "reveal": [
+      400,
+      700
+    ],
+    "suspense": [
+      400,
+      700
+    ],
+    "question": [
+      400,
+      700
+    ],
+    "climax": [
+      500,
+      900
+    ],
+    "observe": [
+      500,
+      800
+    ],
+    "transition": [
+      400,
+      700
+    ]
+  },
+  "gaps": [
+    {
+      "startMs": 1333,
+      "endMs": 1685,
+      "durationMs": 352,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 3909,
+      "endMs": 4276,
+      "durationMs": 367,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 6133,
+      "endMs": 6676,
+      "durationMs": 543,
+      "reason": "suspense",
+      "status": "ok"
+    },
+    {
+      "startMs": 9939,
+      "endMs": 10465,
+      "durationMs": 526,
+      "reason": "question",
+      "status": "ok"
+    },
+    {
+      "startMs": 11390,
+      "endMs": 11721,
+      "durationMs": 331,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 14482,
+      "endMs": 15110,
+      "durationMs": 628,
+      "reason": "reveal",
+      "status": "ok"
+    },
+    {
+      "startMs": 15661,
+      "endMs": 16334,
+      "durationMs": 673,
+      "reason": "climax",
+      "status": "ok"
+    },
+    {
+      "startMs": 17372,
+      "endMs": 17617,
+      "durationMs": 245,
+      "reason": "phrase",
+      "status": "ok"
+    },
+    {
+      "startMs": 19575,
+      "endMs": 19974,
+      "durationMs": 399,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 21433,
+      "endMs": 21788,
+      "durationMs": 355,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 22844,
+      "endMs": 23291,
+      "durationMs": 447,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 25203,
+      "endMs": 25377,
+      "durationMs": 174,
+      "reason": "phrase",
+      "status": "ok"
+    },
+    {
+      "startMs": 25960,
+      "endMs": 26448,
+      "durationMs": 488,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 28631,
+      "endMs": 29210,
+      "durationMs": 579,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 30938,
+      "endMs": 31313,
+      "durationMs": 375,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 35069,
+      "endMs": 35507,
+      "durationMs": 438,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 39635,
+      "endMs": 40045,
+      "durationMs": 410,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 40981,
+      "endMs": 41227,
+      "durationMs": 246,
+      "reason": "phrase",
+      "status": "ok"
+    },
+    {
+      "startMs": 42815,
+      "endMs": 43386,
+      "durationMs": 571,
+      "reason": "climax",
+      "status": "ok"
+    },
+    {
+      "startMs": 44540,
+      "endMs": 45082,
+      "durationMs": 542,
+      "reason": "question",
+      "status": "ok"
+    },
+    {
+      "startMs": 46946,
+      "endMs": 47296,
+      "durationMs": 350,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 49290,
+      "endMs": 49700,
+      "durationMs": 410,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 53180,
+      "endMs": 53550,
+      "durationMs": 370,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 54601,
+      "endMs": 55014,
+      "durationMs": 413,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 56037,
+      "endMs": 56418,
+      "durationMs": 381,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 57527,
+      "endMs": 58097,
+      "durationMs": 570,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 59416,
+      "endMs": 60159,
+      "durationMs": 743,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 60929,
+      "endMs": 61211,
+      "durationMs": 282,
+      "reason": "phrase",
+      "status": "ok"
+    },
+    {
+      "startMs": 62477,
+      "endMs": 63033,
+      "durationMs": 556,
+      "reason": "climax",
+      "status": "ok"
+    },
+    {
+      "startMs": 63965,
+      "endMs": 64453,
+      "durationMs": 488,
+      "reason": "question",
+      "status": "ok"
+    },
+    {
+      "startMs": 67256,
+      "endMs": 67484,
+      "durationMs": 228,
+      "reason": "phrase",
+      "status": "ok"
+    },
+    {
+      "startMs": 68986,
+      "endMs": 69305,
+      "durationMs": 319,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 71309,
+      "endMs": 71720,
+      "durationMs": 411,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 73599,
+      "endMs": 74367,
+      "durationMs": 768,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 76856,
+      "endMs": 77348,
+      "durationMs": 492,
+      "reason": "question",
+      "status": "ok"
+    },
+    {
+      "startMs": 78957,
+      "endMs": 79567,
+      "durationMs": 610,
+      "reason": "climax",
+      "status": "ok"
+    },
+    {
+      "startMs": 81543,
+      "endMs": 81893,
+      "durationMs": 350,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 83218,
+      "endMs": 83653,
+      "durationMs": 435,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 86649,
+      "endMs": 87101,
+      "durationMs": 452,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 89609,
+      "endMs": 90256,
+      "durationMs": 647,
+      "reason": "transition",
+      "status": "ok"
+    },
+    {
+      "startMs": 92559,
+      "endMs": 93032,
+      "durationMs": 473,
+      "reason": "question",
+      "status": "ok"
+    },
+    {
+      "startMs": 95580,
+      "endMs": 96007,
+      "durationMs": 427,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 99751,
+      "endMs": 100307,
+      "durationMs": 556,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 102428,
+      "endMs": 103104,
+      "durationMs": 676,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 105882,
+      "endMs": 106306,
+      "durationMs": 424,
+      "reason": "phrase",
+      "status": "review"
+    },
+    {
+      "startMs": 108064,
+      "endMs": 108515,
+      "durationMs": 451,
+      "reason": "sentence",
+      "status": "ok"
+    },
+    {
+      "startMs": 111516,
+      "endMs": 112117,
+      "durationMs": 601,
+      "reason": "observe",
+      "status": "ok"
+    },
+    {
+      "startMs": 116585,
+      "endMs": 116797,
+      "durationMs": 212,
+      "reason": "edge",
+      "status": "ok"
+    }
+  ]
+}

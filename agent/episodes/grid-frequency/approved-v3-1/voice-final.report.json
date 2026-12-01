@@ -1,0 +1,527 @@
+{
+  "profileId": "energetic-science-storyteller-v2",
+  "engine": "vieneu-v3-turbo",
+  "modelRepository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "voice": "Quốc Tuấn",
+  "voiceKind": "built-in-preset",
+  "cloning": false,
+  "displayText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!\nNhu cầu điện tăng lên, nhưng khoan đã!\nCác nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?\nĐiều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.\n50 héc!\nDựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.\nQua máy biến áp và đường dây, điện đến thành phố.\nKhi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.\nGiờ bật hàng loạt thiết bị cùng lúc.\nThành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.\nNgay lúc đó, các rotor đang quay trên lưới nhả động năng để bù một phần thiếu hụt.\nChúng chậm đi một chút, nên tần số cũng giảm theo.\nLàm sao chặn đà giảm?\nQuán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.\nBộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.\nTua-bin nhận thêm nước, máy phát tăng công suất.\nĐó là điều tần sơ cấp.\nKim đã thôi tụt, nhưng vẫn dưới năm mươi héc.\nVậy ai kéo nó về?\nTrung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là AGC, để chỉnh công suất các tổ máy tham gia.\nTần số dần trở về gần năm mươi héc.\nNhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?\nCông suất thiếu hụt ngay lập tức.\nPin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.\nCác tổ máy đang chạy và còn dư công suất có thể tăng phát.\nĐiều độ cũng có thể huy động thêm nguồn dự phòng.\nNếu vẫn không đủ và tần số xuống quá thấp?\nRơ-le có thể tự động cắt một phần phụ tải.\nCắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.\nĐây là sa thải phụ tải theo tần số thấp.\nSau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.\nNhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.\nCác bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+  "spokenText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!\nNhu cầu điện tăng lên, nhưng khoan đã!\nCác nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?\nĐiều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.\nnăm mươi héc!\nDựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.\nQua máy biến áp và đường dây, điện đến thành phố.\nKhi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.\nGiờ bật hàng loạt thiết bị cùng lúc.\nThành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.\nNgay lúc đó, các rô to đang quay trên lưới nhả động năng để bù một phần thiếu hụt.\nChúng chậm đi một chút, nên tần số cũng giảm theo.\nLàm sao chặn đà giảm?\nQuán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.\nBộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.\nTua-bin nhận thêm nước, máy phát tăng công suất.\nĐó là điều tần sơ cấp.\nKim đã thôi tụt, nhưng vẫn dưới năm mươi héc.\nVậy ai kéo nó về?\nTrung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là a gờ xê, để chỉnh công suất các tổ máy tham gia.\nTần số dần trở về gần năm mươi héc.\nNhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?\nCông suất thiếu hụt ngay lập tức.\nPin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.\nCác tổ máy đang chạy và còn dư công suất có thể tăng phát.\nĐiều độ cũng có thể huy động thêm nguồn dự phòng.\nNếu vẫn không đủ và tần số xuống quá thấp?\nRơ-le có thể tự động cắt một phần phụ tải.\nCắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.\nĐây là sa thải phụ tải theo tần số thấp.\nSau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.\nNhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.\nCác bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin một follow nha.",
+  "speed": 0.945,
+  "sampleRate": 48000,
+  "loadSeconds": 3.854,
+  "inferenceSeconds": 99.622,
+  "durationSeconds": 116.797,
+  "rtf": 0.8529,
+  "narration": {
+    "profile": "energetic-science-storyteller-v2",
+    "beats": [
+      {
+        "role": "hook",
+        "displayText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!",
+        "startMs": 0,
+        "endMs": 4036,
+        "speed": 0.997,
+        "pauseAfterMs": 365,
+        "pauseAfterReason": "sentence",
+        "contour": "hook",
+        "emphasis": "hàng triệu người",
+        "ending": {
+          "phrase": "điều tương tự",
+          "start": 0.8390804597701149,
+          "end": 0.9885057471264368,
+          "contour": "buoyant"
+        }
+      },
+      {
+        "role": "surprise",
+        "displayText": "Nhu cầu điện tăng lên, nhưng khoan đã!",
+        "startMs": 4236,
+        "endMs": 6346,
+        "speed": 0.9686,
+        "pauseAfterMs": 540,
+        "pauseAfterReason": "suspense",
+        "contour": "discovery",
+        "emphasis": "khoan đã",
+        "ending": {
+          "phrase": "khoan đã",
+          "start": 0.7631578947368421,
+          "end": 0.9736842105263158,
+          "contour": "pivot"
+        }
+      },
+      {
+        "role": "question",
+        "displayText": "Các nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?",
+        "startMs": 6616,
+        "endMs": 10115,
+        "speed": 0.9497,
+        "pauseAfterMs": 520,
+        "pauseAfterReason": "question",
+        "contour": "hook-question",
+        "emphasis": "bao nhiêu điện",
+        "ending": {
+          "phrase": "bao nhiêu điện",
+          "start": 0.7887323943661971,
+          "end": 0.9859154929577465,
+          "contour": "open"
+        }
+      },
+      {
+        "role": "phenomenon",
+        "displayText": "Điều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.",
+        "startMs": 10418,
+        "endMs": 14579,
+        "speed": 0.9573,
+        "pauseAfterMs": 625,
+        "pauseAfterReason": "reveal",
+        "contour": "setup",
+        "emphasis": "rất quen thuộc"
+      },
+      {
+        "role": "surprise",
+        "displayText": "50 héc!",
+        "startMs": 15053,
+        "endMs": 15824,
+        "speed": 0.9686,
+        "pauseAfterMs": 645,
+        "pauseAfterReason": "climax",
+        "contour": "discovery",
+        "emphasis": "50 héc"
+      },
+      {
+        "role": "setup",
+        "displayText": "Dựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.",
+        "startMs": 16292,
+        "endMs": 19695,
+        "speed": 0.9611,
+        "pauseAfterMs": 380,
+        "pauseAfterReason": "sentence",
+        "contour": "setup",
+        "emphasis": "đập thủy điện"
+      },
+      {
+        "role": "setup",
+        "displayText": "Qua máy biến áp và đường dây, điện đến thành phố.",
+        "startMs": 19934,
+        "endMs": 23038,
+        "speed": 0.9611,
+        "pauseAfterMs": 410,
+        "pauseAfterReason": "sentence",
+        "contour": "setup",
+        "emphasis": "điện đến thành phố",
+        "ending": {
+          "phrase": "điện đến thành phố",
+          "start": 0.6122448979591837,
+          "end": 0.9795918367346939,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Khi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.",
+        "startMs": 23224,
+        "endMs": 28780,
+        "speed": 0.9176,
+        "pauseAfterMs": 570,
+        "pauseAfterReason": "observe",
+        "contour": "explanation",
+        "emphasis": "năm mươi héc",
+        "ending": {
+          "phrase": "năm mươi héc",
+          "start": 0.8602150537634409,
+          "end": 0.989247311827957,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "phenomenon",
+        "displayText": "Giờ bật hàng loạt thiết bị cùng lúc.",
+        "startMs": 29182,
+        "endMs": 31012,
+        "speed": 0.9573,
+        "pauseAfterMs": 370,
+        "pauseAfterReason": "sentence",
+        "contour": "setup",
+        "emphasis": "cùng lúc",
+        "ending": {
+          "phrase": "cùng lúc",
+          "start": 0.75,
+          "end": 0.9722222222222222,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "consequence",
+        "displayText": "Thành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.",
+        "startMs": 31270,
+        "endMs": 35224,
+        "speed": 0.9204,
+        "pauseAfterMs": 430,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "chưa kịp tăng",
+        "ending": {
+          "phrase": "chưa kịp tăng",
+          "start": 0.8157894736842105,
+          "end": 0.9868421052631579,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Ngay lúc đó, các rotor đang quay trên lưới nhả động năng để bù một phần thiếu hụt.",
+        "startMs": 35500,
+        "endMs": 39812,
+        "speed": 0.9176,
+        "pauseAfterMs": 390,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "nhả động năng"
+      },
+      {
+        "role": "discovery",
+        "displayText": "Chúng chậm đi một chút, nên tần số cũng giảm theo.",
+        "startMs": 40024,
+        "endMs": 42954,
+        "speed": 0.9469,
+        "pauseAfterMs": 570,
+        "pauseAfterReason": "climax",
+        "contour": "discovery",
+        "emphasis": "giảm theo",
+        "ending": {
+          "phrase": "giảm theo",
+          "start": 0.8,
+          "end": 0.98,
+          "contour": "reveal"
+        }
+      },
+      {
+        "role": "microhook",
+        "displayText": "Làm sao chặn đà giảm?",
+        "startMs": 43343,
+        "endMs": 44686,
+        "speed": 0.979,
+        "pauseAfterMs": 490,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "chặn đà giảm",
+        "ending": {
+          "phrase": "đà giảm",
+          "start": 0.6190476190476191,
+          "end": 0.9523809523809523,
+          "contour": "pivot"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Quán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.",
+        "startMs": 45042,
+        "endMs": 49448,
+        "speed": 0.9176,
+        "pauseAfterMs": 390,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "chặn đà giảm",
+        "ending": {
+          "phrase": "chặn đà giảm",
+          "start": 0.8311688311688312,
+          "end": 0.987012987012987,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Bộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.",
+        "startMs": 49614,
+        "endMs": 54714,
+        "speed": 0.9516,
+        "pauseAfterMs": 410,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "mở thêm cánh hướng nước",
+        "ending": {
+          "phrase": "hạn cho phép",
+          "start": 0.8686868686868687,
+          "end": 0.98989898989899,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Tua-bin nhận thêm nước, máy phát tăng công suất.",
+        "startMs": 54963,
+        "endMs": 57677,
+        "speed": 0.9516,
+        "pauseAfterMs": 545,
+        "pauseAfterReason": "observe",
+        "contour": "solution",
+        "emphasis": "tăng công suất",
+        "ending": {
+          "phrase": "tăng công suất",
+          "start": 0.6875,
+          "end": 0.9791666666666666,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "result",
+        "displayText": "Đó là điều tần sơ cấp.",
+        "startMs": 58056,
+        "endMs": 59611,
+        "speed": 0.9507,
+        "pauseAfterMs": 730,
+        "pauseAfterReason": "observe",
+        "contour": "solution",
+        "emphasis": "điều tần sơ cấp",
+        "ending": {
+          "phrase": "tần sơ cấp",
+          "start": 0.5,
+          "end": 0.9545454545454546,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "surprise",
+        "displayText": "Kim đã thôi tụt, nhưng vẫn dưới năm mươi héc.",
+        "startMs": 60097,
+        "endMs": 62595,
+        "speed": 0.9686,
+        "pauseAfterMs": 555,
+        "pauseAfterReason": "climax",
+        "contour": "discovery",
+        "emphasis": "vẫn dưới năm mươi héc",
+        "ending": {
+          "phrase": "vẫn dưới năm mươi héc",
+          "start": 0.5111111111111111,
+          "end": 0.9777777777777777,
+          "contour": "reveal"
+        }
+      },
+      {
+        "role": "microhook",
+        "displayText": "Vậy ai kéo nó về?",
+        "startMs": 62980,
+        "endMs": 64148,
+        "speed": 0.979,
+        "pauseAfterMs": 470,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "kéo nó về",
+        "ending": {
+          "phrase": "nó về",
+          "start": 0.6470588235294118,
+          "end": 0.9411764705882353,
+          "contour": "open"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Trung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là AGC, để chỉnh công suất các tổ máy tham gia.",
+        "startMs": 64393,
+        "endMs": 71530,
+        "speed": 0.9176,
+        "pauseAfterMs": 405,
+        "pauseAfterReason": "sentence",
+        "contour": "explanation",
+        "emphasis": "AGC"
+      },
+      {
+        "role": "result",
+        "displayText": "Tần số dần trở về gần năm mươi héc.",
+        "startMs": 71669,
+        "endMs": 73734,
+        "speed": 0.9507,
+        "pauseAfterMs": 680,
+        "pauseAfterReason": "observe",
+        "contour": "solution",
+        "emphasis": "gần năm mươi héc",
+        "ending": {
+          "phrase": "gần năm mươi héc",
+          "start": 0.5142857142857142,
+          "end": 0.9714285714285714,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "microhook",
+        "displayText": "Nhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?",
+        "startMs": 74331,
+        "endMs": 77012,
+        "speed": 0.979,
+        "pauseAfterMs": 485,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "đột nhiên ngừng phát",
+        "ending": {
+          "phrase": "thì sao",
+          "start": 0.8518518518518519,
+          "end": 0.9814814814814815,
+          "contour": "open"
+        }
+      },
+      {
+        "role": "consequence",
+        "displayText": "Công suất thiếu hụt ngay lập tức.",
+        "startMs": 77288,
+        "endMs": 79056,
+        "speed": 0.9204,
+        "pauseAfterMs": 610,
+        "pauseAfterReason": "climax",
+        "contour": "explanation",
+        "emphasis": "ngay lập tức",
+        "ending": {
+          "phrase": "ngay lập tức",
+          "start": 0.6060606060606061,
+          "end": 0.9696969696969697,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Pin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.",
+        "startMs": 79511,
+        "endMs": 83343,
+        "speed": 0.9516,
+        "pauseAfterMs": 425,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "cấp thêm công suất",
+        "ending": {
+          "phrase": "cấp thêm công suất",
+          "start": 0.7121212121212122,
+          "end": 0.9848484848484849,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Các tổ máy đang chạy và còn dư công suất có thể tăng phát.",
+        "startMs": 83594,
+        "endMs": 86836,
+        "speed": 0.9516,
+        "pauseAfterMs": 430,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "còn dư công suất",
+        "ending": {
+          "phrase": "thể tăng phát",
+          "start": 0.7586206896551724,
+          "end": 0.9827586206896551,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Điều độ cũng có thể huy động thêm nguồn dự phòng.",
+        "startMs": 87045,
+        "endMs": 89752,
+        "speed": 0.9176,
+        "pauseAfterMs": 640,
+        "pauseAfterReason": "transition",
+        "contour": "explanation",
+        "emphasis": "nguồn dự phòng",
+        "ending": {
+          "phrase": "nguồn dự phòng",
+          "start": 0.6938775510204082,
+          "end": 0.9795918367346939,
+          "contour": "grounded"
+        }
+      },
+      {
+        "role": "microhook",
+        "displayText": "Nếu vẫn không đủ và tần số xuống quá thấp?",
+        "startMs": 90219,
+        "endMs": 92633,
+        "speed": 0.979,
+        "pauseAfterMs": 470,
+        "pauseAfterReason": "question",
+        "contour": "microhook",
+        "emphasis": "vẫn không đủ",
+        "ending": {
+          "phrase": "quá thấp",
+          "start": 0.7857142857142857,
+          "end": 0.9761904761904762,
+          "contour": "pivot"
+        }
+      },
+      {
+        "role": "solution",
+        "displayText": "Rơ-le có thể tự động cắt một phần phụ tải.",
+        "startMs": 92968,
+        "endMs": 95708,
+        "speed": 0.9516,
+        "pauseAfterMs": 420,
+        "pauseAfterReason": "sentence",
+        "contour": "solution",
+        "emphasis": "cắt một phần phụ tải",
+        "ending": {
+          "phrase": "cắt một phần phụ tải",
+          "start": 0.5,
+          "end": 0.9761904761904762,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "explanation",
+        "displayText": "Cắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.",
+        "startMs": 95946,
+        "endMs": 99929,
+        "speed": 0.9176,
+        "pauseAfterMs": 550,
+        "pauseAfterReason": "observe",
+        "contour": "explanation",
+        "emphasis": "mức thiếu công suất giảm"
+      },
+      {
+        "role": "result",
+        "displayText": "Đây là sa thải phụ tải theo tần số thấp.",
+        "startMs": 100249,
+        "endMs": 102501,
+        "speed": 0.9507,
+        "pauseAfterMs": 670,
+        "pauseAfterReason": "observe",
+        "contour": "solution",
+        "emphasis": "sa thải phụ tải theo tần số thấp",
+        "ending": {
+          "phrase": "tần số thấp",
+          "start": 0.7,
+          "end": 0.975,
+          "contour": "resolved"
+        }
+      },
+      {
+        "role": "conclusion",
+        "displayText": "Sau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.",
+        "startMs": 103042,
+        "endMs": 108234,
+        "speed": 0.9393,
+        "pauseAfterMs": 450,
+        "pauseAfterReason": "sentence",
+        "contour": "closing",
+        "emphasis": "cả một hệ thống điều khiển"
+      },
+      {
+        "role": "conclusion",
+        "displayText": "Nhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.",
+        "startMs": 108455,
+        "endMs": 111672,
+        "speed": 0.9393,
+        "pauseAfterMs": 600,
+        "pauseAfterReason": "observe",
+        "contour": "closing",
+        "emphasis": "giữ được nhịp"
+      },
+      {
+        "role": "cta",
+        "displayText": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+        "startMs": 112061,
+        "endMs": 116797,
+        "speed": 0.9469,
+        "contour": "friendly",
+        "emphasis": "comment"
+      }
+    ],
+    "mode": "continuous"
+  }
+}

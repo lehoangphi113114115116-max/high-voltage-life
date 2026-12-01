@@ -36,7 +36,7 @@ Kết quả dùng mili giây, độc lập nhà cung cấp, phù hợp để đ�
 
 ## TTS cục bộ không clone
 
-VieNeu-TTS v3 Turbo chạy ONNX trên CPU với Quốc Tuấn mặc định. Tốc độ cơ sở của V2 là `1.075×`. Tổng hợp và xử lý diễn giọng chạy cục bộ.
+VieNeu-TTS v3 Turbo chạy ONNX trên CPU với Quốc Tuấn mặc định. Khâu chuẩn bị lời đọc mới nạp [HVL Production Master V4.0](../agent/video/production-master-v4.json) với nhịp cơ sở `0.945×` và ngân sách nghỉ theo ngữ nghĩa. Tổng hợp và xử lý diễn giọng chạy cục bộ.
 
 ```bash
 npm run voice:setup-local
@@ -58,7 +58,7 @@ VieNeu v3 Turbo cung cấp waveform của Quốc Tuấn. Phần diễn giọng d
 cao độ, cường độ và trường độ riêng theo vai trò, xây trên cao độ hữu thanh
 của bản đọc. `atempo` giữ tốc độ đã chốt theo vai trò. Với chế độ `continuous`,
 phần yên ở hai mép của âm đã tính vào khoảng nghỉ theo ngữ nghĩa. Giữ hơi thở và khoảng nghỉ bên trong câu.
-Tham khảo 100–200 ms giữa cụm ý, 250–400 ms giữa câu, 300–500 ms trước cú bất ngờ và 400–700 ms sau câu hỏi hoặc cao trào.
+Tham khảo 150–300 ms giữa cụm, 350–600 ms giữa câu, 500–800 ms sau lời giải, 400–700 ms trước vấn đề mới và 500–900 ms sau phát hiện bất ngờ khi phù hợp.
 Cụm nhấn được ước lượng theo lời thoại; nghe lại để xác nhận điểm nhấn và thanh điệu.
 Hậu kỳ dùng bộ xử lý cục bộ `praat-parselmouth`
 đã ghim trong `requirements-cpu.txt`.

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import direction from '../config/narration-direction.json' with {type:'json'};
 import energetic from '../config/energetic-science-storyteller-v2.json' with {type:'json'};
+import cinematic from '../../agent/video/cinematic-engineering-v3.json' with {type:'json'};
 import {directNarration} from './voice-director.mjs';
 
 test('choose roles per sentence while preserving technical names and caption text',()=>{
@@ -91,4 +92,29 @@ test('V2 distinguishes successive problems and accents meaningful endings select
   assert.doesNotMatch(beats.at(-1).ending.phrase,/luôn$/u);
   assert.equal(beats[0].ending.phrase,'ngược lên núi');
   assert.equal(beats.map(({displayText})=>displayText).join(' '),lines.join(' '));
+});
+
+test('Cinematic V3 leaves room to observe results and accepts strategic discovery pauses', () => {
+  const line = ['Thành phố bật máy lạnh.', 'Chạy lại, tần số ngừng giảm.', 'Vậy ai kéo tần số về?'];
+  const directions = [{line:line[0],role:'hook'}, {line:line[1],role:'result'}, {line:line[2],role:'microhook'}];
+  const policy = {...energetic.direction,pacing:cinematic.voice.pacing,
+    maxDirectedPauseMs:cinematic.voice.maxDirectedPauseMs};
+  const {beats} = directNarration(line.join(' '),value=>value,policy,{directions});
+  assert.equal(beats[1].pauseAfterReason,'observe');
+  assert.ok(beats[1].pauseAfterMs>=500 && beats[1].pauseAfterMs<=800);
+  directions[0].pauseAfter = {ms:840,reason:'climax'};
+  assert.equal(directNarration(line.join(' '),value=>value,policy,{directions}).beats[0].pauseAfterMs,840);
+  directions[0].pauseAfter.ms = 901;
+  assert.throws(()=>directNarration(line.join(' '),value=>value,policy,{directions}),/Khoảng nghỉ/);
+});
+
+test('directed boundaries preserve a numeric reveal and every word of the approved hook', () => {
+  const lines=['Bạn rất quen thuộc với con số này.', '50 héc!', 'Dựng một đập thủy điện.'];
+  const directions=lines.map((line,i)=>({line,role:i===0?'hook':i===1?'surprise':'setup'}));
+  const options={hookBeats:2,directions,useDirectedBoundaries:true};
+  const {beats}=directNarration(lines.join(' '),text=>text.replace('50','năm mươi'),energetic.direction,options);
+  assert.equal(beats[1].displayText,'50 héc!');
+  assert.equal(beats[1].spokenText,'năm mươi héc!');
+  assert.throws(()=>directNarration(lines.join(' '),text=>text,energetic.direction,
+    {...options,directions:directions.slice(1)}),/văn bản đã duyệt/);
 });

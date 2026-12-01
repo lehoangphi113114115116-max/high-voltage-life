@@ -1,5 +1,7 @@
 # Khôi phục HIGH VOLTAGE LIFE trên Codex Cloud
 
+Khôi phục bốn tệp media của bản chuẩn theo [hồ sơ V4.0](docs/production-master-v4.md).
+
 Mở repo `lehoangphi113114115116-max/high-voltage-life` trong một phiên mới. Chọn tag `hvl-cloud-v1.0` để lấy đúng ảnh chụp, hoặc lấy nhánh `visual-director-hybrid` để tiếp tục từ phiên bản sản xuất hiện hành.
 
 ```bash

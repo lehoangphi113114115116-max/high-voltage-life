@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "repository": "lehoangphi113114115116-max/high-voltage-life",
+  "tag": "hvl-production-v4.0",
+  "files": {
+    "hvl-ai-giu-tan-so-50hz-v3-1.mp4": {
+      "sha256": "5ae7890178e329789d8e61f661a5c944e3602618f75c2eb7e8b8a06013089fde",
+      "bytes": 25862028,
+      "restorePath": "out/hvl-ai-giu-tan-so-50hz-v3-1.mp4"
+    },
+    "hvl-50hz-v3-1-hook-quoc-tuan.mp3": {
+      "sha256": "02fc3c37689abc84aabeec6958615c0701288d7a7a04721a724edb037affddb9",
+      "bytes": 392300,
+      "restorePath": "agent/runs/grid-frequency-v3-1/hook-v3-1.mp3"
+    },
+    "hvl-50hz-v3-1-quoc-tuan.wav": {
+      "sha256": "e3b35455cef1cf6ede0320e5cd4c8b7d88c069c46543c14646f11f4c22ed6d1a",
+      "bytes": 11212590,
+      "restorePath": "public/generated/grid-frequency-v3-1/quoc-tuan.wav"
+    },
+    "hvl-50hz-v3-1-mix.wav": {
+      "sha256": "a976a154b6228595720ee942b6e10321744fa70338524989c03302ee01945794",
+      "bytes": 11212556,
+      "restorePath": "agent/runs/grid-frequency-v3-1/mix.wav"
+    }
+  }
+}

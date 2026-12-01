@@ -1,5 +1,7 @@
 # Trạng thái HIGH VOLTAGE LIFE AI VIDEO AGENT
 
+Chuẩn mặc định hiện tại là [HVL Production Master V4.0](docs/production-master-v4.md), khóa theo video 50 Hz V3.1 đã duyệt.
+
 Cập nhật: 2026-12-01
 
 | Module | Trạng thái | Ghi chú |

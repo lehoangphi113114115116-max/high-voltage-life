@@ -1,5 +1,3 @@
-import defaults from './visual-defaults.json' with {type: 'json'};
-
 const layerLabels = {
   primary: 'Chuyển động chính', secondary: 'Chuyển động phụ và vi mô', environment: 'Nền và môi trường',
   effects: 'Hiệu ứng', transition: 'Nối cảnh',
@@ -25,18 +23,14 @@ export function validateMotion(beat) {
   if (!spec || !Object.keys(layerLabels).every(key => hasText(spec[key])) || !Array.isArray(spec.cues) || !spec.cues.length) {
     throw new Error('Cần lớp chuyển động chính, phụ, môi trường, hiệu ứng, nối cảnh và mốc hình theo lời thoại.');
   }
-  const maxGap = defaults.motion.maxCueGapSeconds;
   let previous = -1;
   for (const cue of spec.cues) {
     const {atSeconds, phrase, change} = cue ?? {};
     if (!hasText(phrase) || !hasText(change) || !Number.isFinite(atSeconds) || atSeconds < 0 || atSeconds >= beat.seconds
-      || atSeconds <= previous || atSeconds - Math.max(0, previous) > maxGap + .001) {
-      throw new Error(`Mốc đổi hình phải có cụm lời, nằm trong nhịp và cách nhau tối đa ${maxGap} giây.`);
+      || atSeconds <= previous) {
+      throw new Error('Mốc đổi hình phải khớp cụm lời, nằm trong nhịp và theo thứ tự thời gian.');
     }
     previous = atSeconds;
-  }
-  if (beat.seconds - previous > maxGap + .001 || (beat.seconds > maxGap && spec.cues.length < 2)) {
-    throw new Error(`Thêm ít nhất một thay đổi hình ở giữa nhịp lời dài hơn ${maxGap} giây.`);
   }
   locateCues(beat.narration.trim().split(/\s+/u), spec.cues);
 }

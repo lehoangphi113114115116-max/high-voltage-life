@@ -138,7 +138,7 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
         brandScope: visualDefaults.palette.brandScope,
         lighting: visualDefaults.lighting,
         objectAnimationRequired: visualDefaults.motion.objectAnimationRequired,
-        maxUnmotivatedStillSeconds: visualDefaults.motion.maxUnmotivatedStillSeconds,
+        cameraPacing: visualDefaults.motion.cameraPacing,
         onScreenText: ['karaoke', 'essential-technical-labels'],
         representation: renderer === 'breaker-contact-3d' ? 'schematic-3D' : renderer === 'svg' ? 'animated-2D' : 'depth-illustration',
         formulaPolicy: mode === 'principle' || mode === 'wire-detail' ? 'only-if-needed-for-this-sentence' : 'omit',

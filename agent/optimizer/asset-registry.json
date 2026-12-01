@@ -4,6 +4,7 @@
     {"id":"electrical-animation","kind":"chuyển động và đối tượng điện","files":["src/illustration/electrical.tsx"]},
     {"id":"three-contact","kind":"mô hình Three.js","files":["src/illustration/contact-cutaway.tsx"]},
     {"id":"wind-mechanics","kind":"mô hình và chuyển động Three.js","files":["src/illustration/wind-drivetrain.tsx"]},
+    {"id":"grid-frequency-cinematic-v3","kind":"sa bàn và bố cục 3D dọc của hệ thống điện","files":["src/episodes/grid-frequency/model.tsx","src/episodes/grid-frequency/episode-v3.tsx","agent/video/cinematic-engineering-v3.json"]},
     {"id":"hydro-model","kind":"mô hình, camera và sơ đồ thủy điện","files":["src/episodes/pumped-storage/hydro-model.tsx","src/episodes/pumped-storage/diagrams.tsx"]},
     {"id":"materials","kind":"material, texture và bảng màu","files":["src/illustration/material.tsx","src/illustration/tokens.ts","src/theme.ts"]},
     {"id":"closing-cta","kind":"component và lời CTA","files":["src/compositions/ClosingCta.tsx","agent/video/story-policy.json"]},

@@ -13,6 +13,8 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 
 ## Dựng sau khi duyệt
 
+- Dùng [HVL Production Master V4.0](production-master-v4.json) cho nhịp giọng, giữ kết quả, máy quay có chủ đích và bố cục 3D dọc toàn khung. Chọn một hành động chính và để thiết bị tiếp diễn trong lúc giữ góc.
+
 - Căn hành động, micro-hook và karaoke theo WAV Quốc Tuấn thật từ preset Energetic Science Storyteller V2. Giữ chuyển động qua khoảng nghỉ và tiếp tục cảnh kết phía sau CTA.
 - Dùng component minh họa sẵn có trước. Khi bộ dựng mẫu chưa có cảnh 3D theo kịch bản đã duyệt, xây hoặc nối composition Three.js phù hợp trước khi duyệt hình. Dùng `splitClosing` trong [closing.mjs](closing.mjs) để lấy mốc CTA và [ClosingCta](../../src/compositions/ClosingCta.tsx) để hiện tên kênh, biểu tượng bình luận và Follow trên cảnh đang chạy. Với composition có bố cục riêng, đặt lớp này vào vùng an toàn tương ứng.
 - Kiểm tra bản duyệt có khung thể hiện cảnh 3D thật và CTA sau khi cả hai biểu tượng đã xuất hiện. Giữ quy trình duyệt và QC trong [AGENTS.md](../../AGENTS.md).

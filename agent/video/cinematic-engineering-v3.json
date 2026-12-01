@@ -1,0 +1,36 @@
+{
+  "id": "hvl-cinematic-engineering-v3",
+  "name": "HVL Cinematic Engineering V3",
+  "voice": {
+    "preset": "energetic-science-storyteller-v2",
+    "speed": 0.90,
+    "maxDirectedPauseMs": 900,
+    "pacing": {
+      "phraseMs": [150, 300],
+      "sentenceMs": [350, 600],
+      "resultMs": [500, 800],
+      "transitionMs": [400, 700],
+      "anticipationMs": [400, 700],
+      "reflectionMs": [400, 700],
+      "discoveryMs": [500, 900],
+      "beforeSurpriseMs": 410,
+      "beforeHookQuestionMs": 400,
+      "afterHookQuestionMs": 480
+    }
+  },
+  "editing": {
+    "sequence": ["problem", "situation", "cause", "solution", "observe-result", "next-problem"],
+    "timing": "audio-led-with-observation-holds",
+    "focalActionsPerBeat": 1,
+    "allowLongerRunTime": true
+  },
+  "visual": {
+    "composition": "full-frame-vertical-3d",
+    "viewport": {"width": 1080, "height": 1920},
+    "usableSubjectCoveragePercent": [75, 90],
+    "depth": ["foreground", "midground", "background"],
+    "camera": "one-motivated-move-eased-into-a-hold",
+    "framing": "full-bleed-by-default",
+    "preview": "representative-keyframes-before-one-final-render"
+  }
+}

@@ -22,7 +22,7 @@ type SceneDetail = {
   layeredMotion?: {cameraDrift: number; cloudTravel: number; foregroundSway: number; diagramRevealSeconds: number};
 };
 export type ScientificScene = MotionScene & {
-  visualDirection: {shot: Shot; technicalEvidence?: {depiction: string}; detail?: SceneDetail};
+  visualDirection: {shot: Shot; cameraPacing?: 'controlled-cinematic'; technicalEvidence?: {depiction: string}; detail?: SceneDetail};
 };
 
 // Context silhouettes only: no invented equipment, ratings or connections.
@@ -39,14 +39,16 @@ const SiteScenery = ({setting}: {setting: SceneDetail['setting']}) => {
 };
 
 const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number; fps: number}) => {
-  const {shot, detail: direction} = scene.visualDirection;
+  const {shot, detail: direction, cameraPacing} = scene.visualDirection;
   const {subject, framing, action, actionFrame, technicalCue, renderer} = shot;
   const layered = direction?.layeredMotion;
   const start = scene.pictureStartFrame ?? scene.startFrame;
   const length = (scene.pictureEndFrame ?? scene.endFrame) - start;
   const age = Math.max(0, frame - start);
   const seconds = (scene.pictureStartFrame == null ? age : frame) / fps;
-  const move = scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24);
+  const move = cameraPacing === 'controlled-cinematic'
+    ? motionProgress(age, 0, Math.max(1, Math.min(length*.65, fps*2.6)))
+    : scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24);
   const land = action === 'land' ? motionProgress(age, 0, Math.min(fps, Math.max(1, length))) : 1;
   const opening = motionProgress(frame, actionFrame ?? scene.startFrame, (actionFrame ?? scene.startFrame) + .45 * fps);
   if (renderer === 'breaker-contact-3d') return <ContactCutaway opening={opening} cameraProgress={move} cameraSweep={direction?.cutawaySweep}/>;

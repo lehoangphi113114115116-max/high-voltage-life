@@ -1,0 +1,695 @@
+{
+  "version": 1,
+  "profileId": "high-voltage-life-vi",
+  "language": "vi-VN",
+  "displayText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!\nNhu cầu điện tăng lên, nhưng khoan đã!\nCác nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?\nĐiều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.\n50 héc!\nDựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.\nQua máy biến áp và đường dây, điện đến thành phố.\nKhi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.\nGiờ bật hàng loạt thiết bị cùng lúc.\nThành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.\nNgay lúc đó, các rotor đang quay trên lưới nhả động năng để bù một phần thiếu hụt.\nChúng chậm đi một chút, nên tần số cũng giảm theo.\nLàm sao chặn đà giảm?\nQuán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.\nBộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.\nTua-bin nhận thêm nước, máy phát tăng công suất.\nĐó là điều tần sơ cấp.\nKim đã thôi tụt, nhưng vẫn dưới năm mươi héc.\nVậy ai kéo nó về?\nTrung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là AGC, để chỉnh công suất các tổ máy tham gia.\nTần số dần trở về gần năm mươi héc.\nNhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?\nCông suất thiếu hụt ngay lập tức.\nPin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.\nCác tổ máy đang chạy và còn dư công suất có thể tăng phát.\nĐiều độ cũng có thể huy động thêm nguồn dự phòng.\nNếu vẫn không đủ và tần số xuống quá thấp?\nRơ-le có thể tự động cắt một phần phụ tải.\nCắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.\nĐây là sa thải phụ tải theo tần số thấp.\nSau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.\nNhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.\nCác bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+  "spokenText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!\nNhu cầu điện tăng lên, nhưng khoan đã!\nCác nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?\nĐiều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.\nnăm mươi héc!\nDựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.\nQua máy biến áp và đường dây, điện đến thành phố.\nKhi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.\nGiờ bật hàng loạt thiết bị cùng lúc.\nThành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.\nNgay lúc đó, các rô to đang quay trên lưới nhả động năng để bù một phần thiếu hụt.\nChúng chậm đi một chút, nên tần số cũng giảm theo.\nLàm sao chặn đà giảm?\nQuán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.\nBộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.\nTua-bin nhận thêm nước, máy phát tăng công suất.\nĐó là điều tần sơ cấp.\nKim đã thôi tụt, nhưng vẫn dưới năm mươi héc.\nVậy ai kéo nó về?\nTrung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là a gờ xê, để chỉnh công suất các tổ máy tham gia.\nTần số dần trở về gần năm mươi héc.\nNhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?\nCông suất thiếu hụt ngay lập tức.\nPin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.\nCác tổ máy đang chạy và còn dư công suất có thể tăng phát.\nĐiều độ cũng có thể huy động thêm nguồn dự phòng.\nNếu vẫn không đủ và tần số xuống quá thấp?\nRơ-le có thể tự động cắt một phần phụ tải.\nCắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.\nĐây là sa thải phụ tải theo tần số thấp.\nSau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.\nNhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.\nCác bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin một follow nha.",
+  "narration": {
+    "profile": "energetic-science-storyteller-v2",
+    "mode": "continuous",
+    "hookBeats": 5,
+    "beats": [
+      {
+        "role": "hook",
+        "displayText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!",
+        "spokenText": "Bạn vừa bật một chiếc máy lạnh... và hàng triệu người khác cũng đang làm điều tương tự!",
+        "contour": "hook",
+        "emotion": "Hào hứng và chủ động",
+        "energy": 5,
+        "speedFactor": 1.055,
+        "pauseAfterMs": 365,
+        "inHook": true,
+        "emphasis": {
+          "phrase": "hàng triệu người",
+          "start": 0.42528735632183906,
+          "end": 0.6091954022988506
+        },
+        "ending": {
+          "phrase": "điều tương tự",
+          "start": 0.8390804597701149,
+          "end": 0.9885057471264368,
+          "contour": "buoyant"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "surprise",
+        "displayText": "Nhu cầu điện tăng lên, nhưng khoan đã!",
+        "spokenText": "Nhu cầu điện tăng lên, nhưng khoan đã!",
+        "contour": "discovery",
+        "emotion": "Bất ngờ, mở vấn đề",
+        "energy": 5,
+        "speedFactor": 1.025,
+        "pauseAfterMs": 540,
+        "inHook": true,
+        "emphasis": {
+          "phrase": "khoan đã",
+          "start": 0.7631578947368421,
+          "end": 0.9736842105263158
+        },
+        "ending": {
+          "phrase": "khoan đã",
+          "start": 0.7631578947368421,
+          "end": 0.9736842105263158,
+          "contour": "pivot"
+        },
+        "pauseAfterReason": "suspense"
+      },
+      {
+        "role": "question",
+        "displayText": "Các nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?",
+        "spokenText": "Các nhà máy điện làm sao biết được chúng phải phát thêm bao nhiêu điện?",
+        "contour": "hook-question",
+        "emotion": "Tò mò trực diện",
+        "energy": 4,
+        "speedFactor": 1.005,
+        "pauseAfterMs": 520,
+        "inHook": true,
+        "emphasis": {
+          "phrase": "bao nhiêu điện",
+          "start": 0.7887323943661971,
+          "end": 0.9859154929577465
+        },
+        "ending": {
+          "phrase": "bao nhiêu điện",
+          "start": 0.7887323943661971,
+          "end": 0.9859154929577465,
+          "contour": "open"
+        },
+        "pauseAfterReason": "question"
+      },
+      {
+        "role": "phenomenon",
+        "displayText": "Điều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.",
+        "spokenText": "Điều thú vị là... câu trả lời lại nằm ở một con số mà bạn rất quen thuộc.",
+        "contour": "setup",
+        "emotion": "Hứng thú, mời quan sát",
+        "energy": 3.4,
+        "speedFactor": 1.013,
+        "pauseAfterMs": 625,
+        "inHook": true,
+        "emphasis": {
+          "phrase": "rất quen thuộc",
+          "start": 0.7945205479452054,
+          "end": 0.9863013698630136
+        },
+        "pauseAfterReason": "reveal"
+      },
+      {
+        "role": "surprise",
+        "displayText": "50 héc!",
+        "spokenText": "năm mươi héc!",
+        "contour": "discovery",
+        "emotion": "Bất ngờ, mở vấn đề",
+        "energy": 5,
+        "speedFactor": 1.025,
+        "pauseAfterMs": 645,
+        "inHook": true,
+        "emphasis": {
+          "phrase": "50 héc",
+          "start": 0,
+          "end": 0.8571428571428571
+        },
+        "pauseAfterReason": "climax"
+      },
+      {
+        "role": "setup",
+        "displayText": "Dựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.",
+        "spokenText": "Dựng một đập thủy điện, dẫn nước qua tua-bin để kéo máy phát quay.",
+        "contour": "setup",
+        "emotion": "Cởi mở, gần gũi",
+        "energy": 3,
+        "speedFactor": 1.017,
+        "pauseAfterMs": 380,
+        "emphasis": {
+          "phrase": "đập thủy điện",
+          "start": 0.13636363636363635,
+          "end": 0.3333333333333333
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "setup",
+        "displayText": "Qua máy biến áp và đường dây, điện đến thành phố.",
+        "spokenText": "Qua máy biến áp và đường dây, điện đến thành phố.",
+        "contour": "setup",
+        "emotion": "Cởi mở, gần gũi",
+        "energy": 3,
+        "speedFactor": 1.017,
+        "pauseAfterMs": 410,
+        "emphasis": {
+          "phrase": "điện đến thành phố",
+          "start": 0.6122448979591837,
+          "end": 0.9795918367346939
+        },
+        "ending": {
+          "phrase": "điện đến thành phố",
+          "start": 0.6122448979591837,
+          "end": 0.9795918367346939,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Khi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.",
+        "spokenText": "Khi công suất phát đủ bù phần tiêu thụ và tổn thất, tần số có thể giữ ổn định ở năm mươi héc.",
+        "contour": "explanation",
+        "emotion": "Rõ ràng, làm rõ nguyên nhân và kết quả",
+        "energy": 3,
+        "speedFactor": 0.971,
+        "pauseAfterMs": 570,
+        "emphasis": {
+          "phrase": "năm mươi héc",
+          "start": 0.8602150537634409,
+          "end": 0.989247311827957
+        },
+        "ending": {
+          "phrase": "năm mươi héc",
+          "start": 0.8602150537634409,
+          "end": 0.989247311827957,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "phenomenon",
+        "displayText": "Giờ bật hàng loạt thiết bị cùng lúc.",
+        "spokenText": "Giờ bật hàng loạt thiết bị cùng lúc.",
+        "contour": "setup",
+        "emotion": "Hứng thú, mời quan sát",
+        "energy": 3.4,
+        "speedFactor": 1.013,
+        "pauseAfterMs": 370,
+        "emphasis": {
+          "phrase": "cùng lúc",
+          "start": 0.75,
+          "end": 0.9722222222222222
+        },
+        "ending": {
+          "phrase": "cùng lúc",
+          "start": 0.75,
+          "end": 0.9722222222222222,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "consequence",
+        "displayText": "Thành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.",
+        "spokenText": "Thành phố cần thêm công suất ngay, còn lượng nước qua tua-bin chưa kịp tăng.",
+        "contour": "explanation",
+        "emotion": "Chắc chắn, làm rõ hệ quả",
+        "energy": 3,
+        "speedFactor": 0.974,
+        "pauseAfterMs": 430,
+        "emphasis": {
+          "phrase": "chưa kịp tăng",
+          "start": 0.8157894736842105,
+          "end": 0.9868421052631579
+        },
+        "ending": {
+          "phrase": "chưa kịp tăng",
+          "start": 0.8157894736842105,
+          "end": 0.9868421052631579,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Ngay lúc đó, các rotor đang quay trên lưới nhả động năng để bù một phần thiếu hụt.",
+        "spokenText": "Ngay lúc đó, các rô to đang quay trên lưới nhả động năng để bù một phần thiếu hụt.",
+        "contour": "explanation",
+        "emotion": "Rõ ràng, làm rõ nguyên nhân và kết quả",
+        "energy": 3,
+        "speedFactor": 0.971,
+        "pauseAfterMs": 390,
+        "emphasis": {
+          "phrase": "nhả động năng",
+          "start": 0.524390243902439,
+          "end": 0.6829268292682927
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "discovery",
+        "displayText": "Chúng chậm đi một chút, nên tần số cũng giảm theo.",
+        "spokenText": "Chúng chậm đi một chút, nên tần số cũng giảm theo.",
+        "contour": "discovery",
+        "emotion": "Vừa phát hiện điều bất ngờ",
+        "energy": 4.5,
+        "speedFactor": 1.002,
+        "pauseAfterMs": 570,
+        "pauseBeforeMs": 295,
+        "emphasis": {
+          "phrase": "giảm theo",
+          "start": 0.8,
+          "end": 0.98
+        },
+        "ending": {
+          "phrase": "giảm theo",
+          "start": 0.8,
+          "end": 0.98,
+          "contour": "reveal"
+        },
+        "pauseAfterReason": "climax"
+      },
+      {
+        "role": "microhook",
+        "displayText": "Làm sao chặn đà giảm?",
+        "spokenText": "Làm sao chặn đà giảm?",
+        "contour": "microhook",
+        "emotion": "Tò mò, bật lại năng lượng",
+        "energy": 4.4,
+        "speedFactor": 1.036,
+        "pauseAfterMs": 490,
+        "emphasis": {
+          "phrase": "chặn đà giảm",
+          "start": 0.38095238095238093,
+          "end": 0.9523809523809523
+        },
+        "ending": {
+          "phrase": "đà giảm",
+          "start": 0.6190476190476191,
+          "end": 0.9523809523809523,
+          "contour": "pivot"
+        },
+        "pauseAfterReason": "question"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Quán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.",
+        "spokenText": "Quán tính giúp tần số tụt chậm hơn, nhưng cần tăng công suất để chặn đà giảm.",
+        "contour": "explanation",
+        "emotion": "Rõ ràng, làm rõ nguyên nhân và kết quả",
+        "energy": 3,
+        "speedFactor": 0.971,
+        "pauseAfterMs": 390,
+        "emphasis": {
+          "phrase": "chặn đà giảm",
+          "start": 0.8311688311688312,
+          "end": 0.987012987012987
+        },
+        "ending": {
+          "phrase": "chặn đà giảm",
+          "start": 0.8311688311688312,
+          "end": 0.987012987012987,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "solution",
+        "displayText": "Bộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.",
+        "spokenText": "Bộ điều tốc phát hiện tốc độ quay giảm và ra lệnh mở thêm cánh hướng nước, trong giới hạn cho phép.",
+        "contour": "solution",
+        "emotion": "Tự tin, hào hứng với lời giải",
+        "energy": 4.1,
+        "speedFactor": 1.007,
+        "pauseAfterMs": 410,
+        "emphasis": {
+          "phrase": "mở thêm cánh hướng nước",
+          "start": 0.5050505050505051,
+          "end": 0.7373737373737373
+        },
+        "ending": {
+          "phrase": "hạn cho phép",
+          "start": 0.8686868686868687,
+          "end": 0.98989898989899,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "solution",
+        "displayText": "Tua-bin nhận thêm nước, máy phát tăng công suất.",
+        "spokenText": "Tua-bin nhận thêm nước, máy phát tăng công suất.",
+        "contour": "solution",
+        "emotion": "Tự tin, hào hứng với lời giải",
+        "energy": 4.1,
+        "speedFactor": 1.007,
+        "pauseAfterMs": 545,
+        "emphasis": {
+          "phrase": "tăng công suất",
+          "start": 0.6875,
+          "end": 0.9791666666666666
+        },
+        "ending": {
+          "phrase": "tăng công suất",
+          "start": 0.6875,
+          "end": 0.9791666666666666,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "result",
+        "displayText": "Đó là điều tần sơ cấp.",
+        "spokenText": "Đó là điều tần sơ cấp.",
+        "contour": "solution",
+        "emotion": "Hài lòng, dứt khoát",
+        "energy": 4,
+        "speedFactor": 1.006,
+        "pauseAfterMs": 730,
+        "emphasis": {
+          "phrase": "điều tần sơ cấp",
+          "start": 0.2727272727272727,
+          "end": 0.9545454545454546
+        },
+        "ending": {
+          "phrase": "tần sơ cấp",
+          "start": 0.5,
+          "end": 0.9545454545454546,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "surprise",
+        "displayText": "Kim đã thôi tụt, nhưng vẫn dưới năm mươi héc.",
+        "spokenText": "Kim đã thôi tụt, nhưng vẫn dưới năm mươi héc.",
+        "contour": "discovery",
+        "emotion": "Bất ngờ, mở vấn đề",
+        "energy": 5,
+        "speedFactor": 1.025,
+        "pauseAfterMs": 555,
+        "emphasis": {
+          "phrase": "vẫn dưới năm mươi héc",
+          "start": 0.5111111111111111,
+          "end": 0.9777777777777777
+        },
+        "ending": {
+          "phrase": "vẫn dưới năm mươi héc",
+          "start": 0.5111111111111111,
+          "end": 0.9777777777777777,
+          "contour": "reveal"
+        },
+        "pauseAfterReason": "climax"
+      },
+      {
+        "role": "microhook",
+        "displayText": "Vậy ai kéo nó về?",
+        "spokenText": "Vậy ai kéo nó về?",
+        "contour": "microhook",
+        "emotion": "Tò mò, bật lại năng lượng",
+        "energy": 4.4,
+        "speedFactor": 1.036,
+        "pauseAfterMs": 470,
+        "emphasis": {
+          "phrase": "kéo nó về",
+          "start": 0.4117647058823529,
+          "end": 0.9411764705882353
+        },
+        "ending": {
+          "phrase": "nó về",
+          "start": 0.6470588235294118,
+          "end": 0.9411764705882353,
+          "contour": "open"
+        },
+        "pauseAfterReason": "question"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Trung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là AGC, để chỉnh công suất các tổ máy tham gia.",
+        "spokenText": "Trung tâm điều độ dùng hệ thống điều khiển phát điện tự động, gọi tắt là a gờ xê, để chỉnh công suất các tổ máy tham gia.",
+        "contour": "explanation",
+        "emotion": "Rõ ràng, làm rõ nguyên nhân và kết quả",
+        "energy": 3,
+        "speedFactor": 0.971,
+        "pauseAfterMs": 405,
+        "emphasis": {
+          "phrase": "AGC",
+          "start": 0.6239316239316239,
+          "end": 0.6495726495726496
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "result",
+        "displayText": "Tần số dần trở về gần năm mươi héc.",
+        "spokenText": "Tần số dần trở về gần năm mươi héc.",
+        "contour": "solution",
+        "emotion": "Hài lòng, dứt khoát",
+        "energy": 4,
+        "speedFactor": 1.006,
+        "pauseAfterMs": 680,
+        "emphasis": {
+          "phrase": "gần năm mươi héc",
+          "start": 0.5142857142857142,
+          "end": 0.9714285714285714
+        },
+        "ending": {
+          "phrase": "gần năm mươi héc",
+          "start": 0.5142857142857142,
+          "end": 0.9714285714285714,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "microhook",
+        "displayText": "Nhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?",
+        "spokenText": "Nhưng nếu một tổ máy lớn đột nhiên ngừng phát thì sao?",
+        "contour": "microhook",
+        "emotion": "Tò mò, bật lại năng lượng",
+        "energy": 4.4,
+        "speedFactor": 1.036,
+        "pauseAfterMs": 485,
+        "emphasis": {
+          "phrase": "đột nhiên ngừng phát",
+          "start": 0.46296296296296297,
+          "end": 0.8333333333333334
+        },
+        "ending": {
+          "phrase": "thì sao",
+          "start": 0.8518518518518519,
+          "end": 0.9814814814814815,
+          "contour": "open"
+        },
+        "pauseAfterReason": "question"
+      },
+      {
+        "role": "consequence",
+        "displayText": "Công suất thiếu hụt ngay lập tức.",
+        "spokenText": "Công suất thiếu hụt ngay lập tức.",
+        "contour": "explanation",
+        "emotion": "Chắc chắn, làm rõ hệ quả",
+        "energy": 3,
+        "speedFactor": 0.974,
+        "pauseAfterMs": 610,
+        "emphasis": {
+          "phrase": "ngay lập tức",
+          "start": 0.6060606060606061,
+          "end": 0.9696969696969697
+        },
+        "ending": {
+          "phrase": "ngay lập tức",
+          "start": 0.6060606060606061,
+          "end": 0.9696969696969697,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "climax"
+      },
+      {
+        "role": "solution",
+        "displayText": "Pin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.",
+        "spokenText": "Pin lưu trữ được cấu hình đáp ứng nhanh có thể cấp thêm công suất.",
+        "contour": "solution",
+        "emotion": "Tự tin, hào hứng với lời giải",
+        "energy": 4.1,
+        "speedFactor": 1.007,
+        "pauseAfterMs": 425,
+        "emphasis": {
+          "phrase": "cấp thêm công suất",
+          "start": 0.7121212121212122,
+          "end": 0.9848484848484849
+        },
+        "ending": {
+          "phrase": "cấp thêm công suất",
+          "start": 0.7121212121212122,
+          "end": 0.9848484848484849,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "solution",
+        "displayText": "Các tổ máy đang chạy và còn dư công suất có thể tăng phát.",
+        "spokenText": "Các tổ máy đang chạy và còn dư công suất có thể tăng phát.",
+        "contour": "solution",
+        "emotion": "Tự tin, hào hứng với lời giải",
+        "energy": 4.1,
+        "speedFactor": 1.007,
+        "pauseAfterMs": 430,
+        "emphasis": {
+          "phrase": "còn dư công suất",
+          "start": 0.41379310344827586,
+          "end": 0.6896551724137931
+        },
+        "ending": {
+          "phrase": "thể tăng phát",
+          "start": 0.7586206896551724,
+          "end": 0.9827586206896551,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Điều độ cũng có thể huy động thêm nguồn dự phòng.",
+        "spokenText": "Điều độ cũng có thể huy động thêm nguồn dự phòng.",
+        "contour": "explanation",
+        "emotion": "Rõ ràng, làm rõ nguyên nhân và kết quả",
+        "energy": 3,
+        "speedFactor": 0.971,
+        "pauseAfterMs": 640,
+        "emphasis": {
+          "phrase": "nguồn dự phòng",
+          "start": 0.6938775510204082,
+          "end": 0.9795918367346939
+        },
+        "ending": {
+          "phrase": "nguồn dự phòng",
+          "start": 0.6938775510204082,
+          "end": 0.9795918367346939,
+          "contour": "grounded"
+        },
+        "pauseAfterReason": "transition"
+      },
+      {
+        "role": "microhook",
+        "displayText": "Nếu vẫn không đủ và tần số xuống quá thấp?",
+        "spokenText": "Nếu vẫn không đủ và tần số xuống quá thấp?",
+        "contour": "microhook",
+        "emotion": "Tò mò, bật lại năng lượng",
+        "energy": 4.4,
+        "speedFactor": 1.036,
+        "pauseAfterMs": 470,
+        "emphasis": {
+          "phrase": "vẫn không đủ",
+          "start": 0.09523809523809523,
+          "end": 0.38095238095238093
+        },
+        "ending": {
+          "phrase": "quá thấp",
+          "start": 0.7857142857142857,
+          "end": 0.9761904761904762,
+          "contour": "pivot"
+        },
+        "pauseAfterReason": "question"
+      },
+      {
+        "role": "solution",
+        "displayText": "Rơ-le có thể tự động cắt một phần phụ tải.",
+        "spokenText": "Rơ-le có thể tự động cắt một phần phụ tải.",
+        "contour": "solution",
+        "emotion": "Tự tin, hào hứng với lời giải",
+        "energy": 4.1,
+        "speedFactor": 1.007,
+        "pauseAfterMs": 420,
+        "emphasis": {
+          "phrase": "cắt một phần phụ tải",
+          "start": 0.5,
+          "end": 0.9761904761904762
+        },
+        "ending": {
+          "phrase": "cắt một phần phụ tải",
+          "start": 0.5,
+          "end": 0.9761904761904762,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "explanation",
+        "displayText": "Cắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.",
+        "spokenText": "Cắt bớt tải, mức thiếu công suất giảm và tần số có thể tụt chậm lại.",
+        "contour": "explanation",
+        "emotion": "Rõ ràng, làm rõ nguyên nhân và kết quả",
+        "energy": 3,
+        "speedFactor": 0.971,
+        "pauseAfterMs": 550,
+        "emphasis": {
+          "phrase": "mức thiếu công suất giảm",
+          "start": 0.19117647058823528,
+          "end": 0.5441176470588235
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "result",
+        "displayText": "Đây là sa thải phụ tải theo tần số thấp.",
+        "spokenText": "Đây là sa thải phụ tải theo tần số thấp.",
+        "contour": "solution",
+        "emotion": "Hài lòng, dứt khoát",
+        "energy": 4,
+        "speedFactor": 1.006,
+        "pauseAfterMs": 670,
+        "emphasis": {
+          "phrase": "sa thải phụ tải theo tần số thấp",
+          "start": 0.175,
+          "end": 0.975
+        },
+        "ending": {
+          "phrase": "tần số thấp",
+          "start": 0.7,
+          "end": 0.975,
+          "contour": "resolved"
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "conclusion",
+        "displayText": "Sau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.",
+        "spokenText": "Sau con số năm mươi héc là cả một hệ thống điều khiển, liên tục cân bằng công suất tác dụng.",
+        "contour": "closing",
+        "emotion": "Chắc chắn, tích cực",
+        "energy": 3.6,
+        "speedFactor": 0.994,
+        "pauseAfterMs": 450,
+        "emphasis": {
+          "phrase": "cả một hệ thống điều khiển",
+          "start": 0.29347826086956524,
+          "end": 0.5760869565217391
+        },
+        "pauseAfterReason": "sentence"
+      },
+      {
+        "role": "conclusion",
+        "displayText": "Nhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.",
+        "spokenText": "Nhờ vậy, lưới vẫn giữ được nhịp khi bạn bật rồi tắt thiết bị.",
+        "contour": "closing",
+        "emotion": "Chắc chắn, tích cực",
+        "energy": 3.6,
+        "speedFactor": 0.994,
+        "pauseAfterMs": 600,
+        "emphasis": {
+          "phrase": "giữ được nhịp",
+          "start": 0.29508196721311475,
+          "end": 0.5081967213114754
+        },
+        "pauseAfterReason": "observe"
+      },
+      {
+        "role": "cta",
+        "displayText": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.",
+        "spokenText": "Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin một follow nha.",
+        "contour": "friendly",
+        "emotion": "Thân thiện, như đang trò chuyện",
+        "energy": 3.3,
+        "speedFactor": 1.002,
+        "pauseAfterMs": 0,
+        "emphasis": {
+          "phrase": "comment",
+          "start": 0.44565217391304346,
+          "end": 0.5217391304347826
+        }
+      }
+    ],
+    "productionPreset": "hvl-cinematic-engineering-v3",
+    "synthesisSpeed": 0.945
+  },
+  "provider": "disabled",
+  "synthesisAllowed": false
+}

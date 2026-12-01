@@ -90,7 +90,8 @@ def main() -> None:
         voice = args.voice or config.get("voice")
         if not voice:
             raise ValueError("Hãy truyền --voice với một preset đã duyệt.")
-    speed = args.speed if args.speed is not None else float(config["speed"])
+    default_speed = narration.get("synthesisSpeed", config["speed"]) if energetic else config["speed"]
+    speed = args.speed if args.speed is not None else float(default_speed)
     if not 0.8 <= speed <= 1.25:
         raise ValueError("speed phải nằm trong khoảng 0.8–1.25.")
 

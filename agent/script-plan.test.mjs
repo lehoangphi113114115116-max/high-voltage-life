@@ -50,10 +50,12 @@ test('new drafts bind the chosen multi-beat hook to three scored alternatives', 
   assert.throws(() => validateScriptPlan({...revised, hook: {...hook, beatCount: 1}}, research), /khớp lời thoại/u);
 });
 
-test('long beats need changes across the span, aligned to the words rather than estimate', () => {
+test('long beats can hold a focal action while cues stay aligned to words', () => {
   const beat = plan.beats[1];
-  const incomplete = {...beat, motion: {...beat.motion, cues:[beat.motion.cues[0]]}};
-  assert.throws(() => validateScriptPlan({...plan, beats:[plan.beats[0], incomplete, ...plan.beats.slice(2)]}, research), /giữa nhịp/u);
+  const held = {...beat, motion: {...beat.motion, cues:[beat.motion.cues[0]]}};
+  validateScriptPlan({...plan, beats:[plan.beats[0], held, ...plan.beats.slice(2)]}, research);
+  const outside = {...beat, motion: {...beat.motion, cues:[{...beat.motion.cues[0], atSeconds:beat.seconds}]}};
+  assert.throws(() => validateScriptPlan({...plan, beats:[plan.beats[0], outside, ...plan.beats.slice(2)]}, research), /nằm trong nhịp/u);
   const timed = beat.narration.split(' ').map((text, i) => ({text, startMs: 500 + i*100}));
   const cues = alignMotion(beat.motion, timed, 30);
   assert.equal(cues[0].frame, 15);

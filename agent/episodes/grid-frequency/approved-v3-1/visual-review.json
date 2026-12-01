@@ -1,0 +1,23 @@
+{
+  "revision": "03db054b25f06e2d8c6a2d236372ef1618b1d3877a8bfa057b2b4511b095e7e8",
+  "composition": "HVL-Grid-Frequency-Cinematic-V3-1",
+  "durationInFrames": 3524,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "frames": {
+    "hook-ac": 20,
+    "hook-city": 109,
+    "hook-load": 170,
+    "hook-anticipation": 444,
+    "hook-50hz": 464,
+    "hydro": 577,
+    "network": 685,
+    "rotor": 1229,
+    "governor": 1595,
+    "agc": 2088,
+    "battery": 2489,
+    "shedding": 2854,
+    "closing": 3487
+  }
+}
