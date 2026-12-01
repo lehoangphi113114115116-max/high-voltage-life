@@ -1,0 +1,22 @@
+{
+  "assets": [
+    {"id":"scene-and-camera","kind":"Remotion · camera và chuyển cảnh","files":["src/illustration/scene.tsx","src/illustration/motion.ts"]},
+    {"id":"electrical-animation","kind":"chuyển động và đối tượng điện","files":["src/illustration/electrical.tsx"]},
+    {"id":"three-contact","kind":"mô hình Three.js","files":["src/illustration/contact-cutaway.tsx"]},
+    {"id":"wind-mechanics","kind":"mô hình và chuyển động Three.js","files":["src/illustration/wind-drivetrain.tsx"]},
+    {"id":"hydro-model","kind":"mô hình, camera và sơ đồ thủy điện","files":["src/episodes/pumped-storage/hydro-model.tsx","src/episodes/pumped-storage/diagrams.tsx"]},
+    {"id":"materials","kind":"material, texture và bảng màu","files":["src/illustration/material.tsx","src/illustration/tokens.ts","src/theme.ts"]},
+    {"id":"closing-cta","kind":"component và lời CTA","files":["src/compositions/ClosingCta.tsx","agent/video/story-policy.json"]},
+    {"id":"footage-layer","kind":"khung footage bổ trợ","files":["src/footage/FootageLayer.tsx"]},
+    {
+      "id":"bird-background","kind":"ảnh nền và nguồn",
+      "files":["public/art/bird-natural.png","public/art/bird-natural.source.json"],
+      "sha256":{"public/art/bird-natural.png":"768e2f64b49d5696c4f9183e0fee53c14d8270364a1931e59674798df46ecc5c"}
+    },
+    {
+      "id":"hydro-quoc-tuan-v2","kind":"WAV đã duyệt, mốc hình và karaoke",
+      "files":["public/generated/pumped-storage/quoc-tuan-v2.wav","src/episodes/pumped-storage/timing.json"],
+      "sha256":{"public/generated/pumped-storage/quoc-tuan-v2.wav":"e2cb4fbb6477ff1543b41b4e428094c354a518e58843d5baa05aeb0e3f846453"}
+    }
+  ]
+}

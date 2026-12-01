@@ -23,7 +23,8 @@ Cập nhật: 2026-12-01
 | Nhà máy điện → nhà dân | Đã render và QC | `HVL-POWER-JOURNEY-15S`; 450 frame, H.264/AAC 1080×1920/30 FPS; thư viện SVG độc lập, Thái Sơn, hạt năng lượng, camera parallax |
 | Nguyên lý SF6 15 giây | Đã render/QC | `HVL-SF6-PRINCIPLE-15S`; 450 frame H.264/AAC 1080×1920/30 FPS, Thái Sơn/karaoke; đóng → mở/hồ quang → khử ion → phục hồi cách điện |
 | Corona khi mưa | Đã render/QC | `HVL-CORONA-RAIN`, 84,3 giây, 2529 frame H.264/AAC 1080×1920/30 FPS; Thái Sơn/karaoke, SVG corona cục bộ và inset CC BY 2.0 đã review; xem `docs/corona-rain.md` |
-| TokenEconomizer | Bị chặn có chủ đích | Codex `0.167.0-alpha.4` nằm ngoài dải upstream đã kiểm thử `0.153.1–0.164.0`; chưa cài giả/cưỡng ép. Xem `docs/token-economizer.md`; dùng `AGENTS.md` + `PROJECT_STATUS.md` làm phương án ghi nhớ hiện tại |
+| Tối ưu token | Hoạt động theo dự án | `hvl-token-optimizer`, RTK OSS và Serena tra cứu đọc theo yêu cầu. Asset Registry có SHA, log riêng và typecheck theo entrypoint. Xem `docs/token-optimizer.md`. |
+| TokenEconomizer | Chờ tương thích upstream | Codex `0.167.0-alpha.4` nằm ngoài dải `0.153.1–0.164.0` đã kiểm thử. Hồ sơ ở `docs/token-economizer.md`. |
 | Bàn giao MP4 | Đã chuẩn hóa | `agent/deliver-video.mjs` tạo bản fast-start từ MP4 có sẵn; artifact Cloud là kênh chính, GitHub Release chỉ dự phòng khi token có quyền upload |
 | Google Drive delivery | Đã nối upload, chờ OAuth | `agent/drive-upload.mjs`; sau QC khi `HVL_DRIVE_ENABLED=1`, retry MP4 riêng. Chưa có client OAuth/Picker/refresh token; chưa upload thật. Xem `docs/google-drive-delivery.md` |
 | GitHub Actions artifact | Đã cấu hình, chưa xác minh run | `.github/workflows/video-artifact.yml` sẽ render và upload artifact khi asset audio được chuẩn bị trong CI; MP4 hiện tại không thể chuyển từ workspace Codex vào run mà không commit/upload ngoài quyền hiện có |

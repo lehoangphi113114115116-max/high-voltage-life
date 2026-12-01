@@ -10,7 +10,11 @@ build/
 coverage/
 
 # Agent Skills được khôi phục từ skills-lock.json
-.agents/skills/
+.agents/skills/*
+!.agents/skills/hvl-token-optimizer/
+!.agents/skills/hvl-token-optimizer/SKILL.md
+.serena/*
+!.serena/project.yml
 
 # Temporary files and logs
 tmp/

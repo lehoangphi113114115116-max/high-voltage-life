@@ -17,7 +17,10 @@
     "voice:synthesize-local": ".venv-tts/bin/python voice/python/synthesize_vieneu.py",
     "agent": "node agent/pipeline.mjs",
     "agent:demo": "node agent/pipeline.mjs --topic \"Vì sao chim đậu trên dây điện mà không bị giật?\"",
-    "agent:skills:test": "node agent/skill-router.test.mjs"
+    "agent:skills:test": "node agent/skill-router.test.mjs",
+    "optimizer": "node agent/optimizer/cli.mjs",
+    "optimizer:rtk": "bash agent/optimizer/rtk.sh",
+    "optimizer:search": "bash agent/optimizer/serena.sh"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

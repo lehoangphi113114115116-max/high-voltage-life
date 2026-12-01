@@ -2,7 +2,7 @@
 import {copyFile, mkdir, mkdtemp, readFile, rename, writeFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {basename, resolve} from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {execFileSync} from 'node:child_process';
 import {approvedProject, composition, prepareReview, reviewNames} from './review.mjs';
 import {approvedScript, prepareScriptReview, scriptFiles, writeScriptPlan} from './script-plan.mjs';
 import visualDefaults from './visual-defaults.json' with {type:'json'};
@@ -17,6 +17,8 @@ import {directFootage} from './footage/director.mjs';
 import {autonomousFootageLayout} from './footage/layout.mjs';
 import {researchTopic} from './research/director.mjs';
 import {uploadVideo} from './drive-upload.mjs';
+import {checkRenderTypes, runLogged} from './optimizer/production-log.mjs';
+import {summarizeRun} from './optimizer/report.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -34,18 +36,13 @@ if (!topic) {
   process.exit(1);
 }
 
-const run = (command, commandArgs, options = {}) => {
-  const result = spawnSync(command, commandArgs, {
-    cwd: root,
-    encoding: 'utf8',
-    stdio: options.capture ? 'pipe' : 'inherit',
-    maxBuffer: 32 * 1024 * 1024,
-  });
-  if (result.status !== 0) {
-    throw new Error(`${command} thất bại (${result.error?.message ?? result.status}).\n${result.stderr ?? ''}`);
-  }
-  return result.stdout ?? '';
-};
+const run = (runDir, stage, command, args) => runLogged({root, runDir, stage, command, args});
+
+async function saveOptimizerReport(runDir) {
+  const path = resolve(runDir, 'optimizer-report.json');
+  await writeFile(path, JSON.stringify(await summarizeRun(runDir), null, 2) + '\n');
+  return path;
+}
 
 const slugify = (text) => text
   .normalize('NFD')
@@ -70,7 +67,9 @@ const classify = (input) => {
 };
 
 const qcVideo = (videoPath, expectedFrames) => {
-  const raw = run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration,size,bit_rate', '-show_entries', 'stream=codec_name,codec_type,width,height,r_frame_rate,channels,sample_rate', '-of', 'json', videoPath], {capture: true});
+  const raw = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration,size,bit_rate',
+    '-show_entries', 'stream=codec_name,codec_type,width,height,r_frame_rate,channels,sample_rate',
+    '-of', 'json', videoPath], {encoding:'utf8', cwd:root});
   const probe = JSON.parse(raw);
   const video = probe.streams.find((stream) => stream.codec_type === 'video');
   const audio = probe.streams.find((stream) => stream.codec_type === 'audio');
@@ -142,7 +141,8 @@ async function renderProject(project, runDir) {
   }
   const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
   const [entry, id, ...options] = remotionArgs(project, runDir);
-  run('node_modules/.bin/remotion', ['render', entry, id, output, ...options,
+  checkRenderTypes({root, runDir, entry});
+  run(runDir, 'render', 'node_modules/.bin/remotion', ['render', entry, id, output, ...options,
     '--codec=h264', '--jpeg-quality=95', '--crf=18', '--concurrency=1']);
   const qc = qcVideo(output, project.durationInFrames);
   const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, karaokeWords: project.karaoke.length, narrationPacing: project.narrationTiming?.pacing, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
@@ -151,7 +151,9 @@ async function renderProject(project, runDir) {
     try { console.log(JSON.stringify({delivery: await uploadVideo(output)})); }
     catch (error) { console.error(`Bàn giao Drive chưa thành công: ${error.message}`); process.exitCode = 1; }
   }
-  console.log(JSON.stringify({status: 'completed', topic, category: project.category, output, durationSeconds: project.durationInFrames / project.fps, qc: qc.checks}, null, 2));
+  console.log(JSON.stringify({status: 'completed', topic, category: project.category, output,
+    durationSeconds: project.durationInFrames / project.fps, qc: qc.checks,
+    optimizerReport: await saveOptimizerReport(runDir)}, null, 2));
 }
 
 if (approvalRequested) {
@@ -218,10 +220,10 @@ const manifestPath = resolve(runDir, 'voice.manifest.json');
 const audioPath = resolve(runDir, 'voice.wav');
 await writeFile(narrationPath, `${narration}\n`, 'utf8');
 
-run('node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling',
+run(runDir, 'voice-prepare', 'node', ['voice/scripts/prepare-script.mjs', narrationPath, manifestPath, '--science-storytelling',
   `--story-plan=${resolve(scriptDir, scriptFiles.plan)}`,
   ...(plan.hook ? [`--hook-beats=${plan.hook.beatCount}`] : [])]);
-run('.venv-tts/bin/python', ['voice/python/synthesize_vieneu.py', manifestPath, audioPath]);
+run(runDir, 'tts', '.venv-tts/bin/python', ['voice/python/synthesize_vieneu.py', manifestPath, audioPath]);
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const {fps, width, height} = production;
 const voiceReport = JSON.parse(await readFile(resolve(runDir, 'voice.report.json'), 'utf8'));
@@ -298,8 +300,9 @@ if (skipReview) {
   await renderProject(project, runDir);
 } else {
   const [entry, id, ...options] = remotionArgs(project, runDir);
-  const review = await prepareReview({root, runDir, project, still: (image, frame) => run('node_modules/.bin/remotion',
+  checkRenderTypes({root, runDir, entry});
+  const review = await prepareReview({root, runDir, project, still: (image, frame) => run(runDir, 'still', 'node_modules/.bin/remotion',
     ['still', entry, id, image, ...options, `--frame=${frame}`, '--image-format=png', '--scale=0.5'])});
   await publishPointer(latest, runDir);
-  console.log(JSON.stringify(review, null, 2));
+  console.log(JSON.stringify({...review, optimizerReport: await saveOptimizerReport(runDir)}, null, 2));
 }

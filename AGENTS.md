@@ -1,78 +1,17 @@
-# Hướng dẫn cho agent
+# HIGH VOLTAGE LIFE
 
-## Phạm vi dự án
+Dự án Remotion, React và Three.js trên Codex Cloud. Đọc phần liên quan của [PROJECT_STATUS.md](PROJECT_STATUS.md) khi tiếp tục công việc. Kiểm tra thay đổi hiện có trước khi sửa.
 
-Đây là dự án Remotion dùng React và TypeScript, chạy và render hoàn toàn trong Codex Cloud. Không phụ thuộc vào máy Windows cá nhân.
+## Ngân sách ngữ cảnh
 
-Đọc `PROJECT_STATUS.md` trước khi làm việc. Với mọi video mới, áp dụng [MASTER PROMPT](MASTER_PROMPT.md) và [hướng dẫn HIGH VOLTAGE LIFE dành cho skill remotion-create](agent/video/SKILL.md). Chỉ mở module liên quan đến nhiệm vụ hiện tại; không xây lại module đã đánh dấu hoàn thành.
+- Định vị entrypoint, symbol và phụ thuộc bằng Serena hoặc `rg`, rồi đọc đúng phạm vi. Chỉ mở skill cần dùng. Khi tiếp tục, ưu tiên checkpoint và commit hiện tại.
+- Dùng RTK cho lệnh được hỗ trợ. Giữ log đầy đủ trên đĩa và đọc kết quả ngắn hoặc trích đoạn lỗi. Giữ WAV, MP4 và Base64 trong tệp.
+- Thử sửa tối đa 3 lần cho một nguyên nhân. Sau 2 lỗi tương tự, đổi cách chẩn đoán. Chỉ thử render lại khi đã xử lý nguyên nhân. Lưu bằng chứng và báo nếu hết lượt.
+- Tra Asset Registry trước khi tạo tài sản. Cập nhật đúng cảnh, giọng, timestamp hoặc phụ đề được yêu cầu. Chạy typecheck của composition và kiểm tra mốc bằng script trước khi dựng.
+- Xem [hvl-token-optimizer](.agents/skills/hvl-token-optimizer/SKILL.md) khi cần tối ưu, xử lý lỗi lặp, kiểm tra hình, lưu checkpoint hoặc báo cáo lượt làm việc.
 
-Trước khi viết kịch bản kỹ thuật, áp dụng `agent/research/SKILL.md` và kiểm tra hỗ trợ tài liệu theo từng cảnh. Dùng chế độ `--research-only` để kiểm tra hồ sơ mà không chạy TTS hoặc render. Khi Codex CLI con không khởi tạo được nhưng phiên làm việc có web search, tự nghiên cứu trong phiên hiện tại, đối chiếu theo skill, tạo hồ sơ JSON theo schema kèm chủ đề và ngày truy cập nguồn, rồi truyền `--research-file` để pipeline dùng và lưu hồ sơ đó.
+## Sản xuất video
 
-Phương pháp dựng hình chung: đọc `docs/illustration-system.md`; import component/token/motion/transition từ `src/illustration/index.ts`. Tái sử dụng trước khi bổ sung. `src/examples/sf6-v2` giữ mã Remotion V2 người dùng cung cấp và cực máy cắt đã tách thành React; đây là ví dụ nguyên lý, không giới hạn hệ dựng hình vào SF6. Ví dụ tổng quát: `src/examples/ReusableIllustrationExample.tsx`.
-
-Chọn công cụ theo [Auto Tool & Repository Director](docs/tool-director.md), `agent/tool-manifest.json` và `tool-plan.json` của lượt dựng. Với cảnh tự viết, ghi yêu cầu kỹ thuật cụ thể vào `toolRequirement` khi component hiện có thật sự thiếu. Kiểm tra ghi chú tích hợp và giấy phép trước khi thêm dependency.
-
-Auto Footage Director: `agent/footage/director.mjs`, hướng dẫn `docs/auto-footage-director.md`. Pipeline đã nối tìm/license/tải/cắt/khung footage; ưu tiên SVG, chỉ thêm clip khớp câu và có safe slot. Layout mới phải khai báo reserved areas (thiết bị, sơ đồ, nhãn, karaoke) và candidate rectangles. Kiểm tra contentMatch/clip thực tế và credits trong QC trước khi bàn giao; không coi metadata match là xác minh thị giác. Không dùng clip chưa xác minh license.
-
-## Duyệt trước khi render mọi video mới
-
-1. Nghiên cứu chủ đề rồi xác định vấn đề cốt lõi. Áp dụng [kể chuyện kỹ thuật nối chuỗi](docs/engineering-storytelling.md). Mỗi lời giải phải khép câu hỏi đang mở và dẫn tự nhiên sang vấn đề có thật tiếp theo qua chính kết quả hoặc giới hạn vừa thấy. Dùng các micro-hook bằng hành động, phát hiện hoặc câu hỏi ngắn. Chốt hệ thống, kết luận rồi kết bằng CTA cố định trong MASTER PROMPT. Bắt đầu hành động và lời đọc ngay từ khung hình đầu tiên. Soạn và chấm ba phương án [High Retention Engineering Hook](docs/engineering-storytelling.md#high-retention-engineering-hook).
-2. Gửi ba hook đã chấm và phương án đề xuất kèm toàn bộ kịch bản, storyboard dự kiến có 3D, camera, kỹ thuật dựng, âm thanh, CTA và checklist. Dừng chờ người dùng duyệt kịch bản có hook đã chọn trước khi tạo giọng hoặc dựng ảnh. Đổi hook hoặc lời thoại thì gửi phiên bản mới để duyệt lại.
-3. Sau khi kịch bản được duyệt, hoàn thiện một WAV Quốc Tuấn liền mạch trước khi dựng. Lấy mốc câu và cụm từ từ WAV để căn chuyển động, camera, mô phỏng 3D và karaoke. Mặc định gửi ảnh đại diện từ composition của các cảnh chính để duyệt trước MP4. Người dùng có thể yêu cầu bỏ bước xem ảnh sau khi đã duyệt kịch bản.
-4. Quy tắc áp dụng cả composition riêng, đường dẫn render trực tiếp, Studio và CI. Với pipeline chuẩn dùng mã phiên bản theo [quy trình duyệt](docs/visual-direction.md#quy-trình-duyệt-trước-khi-render). Với composition riêng, lưu bản kịch bản đã duyệt cùng storyboard và ảnh theo phiên bản. Xác nhận nội dung và các hành động trong composition khớp bản duyệt trước khi xuất.
-
-## Phong cách mặc định cho mọi video mới
-
-Phong cách đã chốt: **Colorful Technical Animation** với Remotion, React, SVG và Three.js, đối tượng riêng có thể animate độc lập, màu tự nhiên rõ ràng, nhiều lớp phối cảnh/parallax, camera mượt. Hành động phải phù hợp lời thoại: chim bay/đáp/vỗ cánh, mây trôi, khói bốc tan ở nơi thực sự có khói, thiết bị đổi trạng thái, hạt năng lượng chạy trên dây. Không ghép toàn cảnh thành ảnh tĩnh rồi chỉ di chuyển camera hoặc thêm chữ. Tái sử dụng component; chỉ bổ sung phần thiếu. Mỗi tập mới có ít nhất một cảnh Three.js 3D có căn cứ. Dùng footage có quyền sử dụng khi giúp hiểu hiện tượng.
-
-Đọc và áp dụng `agent/visual-defaults.json` và `docs/visual-direction.md` khi lập storyboard hoặc dựng video.
-
-Bản “Sét đánh xuống biển” 02 là mẫu về mức chuyển động. Tách hành động chính, chuyển động bối cảnh và camera. Dựng hành động theo ba nhịp, cho thấy chủ thể trước, hé lộ diễn biến theo lời đọc rồi thể hiện kết quả. Chọn điểm nhìn rõ và giữ có chủ đích khi cần quan sát. Với cảnh trọng tâm, dùng hai khung hình ở hai nhịp khác nhau nếu cần để người dùng thấy thay đổi. Xem [chuyển động theo lớp](docs/visual-direction.md#chuyển-động-theo-lớp).
-
-Mẫu cấu trúc nội dung đã duyệt là tập “Vì sao tua-bin điện gió thường có ba cánh?”. Mẫu mỹ thuật là preview điện gió V2 (`HVL-WIND-POWER-PREVIEW`). Giữ mật độ hình có chủ đích, điểm nhìn chính rõ, chuyển động độc lập theo lớp, camera bám đối tượng và chuyển cảnh ăn khớp hình hoặc hành động. Mỗi nhịp 1–2 giây nên có một diễn biến có ý nghĩa. Chọn bối cảnh, hành động và sơ đồ theo chủ đề mới.
-
-Thuyết minh khoa học dùng Quốc Tuấn với preset `voice/config/energetic-science-storyteller-v2.json`. Voice Director chọn đường cao độ, cường độ, trường độ và điểm nhấn theo vai trò từng câu. Chỉ nhấn cuối khi cụm từ mang ý nghĩa. Thay cách kết giữa câu hỏi, cú bất ngờ, câu giải thích, lời giải và micro-hook. Giữ thanh điệu, từ điển phát âm và hơi thở. Căn karaoke với WAV đã hoàn tất. VieNeu v3 Turbo cung cấp giọng gốc, phần điều khiển ngữ điệu chạy cục bộ trên waveform.
-
-Viết và đọc cả tập như một mạch kể, giữ một track xuyên các cảnh. Áp dụng Natural Pacing, Expressive Narration và Strategic Pauses. Tham khảo 100–200 ms giữa cụm ý, 250–400 ms giữa câu, 300–500 ms trước cú bất ngờ và 400–700 ms sau câu hỏi hoặc cao trào. Giữ hơi thở tự nhiên và đánh giá khoảng nghỉ theo ngữ nghĩa. Nghe hook, từ khóa, cao độ và nhịp trên WAV cuối trước khi dựng. Các mốc waveform dùng để nghe lại. Trong khoảng nghỉ có chủ đích, cho thiết bị, camera 3D, nhịp âm thanh hoặc hiệu ứng tiếp tục theo diễn biến. Dời chuyển cảnh theo lời bằng J-Cut, L-Cut hoặc nối chuyển động. Quy tắc áp dụng cả pipeline chuẩn và composition riêng. [Giọng đọc liền mạch và dựng theo âm thanh](docs/engineering-storytelling.md#giọng-đọc-liền-mạch-và-dựng-theo-âm-thanh)
-
-Ưu tiên kể chuyện bằng hoạt cảnh minh họa màu sắc có chiều sâu; footage chỉ dùng khi cần và có quyền sử dụng được xác minh. Cảnh vật dùng màu tự nhiên, đa dạng theo bối cảnh/vật liệu; màu thương hiệu chỉ dành cho nhận diện, nhãn kỹ thuật và karaoke. Hạn chế chữ, không giữ tiêu đề lớn xuyên suốt; chỉ hiện sơ đồ/công thức/đồ thị ở câu cần giải thích nguyên lý.
-
-Chia cảnh theo nội dung và timestamp lời đọc. Ghi lớp chính, phụ, nền, camera, hiệu ứng và các mốc đổi hình trong storyboard. Trong nhịp lời dài, cứ khoảng 2–3 giây cho thấy một biến đổi có ý nghĩa. Rà các đoạn ảnh tĩnh toàn màn hình khoảng một giây trở lên, trừ nhịp giữ có chủ đích. Chọn 2D/2.5D/3D theo nhu cầu giải thích và căn cứ kỹ thuật. Đưa chỉ dẫn vào animation rồi phát thử trong Studio trước khi xuất. [Mật độ và nhịp chuyển động](docs/visual-direction.md#mật-độ-và-nhịp-chuyển-động)
-
-## Quy tắc làm việc
-
-- Mặc định ưu tiên minh họa kỹ thuật sạch bằng code/SVG trong Remotion, ít cảnh có trọng tâm. Footage và ảnh chỉ bổ trợ khi phù hợp; chuyển động camera trên ảnh tĩnh không đủ thay thế hoạt cảnh đối tượng.
-- Dây đang mang điện phải có hạt vàng nhỏ chạy liên tục bám theo dây. Dùng `CurrentFlow` với `x1` là nguồn, `x2` là phía nhận; `reverse` đổi hướng, `controlY` khớp dây cong quadratic có control X tại trung điểm. Có thể bật `terminalPulse` ở đầu nối. Khi mất điện phải dừng/ẩn hạt. Hạt biểu diễn hướng truyền năng lượng quy ước, không phải vận tốc electron hay chiều dòng AC tức thời.
-
-- Đọc Skills liên quan trong `.agents/skills` trước khi thay đổi composition hoặc quy trình render.
-- Dùng `agent/skill-router.mjs` để chọn Skill: `social` cho nội dung video ngắn, `scientific-critical-thinking` để kiểm tra tuyên bố kỹ thuật, và `anatomy` chỉ khi cần minh họa cấu tạo/chiều sâu.
-- Anatomy chỉ cung cấp nguyên tắc bố cục. Không tự sáng tạo cấu tạo, kích thước hoặc chuyển động của thiết bị điện thật khi chưa có tài liệu kỹ thuật được chấp thuận; Remotion luôn là renderer chính.
-- Không tự chạy publisher/script tùy chọn của Skill, không bật OpenRouter hay dịch vụ trả phí nếu chưa được người dùng chấp thuận.
-- Giữ tất cả package Remotion ở cùng một phiên bản chính xác.
-- Dùng `useCurrentFrame()`, `useVideoConfig()` và `interpolate()` cho animation có tính xác định theo frame.
-- Không dùng CSS transition hoặc CSS animation cho nội dung render.
-- Tái sử dụng Quốc Tuấn và Three.js của dự án. Dịch vụ trả phí cần chấp thuận rõ ràng.
-- Không ghi secret, token hoặc thông tin xác thực vào repository.
-- TokenEconomizer: chỉ cài khi phiên bản Codex nằm trong dải upstream đã kiểm thử và hook trust có thể xác minh bằng status. Khi bị ngoài dải, không cài giả, không tự prune tool và không bật model side-call; tham khảo `docs/token-economizer.md`. Dùng `PROJECT_STATUS.md` làm bộ nhớ dự án tạm thời.
-- Bàn giao MP4: không commit file lớn. Dùng `agent/deliver-video.mjs` để tạo bản fast-start từ file đã render; artifact Cloud là kênh chính, Release chỉ là dự phòng khi quyền upload được xác minh.
-- GitHub Actions artifact: dùng `.github/workflows/video-artifact.yml` cho các video có đủ asset nguồn trong CI; không giả định workflow có thể đọc file chỉ tồn tại trong workspace Codex.
-- Không gửi mẫu giọng ra ngoài, kích hoạt Voice Cloning hoặc đổi `voice/config/voice-profile.example.json` khỏi trạng thái `disabled` nếu chưa có xác nhận quyền sử dụng và chấp thuận dịch vụ/chi phí của người dùng.
-- Giữ Voice ID và API key trong biến môi trường hoặc secret store; không commit các giá trị này.
-
-## Kiểm tra khi thay đổi video
-
-Khi sửa composition, kiểm tra phần vừa sửa và sản phẩm được yêu cầu. Các lệnh dưới đây chỉ dùng cho composition liên quan; không render lại các video cũ không liên quan:
-
-```bash
-npm run typecheck
-npm run render
-npm run probe
-npm run render:87l
-npm run probe:87l
-```
-
-Giữ composition kiểm tra `HIGH-VOLTAGE-LIFE` ở 150 frame. Demo kỹ thuật `HV-LIFE-87L-DEMO` dùng 450 frame. Cả hai giữ tỷ lệ 9:16, kích thước 1080 × 1920 và tốc độ 30 FPS, trừ khi người dùng yêu cầu thay đổi.
-
-Nếu chỉ thay đổi bộ định tuyến Agent Skills, chạy `npm run agent:skills:test`; không render lại video cũ.
-
-Nếu chỉ cập nhật phong cách/storyboard, kiểm tra cú pháp, dữ liệu cấu hình và kết quả storyboard mới; không render trừ khi người dùng yêu cầu.
+- Dùng [MASTER PROMPT](MASTER_PROMPT.md), [video skill](agent/video/SKILL.md) và [quy trình chi tiết](docs/production-workflow.md) cho công đoạn đang làm. Nghiên cứu theo [Technical Research](agent/research/SKILL.md) và kiểm chứng cấu tạo kỹ thuật theo nguồn.
+- Trình duyệt kịch bản trước khi tạo giọng hoặc ảnh. Căn chuyển động, camera, karaoke và CTA theo WAV Quốc Tuấn. Duyệt ảnh đại diện trước khi xuất MP4, trừ khi người dùng yêu cầu bỏ bước này sau khi duyệt kịch bản.
+- Duy trì kể chuyện nối chuỗi, hook và micro-hook, 3D có căn cứ, chuyển động nhiều lớp, phong cách hình đã duyệt và CTA cố định. Giữ các quy tắc về quyền dùng footage, phát âm và tệp bí mật trong quy trình chi tiết.
