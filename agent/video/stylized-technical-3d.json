@@ -1,0 +1,28 @@
+{
+  "id": "hvl-stylized-technical-3d",
+  "name": "HVL Stylized Technical 3D Engine",
+  "appliesTo": "new-production-3d-scenes",
+  "library": "src/technical-3d/index.ts",
+  "referencePolicy": {
+    "required": true,
+    "record": ["source URL and document section", "model or variant", "visible features and mechanism", "simplifications and unknowns"],
+    "missingEvidence": "show a verified principle diagram or leave the undocumented detail out"
+  },
+  "visual": {
+    "style": "stylized-technical-3d-with-cinematic-engineering-animation",
+    "priority": ["technical accuracy", "readable silhouette and assembly", "visual polish"],
+    "framing": "wide-context-first, motivated 3D orbit or dolly, then hold",
+    "progressiveAssembly": "reveal only the answer component at the narration cue; show its function before the next question",
+    "depth": ["foreground", "midground", "background"]
+  },
+  "render": {
+    "dpr": 1,
+    "antialias": true,
+    "shadowMapSize": 1024,
+    "ambientIntensity": 0.72,
+    "keyIntensity": 2.05,
+    "fillIntensity": 0.65,
+    "postprocessing": {"enabled": false, "multisampling": 0, "vignette": {"offset": 0.28, "darkness": 0.35}}
+  },
+  "qc": ["reference and relative scale", "part clearances throughout motion", "technically correct anchor points", "camera clipping and safe area on 9:16", "deterministic frames", "headless render stability"]
+}

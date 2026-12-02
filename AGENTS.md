@@ -17,6 +17,7 @@ Dự án Remotion, React và Three.js trên Codex Cloud. Khi mở môi trường
 - Với mỗi chủ đề mới, tự áp dụng **HVL Continuous Question-Driven Storytelling** theo [MASTER PROMPT](MASTER_PROMPT.md) và [quy tắc kể chuyện](agent/video/story-policy.json). Mở bằng câu hỏi gắn với hành động. Sau khoảng 2–3 câu giải đáp, dùng kết quả 3D vừa thấy để mở câu hỏi tiếp theo. Giữ 3D có căn cứ, chuyển động nhiều lớp và CTA cố định.
 - Áp dụng preset [HVL Production Master V4.1](agent/video/production-master-v4.1.json). Ưu tiên một hành động chính, giữ góc để quan sát kết quả và bố cục 3D dọc toàn màn hình. Để nhịp giải thích quyết định thời lượng. Dùng chính video 50 Hz V3.1 để đối chiếu hình, giọng và nhịp. Xem [hồ sơ khóa](docs/production-master-v4.md).
 
+- Mặc định áp dụng [HVL Stylized Technical 3D](agent/video/stylized-technical-3d.json) cho cảnh 3D của tập mới. Đọc phần hướng dẫn trong [video skill](agent/video/SKILL.md); không thay lại tài sản đã duyệt.
 - Dựng Progressive 3D Scene Building. Chỉ bổ sung thiết bị khi lời thoại đưa ra giải pháp. Dùng [Facebook Ready HQ](agent/video/facebook-ready-hq.json) và master stereo trước bước duyệt.
 
 ## HVL Direct Render Protocol

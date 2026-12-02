@@ -13,6 +13,8 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 
 ## Dựng bộ duyệt
 
+- Tự áp dụng [HVL Stylized Technical 3D](stylized-technical-3d.json) cho cảnh 3D của tập mới. Dùng thư viện [technical-3d](../../src/technical-3d/index.ts) và [hướng dẫn tạo hình, kiểm tra](../../docs/stylized-technical-3d.md). Không nâng cấp lại cảnh đã duyệt hay đổi các preset giọng, kịch bản và xuất bản.
+
 - Dùng [HVL Production Master V4.1](production-master-v4.1.json) cho nhịp giọng, giữ kết quả, máy quay có chủ đích và bố cục 3D dọc toàn khung. Chọn một hành động chính và để thiết bị tiếp diễn trong lúc giữ góc.
 
 - Căn hành động, micro-hook và karaoke theo WAV Quốc Tuấn thật từ preset Energetic Science Storyteller V2. Giữ chuyển động qua khoảng nghỉ và tiếp tục cảnh kết phía sau CTA.
