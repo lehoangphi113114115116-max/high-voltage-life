@@ -27,7 +27,7 @@ export const selectAgentSkills = ({topic, category, visualMode, format = 'short-
     selected.push({
       id: 'hvl-video',
       path: story.creationSkill,
-      purpose: 'kể chuyện nối chuỗi, micro-hook, cảnh Three.js và CTA cố định',
+      purpose: 'HVL Continuous Question-Driven Storytelling, mô phỏng Three.js và CTA cố định',
     }, {
       id: 'social',
       requestedAlias: 'social-content',

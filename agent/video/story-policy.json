@@ -1,5 +1,10 @@
 {
-  "id": "chained-problem-solution-v1",
+  "id": "hvl-continuous-question-driven-v1",
+  "name": "HVL Continuous Question-Driven Storytelling",
+  "questionCadence": {
+    "explanationSentences": [2, 3],
+    "microHookSeconds": [8, 15]
+  },
   "masterPrompt": "MASTER_PROMPT.md",
   "creationSkill": "agent/video/SKILL.md",
   "cta": {

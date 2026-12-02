@@ -6,8 +6,8 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 ## Kịch bản
 
 - Đọc [MASTER PROMPT](../../MASTER_PROMPT.md) và [hướng dẫn kể chuyện kỹ thuật](../../docs/engineering-storytelling.md). Áp dụng cùng skill Remotion đang dùng của dự án.
-- Dùng Technical Research, kiểm tra căn cứ của từng vòng vấn đề và giải pháp. Cho kết quả ở vòng trước dẫn tới micro-hook của vòng sau trên cùng thiết bị hay mô hình, như tập tua-bin ba cánh.
-- Mở bằng hành động; đánh dấu lời giải bằng thay đổi thấy được. Chọn ít nhất một cơ chế phù hợp để mô phỏng 3D với Three.js. Tách rõ phạm vi mô hình nguyên lý.
+- Dùng Technical Research và **HVL Continuous Question-Driven Storytelling** mặc định. Hook hỏi về hành động đang diễn ra. Mỗi vòng có khoảng 2–3 câu giải đáp, thay đổi 3D thấy được và thời gian quan sát. Dùng kết quả hay giới hạn của chính mô hình để đặt câu hỏi tiếp theo, trung bình mỗi 8–15 giây.
+- Rà câu hỏi có ý nghĩa và được giải đáp, mật độ phù hợp, nguyên lý có nguồn và điểm quan sát đủ rõ. Nhấn tự nhiên vào từ khóa cuối câu hỏi, giữ lời giải rõ ràng và dịu hơn. Chỉnh riêng nhịp chưa đạt. Tách rõ phạm vi mô hình nguyên lý.
 - Kết luận rồi chèn CTA nguyên văn từ [cấu hình](story-policy.json). Trong luồng chuẩn, bản duyệt tự thêm lời và nhịp hình CTA ngay bên dưới kết luận.
 - Gửi ba hook có điểm, toàn bộ lời thoại, storyboard, camera, chuyển động theo lớp, CTA và checklist kỹ thuật. Chờ duyệt kịch bản trước khi tạo giọng hay hình.
 
@@ -17,4 +17,4 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 
 - Căn hành động, micro-hook và karaoke theo WAV Quốc Tuấn thật từ preset Energetic Science Storyteller V2. Giữ chuyển động qua khoảng nghỉ và tiếp tục cảnh kết phía sau CTA.
 - Dùng component minh họa sẵn có trước. Khi bộ dựng mẫu chưa có cảnh 3D theo kịch bản đã duyệt, xây hoặc nối composition Three.js phù hợp trước khi duyệt hình. Dùng `splitClosing` trong [closing.mjs](closing.mjs) để lấy mốc CTA và [ClosingCta](../../src/compositions/ClosingCta.tsx) để hiện tên kênh, biểu tượng bình luận và Follow trên cảnh đang chạy. Với composition có bố cục riêng, đặt lớp này vào vùng an toàn tương ứng.
-- Kiểm tra bản duyệt có khung thể hiện cảnh 3D thật và CTA sau khi cả hai biểu tượng đã xuất hiện. Giữ quy trình duyệt và QC trong [AGENTS.md](../../AGENTS.md).
+- Kiểm tra bản duyệt có khung thể hiện cảnh 3D thật và CTA sau khi cả hai biểu tượng đã xuất hiện. Khi người dùng duyệt đủ hình, giọng, timeline và yêu cầu render, dùng [HVL Direct Render Protocol](../../AGENTS.md#hvl-direct-render-protocol).
