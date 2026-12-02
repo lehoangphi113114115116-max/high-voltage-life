@@ -4,6 +4,8 @@
     {"id":"electrical-animation","kind":"chuyển động và đối tượng điện","files":["src/illustration/electrical.tsx"]},
     {"id":"three-contact","kind":"mô hình Three.js","files":["src/illustration/contact-cutaway.tsx"]},
     {"id":"wind-mechanics","kind":"mô hình và chuyển động Three.js","files":["src/illustration/wind-drivetrain.tsx"]},
+    {"id":"aviation-marker-objects","kind":"Three.js · quả cầu vỏ ghép, trực thăng, buồng lái và đèn cảnh báo","files":["src/episodes/aviation-marker/objects.tsx","agent/episodes/aviation-marker/research.md"]},
+    {"id":"500kv-portal-suspension-tower","kind":"Three.js · cột đỡ thép giàn 500 kV một mạch, 3 bó pha, chuỗi treo, dây chống sét và góc che chắn","files":["src/episodes/lightning-shield-500kv/world-visual-review.tsx","agent/episodes/lightning-shield-500kv/portal-tower-reference.md"]},
     {"id":"grid-frequency-cinematic-v3","kind":"sa bàn và bố cục 3D dọc của hệ thống điện","files":["src/episodes/grid-frequency/model.tsx","src/episodes/grid-frequency/episode-v3.tsx","agent/video/cinematic-engineering-v3.json"]},
     {"id":"hydro-model","kind":"mô hình, camera và sơ đồ thủy điện","files":["src/episodes/pumped-storage/hydro-model.tsx","src/episodes/pumped-storage/diagrams.tsx"]},
     {"id":"materials","kind":"material, texture và bảng màu","files":["src/illustration/material.tsx","src/illustration/tokens.ts","src/theme.ts"]},

@@ -2,7 +2,8 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {dirname, resolve} from "node:path";
 
 import {directNarration} from './voice-director.mjs';
-import master from '../../agent/video/production-master-v4.json' with {type: 'json'};
+import masterV40 from '../../agent/video/production-master-v4.json' with {type: 'json'};
+import masterV41 from '../../agent/video/production-master-v4.1.json' with {type: 'json'};
 
 const [, , inputArg, outputArg, ...options] = process.argv;
 if (!inputArg || !outputArg) {
@@ -10,6 +11,7 @@ if (!inputArg || !outputArg) {
   process.exit(1);
 }
 
+const master = options.includes('--production-master=v4.0') ? masterV40 : masterV41;
 const root = process.cwd();
 const dictionary = JSON.parse(
   await readFile(resolve(root, "voice/config/pronunciation.vi.json"), "utf8"),
@@ -30,7 +32,7 @@ const preset = JSON.parse(await readFile(resolve(root, 'voice/config/energetic-s
 const useEnergetic = options.includes('--energetic-v2') || Boolean(preset.selectedVoice);
 if (options.includes('--science-storytelling') || useEnergetic) {
   if (useEnergetic && preset.selectedVoice !== master.voice.selectedVoice) {
-    throw new Error('Giọng TTS đã lệch khỏi HVL Production Master V4.0.');
+    throw new Error(`Giọng TTS đã lệch khỏi ${master.name}.`);
   }
   const direction = useEnergetic ? {
     ...preset.direction,
