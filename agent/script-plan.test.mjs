@@ -101,6 +101,7 @@ test('picture cuts lead or trail speech without moving word timing', () => {
   assert.deepEqual(scenes.map(({startFrame, endFrame}) => [startFrame, endFrame]),
     original.map(({startFrame, endFrame}) => [startFrame, endFrame]));
   assert.ok(scenes.slice(0, -1).every((scene, i) => scene.pictureEndFrame === scenes[i+1].pictureStartFrame));
+  assert.ok(scenes.every(scene => scene.visualDirection.shot.renderer !== 'breaker-contact-3d'));
   assert.equal(scenes.at(-1).pictureEndFrame, durationInFrames);
 });
 
@@ -108,9 +109,7 @@ test('script approval is tied to the reviewed document, plan and evidence', asyn
   const runDir = await mkdtemp(join(tmpdir(), 'hvl-script-test-'));
   t.after(() => rm(runDir, {recursive: true, force: true}));
   const topic = research.topic;
-  const candidate = {...plan, beats: plan.beats.map((beat,i) => i === 4 ? {...beat, renderer:'3D'} : beat)};
-  await assert.rejects(prepareScriptReview({runDir, topic, plan, research, production: defaults.production}), /Three\.js 3D/u);
-  const review = await prepareScriptReview({runDir, topic, plan: candidate, research, production: defaults.production});
+  const review = await prepareScriptReview({runDir, topic, plan, research, production: defaults.production});
   assert.equal(review.status, 'awaiting-script-approval');
   const document = await readFile(review.scriptAndStoryboard, 'utf8');
   assert.match(document, /0\.0–3\.0 giây/u);
@@ -118,6 +117,7 @@ test('script approval is tied to the reviewed document, plan and evidence', asyn
   assert.match(document, /PV Cells 101/u);
   const approve = () => approvedScript({runDir, topic, revision: review.revision});
   const approved = await approve();
+  assert.ok(approved.plan.beats.every(beat => beat.renderer !== '3D'));
   assert.equal(approved.narration, [...plan.beats.map(beat => beat.narration),story.cta.narration].join('\n'));
   assert.match(document, /Mời tương tác/u);
   const closing = approved.plan.beats.at(-1);
@@ -151,7 +151,7 @@ test('the closing uses the approved words and keeps the last background active',
   assert.equal(split.words.at(-1).text,plan.beats.at(-1).narration.split(' ').at(-1));
   assert.equal(split.cta.commentFrame,Math.round(words.find(word=>word.text==='comment').startMs*.03));
   assert.equal(split.cta.followFrame,Math.round(words.find(word=>word.text==='1').startMs*.03));
-  const scenes = buildStoryboard(split.words,30,defaults,{beats:split.beats, research, durationInFrames:duration});
+  const scenes = buildStoryboard(split.words,30,defaults,{beats:split.beats, research, requireThree:true, durationInFrames:duration});
   assert.equal(scenes.at(-1).pictureEndFrame,split.cta.endFrame);
   assert.throws(() => splitClosing(beats,words.slice(0,-1),30,duration), /Timestamp CTA/u);
   const requiresThree = plan.beats.map((beat,i)=>i===4 ? {...beat,renderer:'3D'} : beat);

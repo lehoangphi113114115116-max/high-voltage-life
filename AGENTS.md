@@ -14,11 +14,11 @@ Dự án Remotion, React và Three.js trên Codex Cloud. Khi mở môi trường
 
 - Dùng [MASTER PROMPT](MASTER_PROMPT.md), [video skill](agent/video/SKILL.md) và [quy trình chi tiết](docs/production-workflow.md) cho công đoạn đang làm. Nghiên cứu theo [Technical Research](agent/research/SKILL.md) và kiểm chứng cấu tạo kỹ thuật theo nguồn.
 - Trình duyệt nội dung theo yêu cầu của tập. Khi bộ duyệt được yêu cầu cùng lượt, xuất kịch bản, giọng và ảnh cùng nhau. Căn chuyển động, camera, karaoke và CTA theo WAV Quốc Tuấn. Duyệt ảnh đại diện trước khi xuất MP4, trừ khi người dùng yêu cầu bỏ bước này sau khi duyệt kịch bản.
-- Với mỗi chủ đề mới, tự áp dụng **HVL Continuous Question-Driven Storytelling** theo [MASTER PROMPT](MASTER_PROMPT.md) và [quy tắc kể chuyện](agent/video/story-policy.json). Mở bằng câu hỏi gắn với hành động. Sau khoảng 2–3 câu giải đáp, dùng kết quả 3D vừa thấy để mở câu hỏi tiếp theo. Giữ 3D có căn cứ, chuyển động nhiều lớp và CTA cố định.
+- Với mỗi chủ đề mới, tự áp dụng **HVL Continuous Question-Driven Storytelling** theo [MASTER PROMPT](MASTER_PROMPT.md) và [quy tắc kể chuyện](agent/video/story-policy.json). Mở bằng câu hỏi gắn với hành động. Sau khoảng 2–3 câu giải đáp, dùng kết quả vừa thấy để mở câu hỏi tiếp theo. Giữ 3D có căn cứ, chuyển động nhiều lớp và CTA cố định.
 - Áp dụng preset [HVL Production Master V4.1](agent/video/production-master-v4.1.json). Ưu tiên một hành động chính, giữ góc để quan sát kết quả và bố cục 3D dọc toàn màn hình. Để nhịp giải thích quyết định thời lượng. Dùng chính video 50 Hz V3.1 để đối chiếu hình, giọng và nhịp. Xem [hồ sơ khóa](docs/production-master-v4.md).
 
-- Mặc định áp dụng [HVL Stylized Technical 3D](agent/video/stylized-technical-3d.json) cho cảnh 3D của tập mới. Đọc phần hướng dẫn trong [video skill](agent/video/SKILL.md); không thay lại tài sản đã duyệt.
-- Dựng Progressive 3D Scene Building. Chỉ bổ sung thiết bị khi lời thoại đưa ra giải pháp. Dùng [Facebook Ready HQ](agent/video/facebook-ready-hq.json) và master stereo trước bước duyệt.
+- Khi phân cảnh tập mới, tự chọn 2D, 2.5D hoặc [HVL Stylized Technical 3D](agent/video/stylized-technical-3d.json) theo nguyên lý cần thấy. Chỉ dùng 3D khi quan hệ không gian hoặc chuyển động có căn cứ giúp giải thích rõ hơn; không yêu cầu tối thiểu cảnh 3D. Đọc phần hướng dẫn trong [video skill](agent/video/SKILL.md); không thay lại tài sản đã duyệt.
+- Với những cảnh đã chọn 3D, dựng Progressive 3D Scene Building. Chỉ bổ sung thiết bị khi lời thoại đưa ra giải pháp. Dùng [Facebook Ready HQ](agent/video/facebook-ready-hq.json) và master stereo trước bước duyệt.
 
 ## HVL Direct Render Protocol
 

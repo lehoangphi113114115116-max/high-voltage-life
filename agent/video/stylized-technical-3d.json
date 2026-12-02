@@ -2,6 +2,15 @@
   "id": "hvl-stylized-technical-3d",
   "name": "HVL Stylized Technical 3D Engine",
   "appliesTo": "new-production-3d-scenes",
+  "sceneSelection": {
+    "mode": "automatic-per-scene",
+    "minimum3DScenes": 0,
+    "decisionRule": "Chọn kỹ thuật đơn giản nhất mà vẫn giải thích rõ nhịp này; không ép số lượng hay tỷ lệ cảnh 3D.",
+    "use3DWhen": "Dùng Stylized Technical 3D khi chiều sâu có ích rõ ràng: vị trí tương đối, mặt cắt, tháo/lắp, chuyển động cơ khí hoặc góc nhìn thay đổi để thấy nguyên lý. Quan hệ được vẽ phải có nguồn.",
+    "use2DWhen": "Dùng 2D động cho sơ đồ điện, dòng tín hiệu, logic bảo vệ, công thức và đồ thị.",
+    "use25DWhen": "Dùng 2.5D khi chỉ cần bối cảnh có chiều sâu hoặc phân lớp chủ thể, không cần xoay hay mô phỏng không gian.",
+    "missingEvidence": "Nếu phần chưa xác minh là thiết yếu cho cảnh 3D, chuyển sang 2D/2.5D hoặc chỉ dựng quan hệ không gian đã xác minh; không đoán cấu tạo."
+  },
   "library": "src/technical-3d/index.ts",
   "referencePolicy": {
     "required": true,

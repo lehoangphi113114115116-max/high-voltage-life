@@ -1,6 +1,6 @@
 # Kể chuyện kỹ thuật bằng hình ảnh
 
-HIGH VOLTAGE LIFE mặc định dùng **HVL Continuous Question-Driven Storytelling** trong V4.0. Mỗi vòng đi từ câu hỏi có hình, qua khoảng 2–3 câu giải thích, đến giải pháp 3D và kết quả đủ thời gian quan sát. Chính kết quả hoặc giới hạn đó dẫn tới câu hỏi tiếp theo. Đặt người xem vào vai người xây dựng, thiết kế hoặc quan sát hệ thống. Dẫn dắt bằng hành động, trạng thái và lựa chọn kỹ thuật. Đưa định nghĩa vào lúc người xem đã thấy chức năng cần gọi tên.
+HIGH VOLTAGE LIFE mặc định dùng **HVL Continuous Question-Driven Storytelling** trong V4.0. Mỗi vòng đi từ câu hỏi có hình, qua khoảng 2–3 câu giải thích, đến giải pháp nhìn thấy được bằng kỹ thuật hình phù hợp và kết quả đủ thời gian quan sát. Chính kết quả hoặc giới hạn đó dẫn tới câu hỏi tiếp theo. Đặt người xem vào vai người xây dựng, thiết kế hoặc quan sát hệ thống. Dẫn dắt bằng hành động, trạng thái và lựa chọn kỹ thuật. Đưa định nghĩa vào lúc người xem đã thấy chức năng cần gọi tên.
 
 ## Kịch bản và storyboard
 
@@ -22,7 +22,7 @@ Mỗi câu thoại có một nhịp hình đi kèm. Ghi mốc thời gian dự k
 - **Diễn giọng Quốc Tuấn.** Bắt đầu chắc và dứt khoát với nhịp cơ sở 0,945× theo HVL Production Master V4.0. Dẫn nhập có lực, chùng nhẹ trước cú bất ngờ, rồi làm nổi cụm từ khóa bằng cao độ, cường độ và trường độ. Đổi điểm rơi giữa hook và các micro-hook. Giữ âm lượng tự nhiên. Cho hình tiếp tục diễn tiến trong lúc đọc và trong khoảng nghỉ có chủ đích.
 - **Duy trì micro-hook.** Dùng một câu hỏi đầy đủ khoảng mỗi 8–15 giây tính trung bình, linh hoạt theo độ khó và thời gian quan sát. Ưu tiên điều bất ngờ, mâu thuẫn hoặc giới hạn có thật. Các câu dẫn như “Nhưng khoan đã!” có thể hỗ trợ nhịp, còn micro-hook cần nêu rõ điều muốn hỏi. Mỗi câu hỏi mở một ý riêng và được giải đáp bằng hình và lời.
 - **Dựng hành động theo lời.** Ưu tiên toàn cảnh 3D có chiều sâu khi quan hệ không gian giúp kể chuyện. Cho thiết bị lắp ráp và vận hành ngay khi được nhắc đến. Dùng camera có chủ đích, nhấn hình và âm thanh nhẹ đúng hành động hoặc từ khóa. Đặt nhịp đầu theo WAV và kiểm tra hình cùng lời ngay từ đầu video.
-- **Duyệt trước khi làm.** Soạn ba phiên bản văn bản khác nhau kèm ý tưởng hình. Chấm 1–5 theo sáu mục gồm sức hút giây đầu, tò mò, bất ngờ, khả năng minh họa 3D, kết nối với thân bài và tiềm năng giữ chân. Điểm là đánh giá biên tập. Đề xuất bản có tổng điểm cao nhất và trình cùng kịch bản. Chờ duyệt phiên bản hiện tại trước TTS, dựng ảnh hoặc render.
+- **Duyệt trước khi làm.** Soạn ba phiên bản văn bản khác nhau kèm ý tưởng hình. Chấm 1–5 theo sáu mục gồm sức hút giây đầu, tò mò, bất ngờ, khả năng minh họa, kết nối với thân bài và tiềm năng giữ chân. Điểm là đánh giá biên tập. Đề xuất bản có tổng điểm cao nhất và trình cùng kịch bản. Chờ duyệt phiên bản hiện tại trước TTS, dựng ảnh hoặc render.
 
 ## Giọng đọc liền mạch và dựng theo âm thanh
 
@@ -36,8 +36,8 @@ Mỗi câu thoại có một nhịp hình đi kèm. Ghi mốc thời gian dự k
 
 - Remotion là engine chính. Mặc định dọc 9:16, 1080 × 1920, 30 FPS, khoảng 90 giây làm mốc tham khảo và kéo dài khi cần quan sát, cho TikTok, Facebook Reels và YouTube Shorts.
 - Giữ cùng thiết bị, nhân vật và bối cảnh khi kể các trạng thái của một hệ thống. Mở bằng góc tổng thể rồi tiến đến chi tiết. Dùng pan, orbit, tracking, zoom hoặc chuyển động theo lớp khi chúng giúp theo dõi hành động. Trở về góc đủ rộng sau khi giải thích chi tiết.
-- Dùng component sẵn có. Mỗi tập có ít nhất một cảnh mô phỏng 3D bằng Three.js/React Three Fiber. Chọn mặt cắt, exploded view, vỏ bán trong suốt hoặc góc nhìn 3D khi chúng làm rõ vị trí và chuyển động có căn cứ. Dùng sơ đồ động cho logic. Sticker, icon, hạt, âm thanh nhẹ và footage có quyền dùng chỉ xuất hiện khi giúp hiểu một nhịp. Chữ, số và công thức phục vụ ý đang giải thích.
+- Dùng component sẵn có. Chỉ dùng Three.js/React Three Fiber cho những cảnh mà chiều sâu giúp giải thích rõ hơn và có căn cứ; không đặt số cảnh 3D tối thiểu. Chọn mặt cắt, exploded view, vỏ bán trong suốt hoặc góc nhìn 3D khi chúng làm rõ vị trí và chuyển động có căn cứ. Dùng sơ đồ động cho logic. Sticker, icon, hạt, âm thanh nhẹ và footage có quyền dùng chỉ xuất hiện khi giúp hiểu một nhịp. Chữ, số và công thức phục vụ ý đang giải thích.
 - Technical Research chạy trước kịch bản. Đối chiếu tài liệu chính thức của nhà sản xuất, IEC, IEEE, quy chuẩn và văn bản từ cổng ban hành. Kiểm tra phạm vi, phiên bản, khu vực áp dụng và tình trạng hiệu lực khi đưa ra nhận định quy phạm. Mỗi khẳng định kỹ thuật trong lời và hình phải có căn cứ. Thiếu cấu tạo hoặc thông số thì giữ mô hình nguyên lý và ghi rõ phạm vi minh họa.
-- Gói kịch bản có checklist về sức hút của hook, mật độ và mối nối câu hỏi, cơ chế và nguồn, thay đổi 3D trước/sau, thời gian quan sát và tương phản giọng. Rà thoại chỉ ở các nhịp chưa đạt.
+- Gói kịch bản có checklist về sức hút của hook, mật độ và mối nối câu hỏi, cơ chế và nguồn, thay đổi hình trước/sau, thời gian quan sát và tương phản giọng. Rà thoại chỉ ở các nhịp chưa đạt.
 
 Gửi lời thoại và storyboard dự kiến cùng checklist cho người dùng. Dừng ở bước duyệt kịch bản. Chỉ bắt đầu tạo giọng, dựng hình hoặc render sau khi người dùng duyệt phiên bản hiện tại. [Quy trình và lệnh duyệt](visual-direction.md#quy-trình-duyệt-trước-khi-render)
