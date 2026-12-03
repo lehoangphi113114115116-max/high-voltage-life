@@ -13,10 +13,12 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 
 ## Dựng bộ duyệt
 
-- Dùng [HVL Production Master V4.1](production-master-v4.1.json) cho nhịp giọng, giữ kết quả, máy quay có chủ đích và bố cục 3D dọc toàn khung. Chọn một hành động chính và để thiết bị tiếp diễn trong lúc giữ góc.
+- Dùng [HVL Production Master V5.0](production-master-v5.json) cho nhịp giọng, giữ kết quả, máy quay có chủ đích và bố cục 3D dọc toàn khung. Chọn một hành động chính và để thiết bị tiếp diễn trong lúc giữ góc.
 
 - Căn hành động, micro-hook và karaoke theo WAV Quốc Tuấn thật từ preset Energetic Science Storyteller V2. Giữ chuyển động qua khoảng nghỉ và tiếp tục cảnh kết phía sau CTA.
 - Xây từng phần trong cùng thế giới 3D. Lắp thiết bị sau câu hỏi và tại lời giới thiệu giải pháp, giữ đủ thời gian quan sát.
-- Đặt SFX chọn lọc tại mốc hình, ưu tiên giọng, duck hiệu ứng trùng lời. Dùng `master-audio.py` để xuất WAV stereo 48 kHz, PCM24 từ giọng và lớp hiệu ứng. Mục tiêu −14 đến −16 LUFS, peak tối đa −1 dBTP. Áp dụng [Facebook Ready HQ](facebook-ready-hq.json) khi duyệt render.
+- Đặt SFX chọn lọc tại mốc hình, ưu tiên giọng, duck hiệu ứng trùng lời. Dùng `master-audio.py` để xuất WAV stereo 48 kHz, PCM24 từ giọng và lớp hiệu ứng. Mục tiêu −14 LUFS, true peak tối đa −1 dBTP. Ghi preset giao file vào dữ liệu băm của bộ duyệt. Áp dụng [Facebook Ready HQ](facebook-ready-hq-v5.json) khi duyệt render.
 - Dùng component minh họa sẵn có trước. Khi bộ dựng mẫu chưa có cảnh 3D theo kịch bản đã duyệt, xây hoặc nối composition Three.js phù hợp trước khi duyệt hình. Dùng `splitClosing` trong [closing.mjs](closing.mjs) để lấy mốc CTA và [ClosingCta](../../src/compositions/ClosingCta.tsx) để hiện tên kênh, biểu tượng bình luận và Follow trên cảnh đang chạy. Với composition có bố cục riêng, đặt lớp này vào vùng an toàn tương ứng.
+- Theo **Stylized Realistic 3D Engineering**, tra ảnh trước khi dựng thiết bị. Ưu tiên lathe, extrude, tube và hình học bo cạnh cho chi tiết cần chúng. Dùng thư viện `src/illustration/engineering-look.tsx` cho PBR và ánh sáng. Rà tỷ lệ, mối nối, giao cắt, bóng và độ rõ trên màn hình dọc trong các khung duyệt. Tái sử dụng hình học và texture cố định, điều chỉnh chi phí bóng đổ theo kết quả đo trước khi duyệt hình.
+
 - Kiểm tra bản duyệt có khung thể hiện cảnh 3D thật và CTA sau khi cả hai biểu tượng đã xuất hiện. Khi người dùng duyệt đủ hình, giọng, timeline và yêu cầu render, dùng [HVL Direct Render Protocol](../../AGENTS.md#hvl-direct-render-protocol).

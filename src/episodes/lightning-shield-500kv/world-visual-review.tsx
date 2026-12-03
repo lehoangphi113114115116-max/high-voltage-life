@@ -172,14 +172,14 @@ export function Stations({opening,t}:{opening:number;t:number}){
 }
 export function LineWorld({t,shield,shieldX,heat,bolt,bypass,flash,ac,pulse,footing,improved,angle,arrester,clamp,emphasis,assembly}:{
   t:number;shield:number;shieldX:number;heat:number;bolt:number;bypass:boolean;flash:number;ac:number;
-  assembly?:{supports:number[];strings:boolean;phases:boolean;paint?:number|null;clouds?:boolean;};
+  assembly?:{supports:number[];strings:boolean;phases:boolean;paint?:number|null;clouds?:boolean;landscape?:boolean;};
   pulse:number;footing:boolean;improved:boolean;angle:boolean;arrester:boolean;clamp:boolean;emphasis:'neutral'|'shield'|'phase';
 }){
   const supports=assembly?.supports??spans;
   const showPhases=assembly?.phases??true;
   const groundLightning:Point=[shieldX,strike[1],0];
   return <>
-    {footing?<Footing improved={improved} p={pulse}/>:<BaseLandscape/>}
+    {footing?<Footing improved={improved} p={pulse}/>:(assembly?.landscape??true)&&<BaseLandscape/>}
     {supports.map(z=><Tower key={z} z={z} heat={z===0?heat:0} shield={shield} shieldX={shieldX} emphasis={emphasis} strings={assembly?.strings}/>)}
     {supports.slice(0,-1).map(z=><group key={z}>
       {showPhases&&phases.flatMap(x=>[-1,1].flatMap(dx=>[-1,1].map(dy=><Wire key={x+':'+dx+':'+dy}

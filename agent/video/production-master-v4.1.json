@@ -77,7 +77,16 @@
     "camera": "one-motivated-move-eased-into-a-hold",
     "framing": "full-bleed-by-default",
     "preview": "representative-keyframes-before-one-final-render",
-    "progressiveSceneBuilding": true
+    "progressiveSceneBuilding": true,
+    "engineeringLook": {
+      "name": "Stylized Realistic 3D Engineering",
+      "geometry": "reference-led-curved-beveled-with-mechanical-fittings",
+      "materials": "PBR-with-surface-texture-and-material-specific-roughness",
+      "lighting": "soft-shadow-and-environment-fill",
+      "environment": "sculpted-terrain-local-vegetation-and-architecture",
+      "library": "src/illustration/engineering-look.tsx",
+      "review": "representative-reference-and-geometry-check-before-render"
+    }
   },
   "basedOn": "agent/video/cinematic-engineering-v3.json",
   "storytelling": "agent/video/story-policy.json",

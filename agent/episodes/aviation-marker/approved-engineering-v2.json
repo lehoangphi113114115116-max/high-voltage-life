@@ -1,0 +1,86 @@
+{
+  "title": "Những quả bóng màu cam trên đường dây cao áp dùng để làm gì? · Bản nâng cấp 3D",
+  "approvedOn": "2026-12-03",
+  "composition": "HVL-AVIATION-MARKER",
+  "visualRevision": "4572f83034a2f94d85983c0501125cc3dcc081b0bff4656fbbbd8164c60d2fef",
+  "keyframes": {
+    "hook": 78,
+    "line": 307,
+    "helicopter": 498,
+    "pilot": 580,
+    "assembly": 960,
+    "cutaway": 2194,
+    "beacon": 2550,
+    "closing": 2887
+  },
+  "inputs": {
+    "src/episodes/aviation-marker/episode.tsx": "6dfbe624a54d2b7b5f52a21ea381ed5ad1bd39647d16fcae9e931c167de51755",
+    "src/episodes/aviation-marker/objects.tsx": "657bd453bee22d1d8e3079550a4937b0741a2057f3bfc56457d61cf1258b88e4",
+    "src/episodes/aviation-marker/timing.json": "94ccb4ccf24d72cd8275e8f7243ced74d2f51b9c463df383416736867f3b0d6c",
+    "src/episodes/aviation-marker/valley.tsx": "1dfc253434c7220b4f521e038bb46967c715c76860882b03f86258af86a3a692",
+    "src/illustration/engineering-look.tsx": "82bbaab3cbec50cc52a826e6a23198f057e424565c1e9b19186cc3d54443acc7",
+    "src/episodes/lightning-shield-500kv/world-visual-review.tsx": "965fd4b3034d7d8c2b683c82ace468cc7619abe5674b7f5c4613bd7eddc076a0",
+    "src/episodes/corona-ring-500kv/model.tsx": "514325dd843af80fde33001171f09d83c5122b24973ea3de37fa2ab979848ad7",
+    "src/episodes/breaker-500kv/model.tsx": "da9574d1bc0d9d4e7a09234bcdb99eed4a3b643a9a27a691a5e85e463791f9dc",
+    "src/compositions/ClosingCta.tsx": "862b98604cbac5628593c5832b1832428ee52409a786b8b259e0ed0fda289647",
+    "src/illustration/motion.ts": "4f6af01565d6dc83912f891c98cecbce26e7e4d059d5eb97f1ee6e10d25ab500",
+    "src/illustration/transformer-housing.ts": "67a8ca2896e8840ad65952c257dabe907a8ea23000b44d7d6af50c29225c4690",
+    "agent/episodes/aviation-marker/ban-duyet.md": "dcf42ab0ac3861226efe5ee0b3043b93819eb4e46563b157fd0f57be5a9d7bfd",
+    "agent/episodes/aviation-marker/research.md": "41d0dbb024537c30d5a70aafa8289d1ad2044c747595c1491ba65db253b1e1c3",
+    "agent/episodes/aviation-marker/visual-reference.md": "c00ca4b2482d9be9381d7650fba5dd01e9da3ce450cb58d21969a3eedfc785f6",
+    "agent/video/production-master-v4.1.json": "4c8d80bb2e519ff77da34acfec83da97c9c7420694cfd487dccfc79052ad4f7e",
+    "agent/video/facebook-ready-hq.json": "3c42fa020331585d6a4adbe97b1df205b88db9b9d0ecf44c253e01f476958d30",
+    "public/generated/aviation-marker/facebook-master.wav": "327133c65302386666018f6d84dbc35e074cd2419d2776a02dbe7bfd2c37254e"
+  },
+  "sources": {
+    "composition": "src/episodes/aviation-marker/episode.tsx",
+    "timeline": "src/episodes/aviation-marker/timing.json",
+    "model": "src/episodes/aviation-marker/objects.tsx",
+    "environment": "src/episodes/aviation-marker/valley.tsx",
+    "lighting": "src/illustration/engineering-look.tsx",
+    "soundDesign": "agent/episodes/aviation-marker/sound-design.py",
+    "exportPreset": "agent/video/facebook-ready-hq.json"
+  },
+  "voice": {
+    "engine": "vieneu-v3-turbo",
+    "modelRepository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "voice": "Quốc Tuấn",
+    "speed": 0.99225,
+    "sampleRate": 48000
+  },
+  "voiceProfile": "energetic-science-storyteller-v2",
+  "export": {
+    "file": "out/hvl-aviation-marker-engineering-v2.mp4",
+    "sha256": "a305cec67b3edc64ca58bd55a29b693d91f389d1d8422c40d820b3bb0dd04a21",
+    "size": 38512508,
+    "durationSeconds": 97.3,
+    "video": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 1080,
+      "height": 1920,
+      "avg_frame_rate": "30/1",
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "nb_frames": "2919"
+    },
+    "audio": {
+      "codec_name": "aac",
+      "profile": "LC",
+      "sample_rate": "48000",
+      "channels": 2,
+      "bit_rate": "236940"
+    },
+    "loudnessLufs": -14.52,
+    "truePeakDbtp": -2.99,
+    "encoder": {
+      "crf": 17,
+      "aacTargetBitrate": "320k",
+      "fastStart": true,
+      "x264Preset": "fast",
+      "imageFormat": "png",
+      "webgl": "swangle",
+      "concurrency": 2
+    }
+  }
+}

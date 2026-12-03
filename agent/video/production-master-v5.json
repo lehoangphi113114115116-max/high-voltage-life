@@ -1,0 +1,110 @@
+{
+  "id": "hvl-production-v5.0",
+  "name": "HVL Production Master V5.0",
+  "voice": {
+    "preset": "energetic-science-storyteller-v2",
+    "speed": 1.0418625,
+    "maxDirectedPauseMs": 900,
+    "pacing": {
+      "phraseMs": [
+        150,
+        300
+      ],
+      "sentenceMs": [
+        350,
+        600
+      ],
+      "resultMs": [
+        500,
+        800
+      ],
+      "transitionMs": [
+        400,
+        700
+      ],
+      "anticipationMs": [
+        400,
+        700
+      ],
+      "reflectionMs": [
+        400,
+        700
+      ],
+      "discoveryMs": [
+        500,
+        900
+      ],
+      "beforeSurpriseMs": 410,
+      "beforeHookQuestionMs": 400,
+      "afterHookQuestionMs": 480
+    },
+    "selectedVoice": "Quốc Tuấn",
+    "modelManifest": "cloud/tts-models.json",
+    "dependencies": "cloud/tts-requirements.lock",
+    "expressiveProfile": "voice/config/energetic-science-storyteller-v2.json",
+    "effectiveReference": "agent/episodes/aviation-marker/approved-engineering-v2.json",
+    "baselineSpeed": 0.945,
+    "speedMultiplier": 1.1025
+  },
+  "editing": {
+    "sequence": [
+      "problem",
+      "situation",
+      "cause",
+      "solution",
+      "observe-result",
+      "next-problem"
+    ],
+    "timing": "audio-led-with-observation-holds",
+    "focalActionsPerBeat": 1,
+    "allowLongerRunTime": true
+  },
+  "visual": {
+    "composition": "full-frame-vertical-3d",
+    "viewport": {
+      "width": 1080,
+      "height": 1920
+    },
+    "usableSubjectCoveragePercent": [
+      75,
+      90
+    ],
+    "depth": [
+      "foreground",
+      "midground",
+      "background"
+    ],
+    "camera": "one-motivated-move-eased-into-a-hold",
+    "framing": "full-bleed-by-default",
+    "preview": "representative-keyframes-before-one-final-render",
+    "progressiveSceneBuilding": true,
+    "engineeringLook": {
+      "name": "Stylized Realistic 3D Engineering",
+      "geometry": "reference-led-curved-beveled-with-mechanical-fittings",
+      "materials": "PBR-with-surface-texture-and-material-specific-roughness",
+      "lighting": "soft-shadow-and-environment-fill",
+      "environment": "sculpted-terrain-local-vegetation-and-architecture",
+      "library": "src/illustration/engineering-look.tsx",
+      "review": "representative-reference-and-geometry-check-before-render",
+      "performance": "reuse-static-meshes-textures-and-environment-maps; profile-shadows-without-reducing-approved-fidelity"
+    }
+  },
+  "basedOn": "agent/video/cinematic-engineering-v3.json",
+  "storytelling": "agent/video/story-policy.json",
+  "reference": {
+    "approvedOn": "2026-12-03",
+    "title": "Những quả bóng màu cam trên đường dây cao áp dùng để làm gì? · Bản nâng cấp 3D",
+    "compositionId": "HVL-AVIATION-MARKER",
+    "lock": "agent/episodes/aviation-marker/approved-engineering-v2.json",
+    "composition": "src/episodes/aviation-marker/episode.tsx",
+    "timeline": "src/episodes/aviation-marker/timing.json",
+    "model": "src/episodes/aviation-marker/objects.tsx",
+    "environment": "src/episodes/aviation-marker/valley.tsx",
+    "lighting": "src/illustration/engineering-look.tsx",
+    "soundDesign": "agent/episodes/aviation-marker/sound-design.py",
+    "exportPreset": "agent/video/facebook-ready-hq.json",
+    "renderScript": "agent/video/render-facebook.mjs",
+    "assetRegistry": "agent/optimizer/asset-registry.json"
+  },
+  "delivery": "agent/video/facebook-ready-hq-v5.json"
+}

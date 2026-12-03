@@ -1,0 +1,48 @@
+{
+  "name": "HVL Facebook Ready HQ · V5.0",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "profile": "High",
+    "crf": 17,
+    "pixelFormat": "yuv420p",
+    "colorSpace": "bt709",
+    "fastStart": true
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "pcmCodec": "pcm_s24le",
+    "aacBitrate": "320k",
+    "targetLufs": -14,
+    "masterTruePeak": -1.5,
+    "maxTruePeak": -1,
+    "loudnessRange": 11,
+    "loudnessWindow": [
+      -15,
+      -13
+    ]
+  },
+  "soundDesign": {
+    "name": "Selective Cinematic Sound Design",
+    "sfxBelowVoiceDb": [
+      12,
+      18
+    ],
+    "musicBelowVoiceDb": [
+      18,
+      24
+    ],
+    "ducking": true,
+    "master": "agent/video/master-audio.py"
+  },
+  "render": "agent/video/render-facebook.mjs",
+  "renderer": {
+    "gl": "swangle",
+    "concurrency": 2,
+    "x264Preset": "fast",
+    "imageFormat": "png"
+  }
+}

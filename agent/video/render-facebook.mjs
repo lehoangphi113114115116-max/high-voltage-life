@@ -5,7 +5,7 @@ import {mkdir,mkdtemp,readFile,rm,rename,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {openBrowser,renderMedia,selectComposition} from '@remotion/renderer';
-import preset from './facebook-ready-hq.json' with {type:'json'};
+import currentMaster from './production-master-v5.json' with {type:'json'};
 
 const root=resolve(import.meta.dirname,'../..');
 const [slug,approval]=process.argv.slice(2);
@@ -18,11 +18,18 @@ for(const input of review.input)hash.update(await readFile(join(root,input)));
 assert.equal(review.revision,hash.digest('hex'));
 assert.equal(approval,`--approved-review=${review.revision}`);
 assert.ok(review.input.includes(`public/${timing.audioAsset}`));
+const legacyDelivery='agent/video/facebook-ready-hq.json';
+const isLegacy=review.input.includes('agent/video/production-master-v4.1.json') &&
+  !review.input.includes('agent/video/production-master-v5.json');
+const delivery=isLegacy?legacyDelivery:currentMaster.delivery;
+assert.ok(review.input.includes(delivery),'Bản duyệt phải chứa preset xuất bản.');
+const preset=JSON.parse(await readFile(join(root,delivery),'utf8'));
 const {video:v,audio:a}=preset;
+const renderer=preset.renderer??{gl:'swangle',concurrency:2,x264Preset:'fast',imageFormat:'png'};
 const exec=(cmd,args)=>execFileSync(cmd,args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
 const work=await mkdtemp(join(run,'final-hq-'));
 const browserExecutable=process.env.HVL_CHROMIUM_EXECUTABLE||join(root,'scripts/chromium-3d.sh');
-const chromiumOptions={gl:'swangle'};
+const chromiumOptions={gl:renderer.gl};
 let browser;
 try {
   const serveUrl=await bundle({entryPoint:join(source,'episode.tsx'),outDir:join(work,'bundle'),enableCaching:true,symlinkPublicDir:true});
@@ -34,8 +41,8 @@ try {
   const picture=join(work,'picture.mp4'), staged=join(work,'complete.mp4');
   let mark=0;
   await renderMedia({...common,composition,outputLocation:picture,codec:v.codec,crf:v.crf,
-    pixelFormat:v.pixelFormat,colorSpace:v.colorSpace,x264Preset:'fast',muted:true,
-    imageFormat:'png',concurrency:2,onProgress:({renderedFrames})=>{
+    pixelFormat:v.pixelFormat,colorSpace:v.colorSpace,x264Preset:renderer.x264Preset,muted:true,
+    imageFormat:renderer.imageFormat,concurrency:renderer.concurrency,onProgress:({renderedFrames})=>{
       if(renderedFrames>=mark+150||(renderedFrames===composition.durationInFrames&&mark!==renderedFrames)){
         mark=renderedFrames;console.log(`${mark}/${composition.durationInFrames}`);
       }
@@ -54,7 +61,8 @@ try {
   assert.equal(Number(pa.sample_rate),a.sampleRate);assert.equal(pa.channels,a.channels);
   const loudness=exec('bash',['-c','ffmpeg -nostdin -hide_banner -i "$1" -af loudnorm=print_format=json -f null - 2>&1','ffmpeg',staged]);
   const values=JSON.parse(loudness.match(/\{\s*"input_i"[\s\S]*?\}/u)[0]);
-  assert.ok(Number(values.input_i)>=-16&&Number(values.input_i)<=-14&&Number(values.input_tp)<=a.maxTruePeak,
+  const [minimum,maximum]=a.loudnessWindow??[-16,-14];
+  assert.ok(Number(values.input_i)>=minimum&&Number(values.input_i)<=maximum&&Number(values.input_tp)<=a.maxTruePeak,
     JSON.stringify(values));
   await mkdir(join(root,'out'),{recursive:true});
   const output=join(root,'out',`hvl-${slug}.mp4`);

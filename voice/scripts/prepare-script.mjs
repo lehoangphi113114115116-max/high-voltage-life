@@ -4,6 +4,7 @@ import {dirname, resolve} from "node:path";
 import {directNarration} from './voice-director.mjs';
 import masterV40 from '../../agent/video/production-master-v4.json' with {type: 'json'};
 import masterV41 from '../../agent/video/production-master-v4.1.json' with {type: 'json'};
+import masterV50 from '../../agent/video/production-master-v5.json' with {type: 'json'};
 
 const [, , inputArg, outputArg, ...options] = process.argv;
 if (!inputArg || !outputArg) {
@@ -11,7 +12,10 @@ if (!inputArg || !outputArg) {
   process.exit(1);
 }
 
-const master = options.includes('--production-master=v4.0') ? masterV40 : masterV41;
+const releases = {'v4.0': masterV40, 'v4.1': masterV41, 'v5.0': masterV50};
+const version = options.find(option => option.startsWith('--production-master='))?.split('=')[1] ?? 'v5.0';
+const master = Object.hasOwn(releases, version) ? releases[version] : undefined;
+if (!master) throw new Error(`Production Master không hợp lệ: ${version}`);
 const root = process.cwd();
 const dictionary = JSON.parse(
   await readFile(resolve(root, "voice/config/pronunciation.vi.json"), "utf8"),

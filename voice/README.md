@@ -36,7 +36,7 @@ Kết quả dùng mili giây, độc lập nhà cung cấp, phù hợp để đ�
 
 ## TTS cục bộ không clone
 
-VieNeu-TTS v3 Turbo chạy ONNX trên CPU với Quốc Tuấn mặc định. Khâu chuẩn bị lời đọc mới nạp [HVL Production Master V4.1](../agent/video/production-master-v4.1.json) với nhịp cơ sở `0.99225×` (mức gốc 0.945× nhân 1.05 một lần) và ngân sách nghỉ theo ngữ nghĩa. Tổng hợp và xử lý diễn giọng chạy cục bộ. Chỉ thêm `--production-master=v4.0` khi chủ động tái tạo manifest cũ.
+VieNeu-TTS v3 Turbo chạy ONNX trên CPU với Quốc Tuấn mặc định. Khâu chuẩn bị lời đọc mới nạp [HVL Production Master V5.0](../agent/video/production-master-v5.json) với nhịp cơ sở `1.0418625×` (mức gốc 0,945× nhân 1,1025, giữ cố định) và ngân sách nghỉ theo ngữ nghĩa. Tổng hợp và xử lý diễn giọng chạy cục bộ. Khi chủ động tái tạo manifest cũ, chỉ định `--production-master=v4.0` hoặc `--production-master=v4.1` theo phiên bản đã duyệt.
 
 ```bash
 npm run voice:setup-local

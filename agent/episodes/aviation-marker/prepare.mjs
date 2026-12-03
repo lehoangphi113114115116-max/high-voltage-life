@@ -26,6 +26,6 @@ const directions=scenes.flatMap((lines,scene)=>lines.map((line)=>{
 await save('direction.json',directions);
 const output=join(run,'voice.manifest.json');
 execFileSync(process.execPath,['voice/scripts/prepare-script.mjs',join(run,'voice.txt'),output,
-  '--hook-beats='+scenes[0].length,'--direction-map='+join(run,'direction.json')],{cwd:root,stdio:'inherit'});
+  '--production-master=v4.1','--hook-beats='+scenes[0].length,'--direction-map='+join(run,'direction.json')],{cwd:root,stdio:'inherit'});
 const manifest=JSON.parse(await readFile(output,'utf8'));
 assert.equal(manifest.narration.synthesisSpeed,.99225);

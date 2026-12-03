@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-PRESET = Path(__file__).with_name("facebook-ready-hq.json")
+PRESET = Path(__file__).with_name("facebook-ready-hq-v5.json")
 
 def ffmpeg(*args):
     return subprocess.run(
@@ -21,8 +21,9 @@ def main():
     parser.add_argument("voice", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--effects", type=Path)
+    parser.add_argument("--preset", type=Path, default=PRESET)
     args = parser.parse_args()
-    cfg = json.loads(PRESET.read_text())["audio"]
+    cfg = json.loads(args.preset.read_text())["audio"]
     norm = f"loudnorm=I={cfg['targetLufs']}:TP={cfg['masterTruePeak']}:LRA={cfg['loudnessRange']}"
     inputs = ["-i", args.voice]
     if args.effects:
@@ -45,7 +46,9 @@ def main():
     ffmpeg(*inputs, "-filter_complex", graph + norm + ":" + measured + ":linear=true",
            "-ar", cfg["sampleRate"], "-ac", cfg["channels"], "-c:a", cfg["pcmCodec"], args.output)
     result = meters(ffmpeg("-i", args.output, "-af", norm + ":print_format=json", "-f", "null", "-").stderr)
-    assert -16 <= float(result["input_i"]) <= -14 and float(result["input_tp"]) <= cfg["maxTruePeak"], result
+    minimum, maximum = cfg.get("loudnessWindow", (-16, -14))
+    if not minimum <= float(result["input_i"]) <= maximum or float(result["input_tp"]) > cfg["maxTruePeak"]:
+        raise ValueError(f"Audio failed loudness or true-peak validation: {result}")
     print(json.dumps(result))
 
 if __name__ == "__main__":
