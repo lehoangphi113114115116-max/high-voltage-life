@@ -8,6 +8,7 @@ import {FormulaLayer} from '../formula/FormulaLayer';
 import {FootageLayer, type FootagePlan} from '../footage/FootageLayer';
 import {ScientificShots, type ScientificScene} from './ScientificShots';
 import {ClosingCta, type ClosingCtaTiming} from './ClosingCta';
+import {DynamicOpeningSequence, type OpeningBeat} from '../illustration/dynamic-opening';
 import {TechnicalAnnotations, type TechnicalAnnotationCue} from '../illustration/technical-annotations';
 
 type KaraokeWord = {text: string; startMs: number; endMs: number};
@@ -21,7 +22,9 @@ type ExplainerProject = {
   width: number;
   height: number;
   scenes: (MotionScene & {visualDirection?: ScientificScene['visualDirection']})[];
-  karaoke: KaraokeWord[];
+  karaoke?: KaraokeWord[];
+  captionMode?: 'none';
+  opening?: OpeningBeat<string>[];
   cta?: ClosingCtaTiming;
   footage?: FootagePlan;
   formulas?: Parameters<typeof FormulaLayer>[0]['formulas'];
@@ -30,7 +33,7 @@ type ExplainerProject = {
 
 const videoData = currentVideo as unknown as ExplainerProject;
 
-export const Karaoke = ({untilMs = Infinity, words: inputWords = videoData.karaoke}: {untilMs?: number; words?: KaraokeWord[]}) => {
+export const Karaoke = ({untilMs = Infinity, words: inputWords = videoData.karaoke ?? []}: {untilMs?: number; words?: KaraokeWord[]}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const now = (frame / fps) * 1000;
@@ -112,7 +115,11 @@ export const AutonomousExplainer = ({motionPreview = false, project = videoData}
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 30%, #173a58 0%, ${colors.navy} 54%, #050d18 100%)`, color: colors.white, overflow: 'hidden'}}>
       <Audio src={staticFile(project.audioPath)} />
       {(!plannedScenes.length || motionPreview) && <DepthGrid />}
-      {motionPreview ? <StoryMotion scenes={project.scenes.filter(scene => scene.startFrame < durationInFrames)} /> : plannedScenes.length ? <ScientificShots scenes={plannedScenes}/> : isBird ? <div style={{position: 'absolute', inset: 0, transform: `translateX(${pan}px)`}}>
+      {motionPreview ? <StoryMotion scenes={project.scenes.filter(scene => scene.startFrame < durationInFrames)} /> : plannedScenes.length ? project.opening?.length
+        ? <><DynamicOpeningSequence beats={project.opening} endFrame={10*project.fps}>{stage=>
+          <ScientificShots scenes={plannedScenes} opening={stage}/>
+        }</DynamicOpeningSequence>{frame>=10*project.fps&&<ScientificShots scenes={plannedScenes}/>}</>
+        : <ScientificShots scenes={plannedScenes}/> : isBird ? <div style={{position: 'absolute', inset: 0, transform: `translateX(${pan}px)`}}>
         <svg width="1080" height="1540" viewBox="0 0 1080 1540" style={{position: 'absolute', top: 190}}>
           <TransmissionPole x={105} scale={0.86} opacity={0.68} />
           <TransmissionPole x={975} scale={0.86} opacity={0.68} />
@@ -134,7 +141,7 @@ export const AutonomousExplainer = ({motionPreview = false, project = videoData}
       {isBird && !motionPreview && !plannedScenes.length ? <div style={{position: 'absolute', top: 950, left: 72, opacity: diagram ? 1 : 0, color: danger ? colors.arcOrange : colors.green, fontFamily: technicalFont, fontSize: 27, fontWeight: 900, letterSpacing: 2}}>
         {danger ? 'NGUY HIỂM: CHẠM HAI ĐIỆN THẾ KHÁC NHAU' : 'HAI CHÂN GẦN NHƯ CÙNG ĐIỆN THẾ'}
       </div> : null}
-      <Karaoke words={project.karaoke} />
+      {project.captionMode!=='none'&&project.karaoke?.length ? <Karaoke words={project.karaoke} />:null}
       {project.cta && frame >= project.cta.startFrame ? <ClosingCta timing={project.cta}/> : <Watermark />}
       {!motionPreview && <>
         <FootageLayer plan={project.footage}/>

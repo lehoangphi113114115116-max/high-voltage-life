@@ -91,6 +91,17 @@
     }
   },
   "technicalAnnotations": "agent/video/technical-annotations.json",
+  "smartVisualAnnotations": {
+    "preset": "agent/video/technical-annotations.json",
+    "defaultCaptionMode": "none",
+    "wordTimestamps": "internal-sync-only",
+    "keepLegacyCaptions": true
+  },
+  "dynamicOpeningSequence": {
+    "preset": "agent/video/technical-annotations.json",
+    "seconds": 10,
+    "hierarchy": ["model-and-action", "phenomenon", "key-figures", "device-label", "micro-icon"]
+  },
   "referenceDrivenEngineering": {
     "name": "HVL Reference-Driven Progressive Engineering Style",
     "approvedReference": "agent/episodes/home-power/approved-reference-v2.json",
@@ -150,7 +161,7 @@
     "requireVerifiedReuseRights": true,
     "animateStillImages": true,
     "muteReferenceAudio": true,
-    "placement": "time-to-narration-and-keep-model-karaoke-and-CTA-visible",
+    "placement": "time-to-narration-and-keep-model-annotations-and-CTA-visible",
     "keepPrimaryMotion": true
   },
   "continuousVisualMotion": {

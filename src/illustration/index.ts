@@ -3,7 +3,8 @@ export {motionProgress, loopPhase, bob, smoothStep} from './motion';
 export {engineeringRoute, engineeringCameraMove, residentialWireColors, type EngineeringView} from './engineering-layout';
 export {projectAnnotationAnchor, type AnnotationRect, type ObjectAnnotationAnchor} from './annotation-layout';
 export {TechnicalAnnotations, DeviceLabel, TechnicalCallout, ActionLabel, KeywordEmphasis, MeasurementLabel,
-  WarningIndicator, StatusIndicator, AnimatedLeaderLine, ObjectTrackingLabel, type TechnicalAnnotationCue} from './technical-annotations';
+  WarningIndicator, StatusIndicator, AnimatedLeaderLine, ObjectTrackingLabel, SmartKeyword, QuestionSticker, TrackingSticker, AnimatedMicroIcon, NumberCounter, type TechnicalAnnotationCue} from './technical-annotations';
+export {DynamicOpeningSequence, openingBeatAt, type OpeningBeat} from './dynamic-opening';
 export {MaterialSurface} from './material';
 export {ContactCutaway} from './contact-cutaway';
 export {IllustrationScene, ParallaxLayer, SceneReveal} from './scene';

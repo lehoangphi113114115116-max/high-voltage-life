@@ -139,7 +139,7 @@ export const buildStoryboard = (words, fps = 30, visualDefaults = null, context 
         lighting: visualDefaults.lighting,
         objectAnimationRequired: visualDefaults.motion.objectAnimationRequired,
         cameraPacing: visualDefaults.motion.cameraPacing,
-        onScreenText: ['karaoke', 'essential-technical-labels'],
+        onScreenText: ['essential-keywords','question-stickers','essential-technical-labels'],
         representation: renderer === 'breaker-contact-3d' ? 'schematic-3D' : renderer === 'svg' ? 'animated-2D' : 'depth-illustration',
         formulaPolicy: mode === 'principle' || mode === 'wire-detail' ? 'only-if-needed-for-this-sentence' : 'omit',
         footage: {status: 'optional-only-if-topic-requires', policy: visualDefaults.footage.selection, assets: [], requireVerifiedRights: true, fallback: 'original-animation'},

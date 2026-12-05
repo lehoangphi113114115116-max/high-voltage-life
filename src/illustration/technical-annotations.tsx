@@ -4,6 +4,7 @@ import {TechnicalLabel} from '../components/technical';
 import {colors} from '../theme';
 import {layoutAnnotations, type AnnotationRect, type AnnotationSide, type ScreenPoint} from './annotation-layout';
 import {smoothStep} from './motion';
+import policy from '../../agent/video/technical-annotations.json';
 
 const tones = {
   technical: colors.technicalBlue, warning: colors.arcOrange, fault: colors.red,
@@ -11,6 +12,10 @@ const tones = {
 };
 
 const iconPaths = {
+  question: 'M8.2 8a4 4 0 1 1 6.5 3.1c-1.6 1.3-2.7 2.1-2.7 4.1 M12 19h.01',
+  sun: 'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10z M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  battery: 'M2 7h18v10H2z M22 10v4M11 8.5l-2 4h4l-2 3',
+  wave: 'M2 12q3-10 5 0t5 0 5 0 5 0',
   lightning: 'M13 2 5 13h6l-1 9 9-12h-6z',
   warning: 'M12 3 2 21h20z M12 9v5 m0 3h.01',
   cross: 'M5 5l14 14 M19 5 5 19',
@@ -20,7 +25,7 @@ const iconPaths = {
   bulb: 'M8 17c0-3-3-3-3-7a7 7 0 1 1 14 0c0 4-3 4-3 7z M9 21h6',
 };
 
-type Kind = 'device' | 'technical' | 'action' | 'keyword' | 'measurement' | 'warning' | 'status' | 'tracking';
+type Kind = 'device' | 'technical' | 'action' | 'keyword' | 'question' | 'measurement' | 'warning' | 'status' | 'tracking';
 
 type Cue = {
   id: string;
@@ -52,13 +57,11 @@ type BadgeProps = {
 export function TechnicalCallout({children, color, icon, scale, emphasis = false}: BadgeProps) {
   return <TechnicalLabel color={color} style={{
     boxSizing: 'border-box', width: '100%', height: '100%', minWidth: 0,
-    padding: `0 ${12 * scale}px`, gap: 7 * scale, fontSize: (emphasis ? 30 : 26) * scale,
+    padding: `0 ${12 * scale}px`, gap: 7 * scale, fontFamily: policy.typography.font, fontSize: (emphasis ? policy.typography.emphasisPx : policy.typography.labelPx) * scale,
     fontWeight: 800, letterSpacing: 0, borderRadius: 8 * scale, borderWidth: scale,
     backgroundColor: '#0a1626ee', opacity: 1, scale: 1,
   }}>
-    {icon && <svg width={20 * scale} height={20 * scale} viewBox="0 0 24 24" aria-hidden="true" style={{flexShrink: 0}}>
-      <path d={iconPaths[icon]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>}
+    {icon && <AnimatedMicroIcon icon={icon} size={20 * scale}/>}
     <span style={{whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{children}</span>
   </TechnicalLabel>;
 }
@@ -67,12 +70,29 @@ export const DeviceLabel = (props: BadgeProps) => <TechnicalCallout {...props}/>
 export const ActionLabel = (props: BadgeProps) => <TechnicalCallout {...props}/>;
 export const ObjectTrackingLabel = (props: BadgeProps) => <TechnicalCallout {...props}/>;
 export const KeywordEmphasis = (props: BadgeProps) => <TechnicalCallout {...props} emphasis/>;
+export const SmartKeyword = KeywordEmphasis;
+export const QuestionSticker = (props: BadgeProps) => <TechnicalCallout {...props} emphasis icon={props.icon ?? 'question'}/>;
+export const TrackingSticker = ObjectTrackingLabel;
+export function AnimatedMicroIcon({icon,size=22,progress=1}: {
+  icon:keyof typeof iconPaths; size?:number; progress?:number;
+}) {
+  const p=Math.max(0,Math.min(1,progress));
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"
+    style={{display:'block',flexShrink:0,opacity:.45+.55*p,transform:`scale(${.84+.16*p})`}}>
+    <path d={iconPaths[icon]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>;
+}
+export const NumberCounter=({value,unit='',decimals=0}: {value:number;unit?:string;decimals?:number})=>{
+  const digits=Math.min(3,Math.max(0,decimals));
+  const label=new Intl.NumberFormat('vi-VN',{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
+  return <span style={{fontVariantNumeric:'tabular-nums'}}>{label}{unit&&` ${unit}`}</span>;
+};
 export const WarningIndicator = (props: BadgeProps) => <TechnicalCallout {...props} icon={props.icon ?? 'warning'}/>;
 export const StatusIndicator = (props: BadgeProps) => <TechnicalCallout {...props} icon={props.icon ?? 'check'}/>;
 export const MeasurementLabel = (props: BadgeProps) => <TechnicalCallout {...props}/>;
 
 const badges = {
-  device: DeviceLabel, technical: TechnicalCallout, action: ActionLabel, keyword: KeywordEmphasis,
+  device: DeviceLabel, technical: TechnicalCallout, action: ActionLabel, keyword: SmartKeyword, question: QuestionSticker,
   measurement: MeasurementLabel, warning: WarningIndicator, status: StatusIndicator, tracking: ObjectTrackingLabel,
 };
 
@@ -113,27 +133,28 @@ export function TechnicalAnnotations({cues, resolveAnchor, reserved = []}: {
     if (frame < start || frame >= cue.endFrame) return [];
     // A hidden or occluded tracked object must never fall back to a stale static pin.
     const anchor = cue.target ? resolveAnchor?.(cue.target, frame) : cue.anchor;
-    if ((cue.kind !== 'keyword' || cue.target) && !anchor) return [];
+    const focus=cue.kind==='keyword'||cue.kind==='question';
+    if ((!focus || cue.target) && !anchor) return [];
     const text = cue.kind === 'measurement' ? measurementText(cue, frame) : cue.text.trim();
     if (!text) return [];
-    const icon = cue.icon ?? (cue.kind === 'warning' ? 'warning' : cue.kind === 'status' ? 'check' : undefined);
-    const labelWidth = Math.min(430, Math.max(90, 30 + Array.from(text).length * (cue.kind === 'keyword' ? 19 : 17) + (icon ? 27 : 0)));
+    const icon = cue.icon ?? (cue.kind === 'question' ? 'question' : cue.kind === 'warning' ? 'warning' : cue.kind === 'status' ? 'check' : undefined);
+    const labelWidth = Math.min(focus?510:430, Math.max(90, 30 + Array.from(text).length * (focus ? 17 : 15) + (icon ? 27 : 0)));
     return [{
       cue, start, text, icon, subjectBounds: cue.subjectBounds, anchor: anchor ?? {x: width * .45, y: height * .27},
-      width: labelWidth * scale, height: (cue.kind === 'keyword' ? 56 : 48) * scale,
-      side: cue.side ?? (cue.kind === 'keyword' ? 'below' as const : undefined),
-      leader: cue.kind !== 'keyword' || Boolean(anchor),
-      priority: cue.priority ?? (cue.kind === 'keyword' ? 0 : cue.kind === 'warning' ? 3 : 2),
+      width: labelWidth * scale, height: (focus ? 56 : 47) * scale,
+      side: cue.side ?? (focus ? 'below' as const : undefined),
+      leader: !focus || Boolean(cue.target),
+      priority: cue.priority ?? (cue.kind === 'question' ? 4 : cue.kind === 'keyword' ? 0 : cue.kind === 'warning' ? 3 : 2),
     }];
   });
   return <svg width={width} height={height} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
     {layoutAnnotations(active, width, height, reserved).map(({item, rect, lineEnd}) => {
       const {cue, start, anchor, text, icon, leader} = item;
       const duration = cue.endFrame - start;
-      const fade = Math.max(1, Math.min(fps * .16, duration / 3));
+      const fade = Math.max(1, Math.min(fps * policy.typography.enterSeconds, duration / 3));
       const reveal = smoothStep((frame - start + 1) / fade);
       const opacity = reveal * smoothStep((cue.endFrame - frame) / fade);
-      const color = tones[cue.tone ?? (cue.kind === 'warning' ? 'warning' : cue.kind === 'status' ? 'restored' : cue.kind === 'keyword' ? 'neutral' : 'technical')];
+      const color = tones[cue.tone ?? (cue.kind === 'warning' ? 'warning' : cue.kind === 'status' ? 'restored' : cue.kind === 'keyword' || cue.kind === 'question' ? 'neutral' : 'technical')];
       const Badge = badges[cue.kind];
       const popScale = (cue.kind === 'keyword' ? .92 : .98) + (cue.kind === 'keyword' ? .08 : .02) * reveal;
       return <g key={cue.id} opacity={opacity}>

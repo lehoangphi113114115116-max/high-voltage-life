@@ -1,15 +1,16 @@
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
-export function checkVisualMotion(file,{from=0,holdSeconds=2,noiseDb=-48}={}){
+export function checkVisualMotion(file,{from=0,to,holdSeconds=2,noiseDb=-48}={}){
   const duration=Number(execFileSync('ffprobe',[
     '-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0',file
   ],{encoding:'utf8'}).trim());
-  if(!Number.isFinite(duration)||from<0||from>=duration||holdSeconds<=0)throw new Error('Invalid visual motion range.');
+  const until=to??duration;
+  if(!Number.isFinite(duration)||from<0||from>=duration||until<=from||until>duration+.001||holdSeconds<=0)throw new Error('Invalid visual motion range.');
   // Inspect the picture itself, with the top labels and bottom karaoke outside the crop.
   const filter=`crop=iw:trunc(ih*0.55/2)*2:0:trunc(ih*0.21/2)*2,scale=240:-2,format=gray,freezedetect=n=${noiseDb}dB:d=${holdSeconds},metadata=mode=print:file=-`;
   const events=execFileSync('ffmpeg',[
-    '-v','error','-xerror','-nostdin','-ss',String(from),'-i',file,'-map','0:v:0','-an','-vf',filter,'-f','null','-'
+    '-v','error','-xerror','-nostdin','-ss',String(from),'-i',file,'-map','0:v:0','-an','-t',String(until-from),'-vf',filter,'-f','null','-'
   ],{encoding:'utf8',maxBuffer:1024*1024});
   const intervals=[];
   let start;
@@ -21,7 +22,7 @@ export function checkVisualMotion(file,{from=0,holdSeconds=2,noiseDb=-48}={}){
       start=undefined;
     }
   }
-  if(start!==undefined)intervals.push({start,end:duration,seconds:duration-start});
+  if(start!==undefined)intervals.push({start,end:until,seconds:until-start});
   return {duration,from,holdSeconds,noiseDb,intervals};
 }
 

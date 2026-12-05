@@ -1,13 +1,17 @@
 {
-  "name": "Dynamic Technical Annotations & Keyword Emphasis",
+  "name": "Smart Visual Annotations",
   "enabled": true,
   "maxVisible": 3,
+  "karaokeCaptionDefault": false,
+  "dynamicOpening": {"seconds": 10, "minBeatSeconds": 1, "maxBeatSeconds": 2},
+  "typography": {"font": "Arial, Helvetica, sans-serif", "labelPx": 25, "emphasisPx": 31, "maxKeywordWords": 5, "questionHoldSeconds": 1.85, "enterSeconds": 0.16},
   "safeInsets": {"left": 0.06, "right": 0.15, "top": 0.12, "bottom": 0.24},
   "keywordMinimumSeconds": 0.85,
   "keywordHoldSeconds": 1.3,
   "keywordCooldownSeconds": 4,
   "keywords": [
     "bảo vệ tác động", "dòng điện rò", "mắc song song", "mắc nối tiếp",
-    "ngắn mạch", "quá tải", "mất điện", "khôi phục cấp điện"
+    "ngắn mạch", "quá tải", "mất điện", "khôi phục cấp điện",
+    "điện một chiều", "hòa lưới", "đồng bộ", "điện dư", "zero export", "pin lưu trữ"
   ]
 }

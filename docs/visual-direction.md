@@ -1,6 +1,6 @@
 # Mặc định sản xuất HIGH VOLTAGE LIFE
 
-Phong cách chính thức: **HVL Reference-Driven Progressive Engineering Style**. Dùng Remotion + React + Three.js và SVG và thư viện component hiện có. Tách mây, cây, chim, nhà máy, máy biến áp, cột điện và các phần thiết bị thành đối tượng có thể chuyển động độc lập; chỉ bổ sung component còn thiếu khi sản xuất chủ đề cần chúng. Không ghép cả cảnh thành ảnh tĩnh. Bầu trời xanh, cây xanh, màu động vật và vật liệu thiết bị theo thực tế; giữ nhận diện HIGH VOLTAGE LIFE trên logo/nhãn/karaoke.
+Phong cách chính thức: **HVL Reference-Driven Progressive Engineering Style**. Dùng Remotion + React + Three.js và SVG và thư viện component hiện có. Tách mây, cây, chim, nhà máy, máy biến áp, cột điện và các phần thiết bị thành đối tượng có thể chuyển động độc lập; chỉ bổ sung component còn thiếu khi sản xuất chủ đề cần chúng. Không ghép cả cảnh thành ảnh tĩnh. Bầu trời xanh, cây xanh, màu động vật và vật liệu thiết bị theo thực tế; giữ nhận diện HIGH VOLTAGE LIFE trên logo và nhãn.
 
 Chọn hành động theo lời thoại và trạng thái vật lý: chim bay, vỗ cánh, đáp xuống dây; mây trôi; khói bốc và tan ở nguồn khói phù hợp (không mặc định gán khói cho thiết bị điện); thiết bị thay đổi trạng thái có căn cứ; chỉ dấu dòng điện trên tuyến kín có tải theo nguyên lý AC hoặc DC. Tạo chiều sâu qua background/midground/foreground, phối cảnh nhất quán và parallax theo lớp. Camera không thay thế hoạt cảnh đối tượng. Số cảnh và chuyển cảnh theo diễn biến câu chuyện, ít cảnh có trọng tâm, không có con số cố định. Công thức, sơ đồ, nhãn chỉ xuất hiện đúng lúc cần giải thích. Mỗi video mới có ít nhất một cảnh Three.js 3D phù hợp và có căn cứ. Dùng bản [điện trong nhà](../agent/episodes/home-power/approved-reference-v2.json) làm mẫu về tuyến nối, bố trí thiết bị và camera. Dùng footage khi giúp thấy thiết bị hoặc hiện tượng thật.
 
@@ -10,15 +10,15 @@ Phân biệt dây có điện áp, mạch kín có tải, nhánh bị ngắt, d�
 
 Nguồn cấu hình `agent/visual-defaults.json` áp dụng cho mọi video tiếp theo. Mỗi video mới bắt đầu bằng gói kịch bản duyệt. Hình ảnh giải thích theo [chuỗi vấn đề, nguyên nhân, giải pháp và kết quả](engineering-storytelling.md).
 
-Kể chuyện chủ yếu bằng hoạt cảnh đối tượng và minh họa kỹ thuật có chiều sâu. Chọn bố cục/phối cảnh/ánh sáng theo cảnh, giữ chuyển động tự nhiên. Dùng màu trời, cây, động vật và vật liệu thiết bị theo thực tế; logo, nhãn, karaoke và nhận diện giữ bảng màu thương hiệu. Không nhuộm toàn cảnh bằng navy/xanh điện/vàng.
+Kể chuyện chủ yếu bằng hoạt cảnh đối tượng và minh họa kỹ thuật có chiều sâu. Chọn bố cục/phối cảnh/ánh sáng theo cảnh, giữ chuyển động tự nhiên. Dùng màu trời, cây, động vật và vật liệu thiết bị theo thực tế; logo, nhãn và nhận diện giữ bảng màu thương hiệu. Không nhuộm toàn cảnh bằng navy/xanh điện/vàng.
 
 Storyboard chia theo diễn biến lời thoại và timestamp. Chọn pan, zoom, dolly, parallax và chuyển động đối tượng theo điểm cần chú ý. Đồng bộ nhãn, footage, công thức và phụ đề với câu đang đọc. Rà ảnh tĩnh toàn màn hình khoảng một giây trở lên. Một nhịp giữ ngắn có thể dùng để làm rõ điểm nhấn.
 
-Giảm chữ: karaoke, từ khóa và nhãn thiết yếu. Không để tiêu đề lớn kéo dài toàn video. Chỉ dùng sơ đồ điện động, công thức và đồ thị khi cần làm rõ nguyên lý. Ưu tiên 2.5D cho bối cảnh/chiều sâu, 2D động cho logic; chọn cơ chế hoặc quan hệ không gian phù hợp nhất cho cảnh 3D bắt buộc. Tái sử dụng component hiện có và bảo đảm tính chính xác kỹ thuật.
+Dùng từ khóa, câu hỏi ngắn và nhãn thiết yếu. Không để tiêu đề lớn kéo dài toàn video. Chỉ dùng sơ đồ điện động, công thức và đồ thị khi cần làm rõ nguyên lý. Ưu tiên 2.5D cho bối cảnh/chiều sâu, 2D động cho logic; chọn cơ chế hoặc quan hệ không gian phù hợp nhất cho cảnh 3D bắt buộc. Tái sử dụng component hiện có và bảo đảm tính chính xác kỹ thuật.
 
 Chỉ cân nhắc footage khi nội dung thực sự cần hình quay thực. Trước khi dùng, lưu URL nguồn, tác giả, giấy phép, URL điều khoản, yêu cầu ghi công và kết quả xác minh quyền trong manifest asset. Xem quyền sử dụng thương mại, sửa đổi và phân phối; không suy diễn quyền từ việc tải được file. Clip phải khớp bối cảnh, màu/ánh sáng và nhịp kể. Khi chưa xác minh quyền, dùng animation tự có; không mua footage hoặc dịch vụ ngoài nếu chưa được cho phép.
 
-**HVL Continuous Question-Driven Storytelling** dẫn chuỗi đặt vấn đề, minh họa, bổ sung giải pháp và quan sát kết quả trước câu hỏi kế tiếp. Storyboard dùng timestamp của lời đọc, ưu tiên ngắt ở cuối câu hoặc mệnh đề dài. Composition chính đọc `visualDirection.shot` để chọn góc nhìn, hành động và chuyển cảnh trên cùng timeline với footage và karaoke. Tiêu đề lớn chỉ còn ở dữ liệu cũ.
+**HVL Continuous Question-Driven Storytelling** dẫn chuỗi đặt vấn đề, minh họa, bổ sung giải pháp và quan sát kết quả trước câu hỏi kế tiếp. Storyboard dùng timestamp của lời đọc, ưu tiên ngắt ở cuối câu hoặc mệnh đề dài. Composition chính đọc `visualDirection.shot` để chọn góc nhìn, hành động và chuyển cảnh trên cùng timeline với footage và nhãn chọn lọc. Tiêu đề lớn chỉ còn ở dữ liệu cũ.
 
 Bộ dựng có hoạt cảnh chim đáp dây, sơ đồ hiệu điện thế, tiếp điểm minh họa và truyền tín hiệu 87L. Chủ đề chưa có minh họa riêng dùng đường dây khái niệm. Khi video cần mô tả thiết bị hoặc hiện tượng cụ thể hơn, chọn hình minh họa có căn cứ cho đề tài. Footage vẫn đi qua bộ chọn và khung inset hiện có. Kiểm tra hình và tiếng thực tế ở lần sản xuất tiếp theo trước khi báo đạt phong cách.
 
@@ -45,11 +45,11 @@ Khi chủ đề bắt đầu từ một hiện tượng đời thường và c�
 
 ### Full-Frame Vertical 3D Composition
 
-Dựng mô hình phủ khung 1080 × 1920, ưu tiên thiết bị tràn hình và ảnh có nội dung theo chiều sâu dọc. Phân bố tiền, trung và hậu cảnh trên đường chéo phối cảnh. Mục tiêu chủ thể và bối cảnh liên quan chiếm khoảng 75–90% vùng hình hữu dụng. Giới hạn không gian trống và đặt nhãn, karaoke trong vùng an toàn. Kiểm tra bằng khung đại diện của từng họ bố cục.
+Dựng mô hình phủ khung 1080 × 1920, ưu tiên thiết bị tràn hình và ảnh có nội dung theo chiều sâu dọc. Phân bố tiền, trung và hậu cảnh trên đường chéo phối cảnh. Mục tiêu chủ thể và bối cảnh liên quan chiếm khoảng 75–90% vùng hình hữu dụng. Giới hạn không gian trống và đặt nhãn trong vùng an toàn. Kiểm tra bằng khung đại diện của từng họ bố cục.
 
 ## CTA nối với cảnh kết
 
-Đưa câu nguyên văn từ [MASTER PROMPT](../MASTER_PROMPT.md) vào bản duyệt sau kết luận. Animation bám mốc của WAV. Hiện tên HIGH VOLTAGE LIFE khi vào câu, bình luận ở “comment” và Follow ở “1 follow”. Giữ đối tượng, môi trường và camera chuyển động phía sau lớp nhận diện, chừa vùng karaoke. Bản duyệt hình có thêm một ảnh CTA.
+Đưa câu nguyên văn từ [MASTER PROMPT](../MASTER_PROMPT.md) vào bản duyệt sau kết luận. Animation bám mốc của WAV. Hiện tên HIGH VOLTAGE LIFE khi vào câu, bình luận ở “comment” và Follow ở “1 follow”. Giữ đối tượng, môi trường và camera chuyển động phía sau lớp nhận diện, chừa vùng an toàn. Bản duyệt hình có thêm một ảnh CTA.
 
 ## Quy trình duyệt trước khi render
 
@@ -65,7 +65,7 @@ Technical Research. Danh mục `src/formula/catalog.json` chứa công thức, �
 phạm vi áp dụng và đường dẫn tham chiếu. Danh mục ban đầu có định luật Ôm,
 tổn hao nhiệt trên điện trở và công suất một chiều không đổi.
 
-Remotion dựng công thức bằng SVG và nhấn đại lượng theo timestamp karaoke.
+Remotion dựng công thức bằng SVG và nhấn đại lượng theo mốc lời đọc.
 Mỗi video tối đa hai công thức, mỗi công thức tối đa 4,8 giây. Công thức dùng
 vùng trống trên hoạt cảnh và được ưu tiên hơn inset ảnh thật trong cùng cảnh.
 Khi thiếu nguồn, quan hệ chưa rõ hoặc không đủ thời lượng đọc, cảnh chỉ dùng

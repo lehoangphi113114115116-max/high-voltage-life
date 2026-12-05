@@ -10,7 +10,8 @@ import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
 import {selectAgentSkills} from './skill-router.mjs';
 import {buildStoryboard} from './storyboard.mjs';
-import {planKeywordEmphasis} from './video/technical-annotations.mjs';
+import {planDynamicOpening, planKeywordEmphasis, planQuestionStickers} from './video/technical-annotations.mjs';
+import {checkVisualMotion} from './video/check-visual-motion.mjs';
 import {splitClosing} from './video/closing.mjs';
 import {alignNarration, analyzeNarration} from './narration-timing.mjs';
 import {directFormulas} from './formula-director.mjs';
@@ -146,7 +147,11 @@ async function renderProject(project, runDir) {
   run(runDir, 'render', 'node_modules/.bin/remotion', ['render', entry, id, output, ...options,
     '--codec=h264', '--jpeg-quality=95', '--crf=18', '--concurrency=1']);
   const qc = qcVideo(output, project.durationInFrames);
-  const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, karaokeWords: project.karaoke.length, narrationPacing: project.narrationTiming?.pacing, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
+  if(project.opening?.length){
+    qc.openingMotion=checkVisualMotion(output,{to:Math.min(10,project.durationInFrames/project.fps),holdSeconds:2});
+    if(qc.openingMotion.intervals.length)throw new Error('Rà lại chuyển động 10 giây đầu: '+JSON.stringify(qc.openingMotion.intervals));
+  }
+  const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, annotationCues: project.annotations?.length ?? 0, narrationPacing: project.narrationTiming?.pacing, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
   await writeFile(resolve(runDir, 'qc.json'), `${JSON.stringify(report, null, 2)}\n`);
   if (process.env.HVL_DRIVE_ENABLED === '1') {
     try { console.log(JSON.stringify({delivery: await uploadVideo(output)})); }
@@ -266,7 +271,7 @@ const project = {
   scriptApproval: {draft: basename(scriptDir), revision},
   scenes: buildStoryboard(closing.words, fps, visualDefaults, {...context, beats: closing.beats, durationInFrames}),
   ...(closing.cta ? {cta: closing.cta} : {}),
-  karaoke,
+  captionMode: 'none',
 };
 // Keep scene overlays in the overlap between the spoken cue and the picture.
 const overlayScenes = project.scenes.map(scene => ({
@@ -274,7 +279,12 @@ const overlayScenes = project.scenes.map(scene => ({
   startFrame: Math.max(scene.startFrame, scene.pictureStartFrame ?? scene.startFrame),
   endFrame: Math.min(scene.endFrame, scene.pictureEndFrame ?? scene.endFrame),
 }));
-project.annotations = planKeywordEmphasis(karaoke, project.scenes, fps, project.cta?.startFrame ?? durationInFrames);
+const annotationEnd=project.cta?.startFrame ?? durationInFrames;
+project.opening=planDynamicOpening(karaoke,project.scenes,fps,annotationEnd);
+project.annotations=[
+  ...planQuestionStickers(karaoke,project.scenes,fps,annotationEnd),
+  ...planKeywordEmphasis(karaoke,project.scenes,fps,annotationEnd),
+];
 const insetLayout = autonomousFootageLayout(project.headline, false, project.scenes.some(scene => scene.visualDirection?.shot));
 project.formulas = insetLayout ? directFormulas({scenes:overlayScenes,words:karaoke,research,fps,policy:visualDefaults.formulaDirector}) : [];
 const formulaScenes = new Set(project.formulas.map(card=>card.sceneId));

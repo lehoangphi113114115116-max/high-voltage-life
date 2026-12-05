@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 20,
   "productionPreset": "agent/video/production-master-v5.json",
   "toolDirector": {"manifest": "agent/tool-manifest.json", "plan": "tool-plan.json", "engine": "remotion"},
   "illustrationSystem": {"entrypoint": "src/illustration/index.ts", "guide": "docs/illustration-system.md", "example": "src/examples/ReusableIllustrationExample.tsx", "sf6Reference": "src/examples/sf6-v2/SF6BreakerScene.tsx"},
@@ -40,18 +40,18 @@
     "timeline": "src/episodes/home-power/timing.json",
     "renderedReference": "out/hvl-home-power-rebuilt.mp4",
     "assetManifest": "agent/episodes/home-power/approved-reference-v2.json",
-    "transferable": ["full-frame-vertical-3d", "foreground-to-background-depth", "motivated-camera-and-clear-subject-holds", "audio-led-action-and-reveal", "minimal-labels-and-synced-karaoke"],
+    "transferable": ["full-frame-vertical-3d", "foreground-to-background-depth", "motivated-camera-and-clear-subject-holds", "audio-led-action-and-reveal", "selective-labels-synced-to-voice"],
     "reuseSceneLayoutsAcrossTopics": false
   },
   "palette": {
     "scene": "natural-contextual-material-colors",
-    "brandScope": ["logo", "technical-labels", "karaoke", "identity-overlays"],
+    "brandScope": ["logo", "technical-labels", "identity-overlays"],
     "brand": {"navy": "#0a1626", "technicalBlue": "#9fd8ff", "yellow": "#f5b921", "arcOrange": "#ff9a3c"},
     "examples": {"sky": "natural blue", "vegetation": "natural green", "animals": "species-appropriate natural colors", "equipment": "documented real material colors", "electricalEffects": "physically appropriate to the phenomenon"}
   },
   "lighting": "natural-coherent-with-scene",
   "motion": {"sentenceAligned": true, "audioDriven": true, "fixedSceneCount": false, "objectAnimationRequired": true, "camera": ["pan", "zoom", "parallax", "dolly", "tilt", "orbit", "tracking"], "transitions": "smooth-motivated-by-story", "cameraPacing": "controlled-cinematic", "focalActionsPerBeat": 1, "observationHolds": true},
-  "text": {"allowed": ["karaoke", "essential-keywords", "essential-technical-labels"], "persistentHeadline": false, "paragraphs": false},
+  "text": {"allowed": ["essential-keywords", "question-stickers", "essential-technical-labels"], "karaokeCaption": false, "persistentHeadline": false, "paragraphs": false},
   "explanation": {"schematics": "only-when-needed", "formulas": "only-when-needed", "charts": "only-when-needed"},
   "sceneDetail": {
     "backgroundTravel": 62,
@@ -69,7 +69,7 @@
   "sceneRenderers": {"breakerContact3D": true},
   "dimensions": {"default": "full-frame-vertical-3d", "principles": "animated-2D", "3D": "full-frame-vertical-evidence-backed-simulation"},
   "footage": {"selection": "supplement-only-when-topic-needs-real-footage", "use": "short-relevant-consistent-clips", "requireVerifiedRights": true, "requiredMetadata": ["sourceUrl", "creator", "license", "licenseUrl", "attribution", "rightsVerified"], "missingRightsFallback": "reuse-original-animation", "paidAcquisitionAllowed": false},
-  "synchronization": ["narration", "objects", "camera", "transitions", "footage", "formulas", "labels", "karaoke"],
+  "synchronization": ["narration", "objects", "camera", "transitions", "footage", "formulas", "labels", "opening-beats"],
   "accuracy": {"requireTechnicalEvidence": true, "inventEquipmentInternals": false},
   "quality": ["sharp-images", "coherent-lighting", "natural-colors", "no-text-overlap", "no-object-distortion", "no-abrupt-cuts"]
 }

@@ -75,6 +75,10 @@ export function reviewDocument(project, frames) {
     `**Hook.** ${project.hook}`,
     ...(project.narrationTiming?.pacing ? ['**Nhịp lời.** Xem [kiểm tra waveform](voice-pacing.json) và nghe WAV cuối trước khi xuất.'] : []),
     ...sections,
+    ...(project.opening?.length>2 ? ['## Chuyển động 10 giây đầu',
+      'Mốc các hành động · '+project.opening.map(beat=>timestamp(beat.frame,project.fps)).join(' · ')+' giây.',
+      '![Nhịp mở đầu](frames/opening-1.png)',
+      '![Diễn biến cuối đoạn mở](frames/opening-2.png)'] : []),
     ...(project.cta ? [
       '## CTA trên cảnh kết',
       `Bình luận · ${timestamp(project.cta.commentFrame, project.fps)} giây. Follow · ${timestamp(project.cta.followFrame, project.fps)} giây.`,
@@ -111,6 +115,13 @@ export async function prepareReview({root, runDir, project, still}) {
   const frames = project.scenes.map((_, index) => frameName(index));
   for (const [index, scene] of project.scenes.entries()) {
     still(resolve(runDir, frames[index]), reviewFrame(project, scene));
+  }
+  if (project.opening?.length>2) {
+    for (const [i,beat] of [project.opening[1],project.opening.at(-1)].entries()) {
+      const file='frames/opening-'+(i+1)+'.png';
+      frames.push(file);
+      still(resolve(runDir,file),Math.min(project.durationInFrames-1,beat.frame+Math.round(.32*project.fps)));
+    }
   }
   if (project.cta) {
     const file = 'frames/cta.png';

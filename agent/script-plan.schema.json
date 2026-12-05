@@ -55,6 +55,7 @@
           "camera": {"type": "string"},
           "sound": {"type": "string"},
           "renderer": {"type": "string", "enum": ["2D", "2.5D", "3D"]},
+          "questionLabel": {"type": "string", "minLength": 3, "maxLength": 75},
           "motion": {
             "type": "object",
             "additionalProperties": false,

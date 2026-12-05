@@ -38,7 +38,8 @@ const SiteScenery = ({setting}: {setting: SceneDetail['setting']}) => {
   return <path d="M -80 1494 Q 250 1370 454 1415 T 1190 1381" fill="none" stroke="#b2c698" strokeWidth="22" opacity=".67"/>;
 };
 
-const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number; fps: number}) => {
+type OpeningStage={action:string;index:number;progress:number};
+const ShotArtwork = ({scene, frame, fps, intro}: {scene: ScientificScene; frame: number; fps: number; intro?:OpeningStage}) => {
   const {shot, detail: direction, cameraPacing} = scene.visualDirection;
   const {subject, framing, action, actionFrame, technicalCue, renderer} = shot;
   const layered = direction?.layeredMotion;
@@ -46,9 +47,10 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   const length = (scene.pictureEndFrame ?? scene.endFrame) - start;
   const age = Math.max(0, frame - start);
   const seconds = (scene.pictureStartFrame == null ? age : frame) / fps;
-  const move = cameraPacing === 'controlled-cinematic'
+  const staged=intro?Math.min(1,(intro.index+intro.progress)/5):undefined;
+  const move = staged ?? (cameraPacing === 'controlled-cinematic'
     ? motionProgress(age, 0, Math.max(1, Math.min(length*.65, fps*2.6)))
-    : scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24);
+    : scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24));
   const land = action === 'land' ? motionProgress(age, 0, Math.min(fps, Math.max(1, length))) : 1;
   const opening = motionProgress(frame, actionFrame ?? scene.startFrame, (actionFrame ?? scene.startFrame) + .45 * fps);
   if (renderer === 'breaker-contact-3d') return <ContactCutaway opening={opening} cameraProgress={move} cameraSweep={direction?.cutawaySweep}/>;
@@ -63,7 +65,9 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   const treeSway = (phase: number) => layered ? Math.sin(seconds * 2.1 + phase) * layered.foregroundSway : 0;
   const drift = layered ? layered.cameraDrift * Math.sin(seconds * .57) : 0;
   const cameraX = move * (direction?.backgroundTravel ?? 65) + drift;
+  const emphasis=intro?.action==='trace'||intro?.action==='focus';
   const revealFrames = (layered?.diagramRevealSeconds ?? 0) * fps;
+  const reveal=intro?Math.min(1,.48+.52*(intro.index+intro.progress)/2):1;
   const cueOpacity = (index: number) => {
     if (!layered) return 1;
     const start = revealFrames * index * .58;
@@ -89,7 +93,7 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
         {direction && useDepth && <ParallaxLayer cameraX={cameraX} depth={.63}>
           <SiteScenery setting={direction.setting}/>
         </ParallaxLayer>}
-        {subject !== 'abstract' && <g transform={subjectTransform}>
+        {subject !== 'abstract' && <g transform={subjectTransform} opacity={reveal}>
           {subject === 'breaker' ? <g transform="translate(220 960) scale(2.45)">
             <MaterialSurface x={-15} y={-56} width={290} height={112} radius={18}/>
             <ContactSwitch opening={opening}/>
@@ -100,6 +104,9 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
           </g> : <>
             {framing === 'wide' && <g transform="translate(0 560)"><GridTower x={135}/><GridTower x={950}/></g>}
             <EnergyWire x1={-90} x2={1170} y1={990} y2={990} sag={0}/>
+            {emphasis && <path d="M-90 990H1170" fill="none" stroke="#dbf0ef" strokeWidth="3"
+              opacity={.26*Math.sin(Math.PI*(intro?.progress??0))} strokeDasharray="40 980"
+              strokeDashoffset={-frame*6}/>}
             {danger && <EnergyWire x1={-90} x2={1170} y1={878} y2={878} sag={0}/>}
             {subject === 'bird' && !diagram && <BirdIllustration x={535 - (1-land)*430} y={896 - (1-land)*180}/>}
             {subject === 'bird' && danger && !diagram && <path d="M 540 990 L 570 878" stroke="#c95427" strokeWidth="4" strokeDasharray="10 9"/>}
@@ -127,7 +134,7 @@ const ShotArtwork = ({scene, frame, fps}: {scene: ScientificScene; frame: number
   </AbsoluteFill>;
 };
 
-export const ScientificShots = ({scenes}: {scenes: ScientificScene[]}) => {
+export const ScientificShots = ({scenes,opening}: {scenes: ScientificScene[];opening?:OpeningStage}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   // Hold the last shot across pauses and over the outgoing side of a transition.
@@ -146,7 +153,7 @@ export const ScientificShots = ({scenes}: {scenes: ScientificScene[]}) => {
       opacity: transition === 'cross-dissolve' ? blend : 1,
       clipPath: transition === 'directional-reveal' ? `inset(0 ${(1-blend)*100}% 0 0)` : undefined,
     }}>
-      <ShotArtwork scene={scene} frame={frame} fps={fps}/>
+      <ShotArtwork scene={scene} frame={frame} fps={fps} intro={opening}/>
     </AbsoluteFill>
   </>;
 };
