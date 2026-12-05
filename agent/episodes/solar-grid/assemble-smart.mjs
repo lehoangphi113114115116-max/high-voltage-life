@@ -31,8 +31,8 @@ if(await access(tail).then(()=>true,()=>false)){
   assert.ok(first>=0&&first<cut);
   const updated=join(work,'opening-updated.mp4');
   ff('-i',opening,'-i',tail,'-filter_complex_threads','2','-filter_complex',
-    `[0:v]trim=end_frame=${first},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]`,
-    '-map','[v]','-frames:v',String(cut),'-an','-c:v','libx264','-profile:v','high','-crf',String(v.crf),
+    `[0:v]trim=end_frame=${first},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,settb=1/90000,setpts=N*3000[v]`,
+    '-map','[v]','-r',String(v.fps),'-fps_mode','cfr','-frames:v',String(cut),'-an','-c:v','libx264','-profile:v','high','-crf',String(v.crf),
     '-preset',renderer.x264Preset,'-pix_fmt',v.pixelFormat,'-colorspace',v.colorSpace,'-color_trc',v.colorSpace,
     '-color_primaries',v.colorSpace,'-color_range','tv','-video_track_timescale','90000','-threads','2',updated);
   assert.equal(counts(updated),cut);
