@@ -1,5 +1,6 @@
 export {illustrationTokens} from './tokens';
 export {motionProgress, loopPhase, bob, smoothStep} from './motion';
+export {engineeringRoute, engineeringCameraMove, residentialWireColors, type EngineeringView} from './engineering-layout';
 export {MaterialSurface} from './material';
 export {ContactCutaway} from './contact-cutaway';
 export {IllustrationScene, ParallaxLayer, SceneReveal} from './scene';

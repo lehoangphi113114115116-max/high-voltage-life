@@ -13,6 +13,8 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 
 ## Dựng bộ duyệt
 
+- Dùng bản [Hệ thống điện trong nhà](../episodes/home-power/approved-reference-v2.json) làm mẫu **HVL Reference-Driven Progressive Engineering Style**. Đối chiếu thiết bị với ảnh và sơ đồ trước khi dựng, xác nhận điểm nối và trạng thái theo lời đọc. Tra [Asset Registry](../optimizer/asset-registry.json) để dùng lại hình học, tuyến dây và camera. Hoàn thành [checklist trước duyệt render](../../docs/production-workflow.md#kiểm-tra-trước-khi-duyệt-render).
+
 - Dùng [HVL Production Master V5.0](production-master-v5.json) cho nhịp giọng, giữ kết quả, máy quay có chủ đích và bố cục 3D dọc toàn khung. Chọn một hành động chính và để thiết bị tiếp diễn trong lúc giữ góc.
 
 - Căn hành động, micro-hook và karaoke theo WAV Quốc Tuấn thật từ preset Energetic Science Storyteller V2. Giữ chuyển động qua khoảng nghỉ và tiếp tục cảnh kết phía sau CTA.
@@ -22,3 +24,5 @@ description: Hướng dẫn dự án áp dụng cùng remotion-create khi lập 
 - Theo **Stylized Realistic 3D Engineering**, tra ảnh trước khi dựng thiết bị. Ưu tiên lathe, extrude, tube và hình học bo cạnh cho chi tiết cần chúng. Dùng thư viện `src/illustration/engineering-look.tsx` cho PBR và ánh sáng. Rà tỷ lệ, mối nối, giao cắt, bóng và độ rõ trên màn hình dọc trong các khung duyệt. Tái sử dụng hình học và texture cố định, điều chỉnh chi phí bóng đổ theo kết quả đo trước khi duyệt hình.
 
 - Kiểm tra bản duyệt có khung thể hiện cảnh 3D thật và CTA sau khi cả hai biểu tượng đã xuất hiện. Khi người dùng duyệt đủ hình, giọng, timeline và yêu cầu render, dùng [HVL Direct Render Protocol](../../AGENTS.md#hvl-direct-render-protocol).
+- Áp dụng **Continuous Visual Motion** đến khung hình cuối. Dùng chuyển động có chủ đích khi giới thiệu cấu tạo và giữ mô phỏng hoạt động khi giải thích. Khi tổng kết và đọc CTA, tiếp tục dẫn camera hoặc cho chủ thể và môi trường phản ứng tự nhiên. Đối chiếu chuyển động với giọng và SFX.
+- Dùng `node agent/video/check-visual-motion.mjs <mp4>` để tìm cảnh gần như đứng hình và kiểm tra riêng 15 giây cuối. Phép đo xem vùng hình trung tâm để chữ chạy không che lỗi. Xem lại các mốc bị đánh dấu, sửa đoạn lỗi trước khi xuất. Với bản chỉnh sửa cục bộ, ưu tiên render riêng phạm vi cần đổi, giữ khung hình và luồng âm thanh đã duyệt ở phạm vi còn lại.

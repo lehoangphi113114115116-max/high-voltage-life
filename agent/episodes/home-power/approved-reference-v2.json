@@ -1,0 +1,26 @@
+{
+  "title": "Hệ thống điện trong nhà · Bản dựng lại đã duyệt",
+  "purpose": "HVL Reference-Driven Progressive Engineering Style",
+  "compositionId": "HVL-HOME-POWER-REFERENCE",
+  "composition": "src/episodes/home-power/reference-v2/episode.tsx",
+  "timeline": "src/episodes/home-power/timing.json",
+  "referenceSources": "agent/episodes/home-power/reference-v2.md",
+  "approvedScript": "agent/episodes/home-power/ban-duyet-storytelling.md",
+  "components": {
+    "scene": "src/episodes/home-power/reference-v2/world.tsx",
+    "architecture": "src/episodes/home-power/reference-v2/architecture.tsx",
+    "devicesAndWires": "src/episodes/home-power/reference-v2/electrical.tsx",
+    "materialsAndLighting": "src/illustration/engineering-look.tsx",
+    "reusableLayoutAndCamera": "src/illustration/engineering-layout.ts"
+  },
+  "approvedMedia": {
+    "voiceSpeedMultiplierForThisEpisode": 1.07,
+    "durationInFrames": 4725,
+    "fps": 30,
+    "masterWav": "public/generated/home-power/facebook-master.wav",
+    "masterWavSha256": "c3d8134b3a630cdad0c61de496580f8ef76cb840d67fde26c26e77afe3fc9892",
+    "mp4": "out/hvl-home-power-rebuilt.mp4",
+    "mp4Sha256": "1b741f54d70314a0a64405e06a1655e7d1892514e5261bd17f0e9953b6466939",
+    "storage": "Existing private media and local generated assets"
+  }
+}

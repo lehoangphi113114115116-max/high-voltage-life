@@ -49,9 +49,10 @@
   "editing": {
     "sequence": [
       "problem",
-      "situation",
-      "cause",
-      "solution",
+      "visualize-problem",
+      "introduce-solution",
+      "reveal-device",
+      "simulate-operation",
       "observe-result",
       "next-problem"
     ],
@@ -74,7 +75,7 @@
       "midground",
       "background"
     ],
-    "camera": "one-motivated-move-eased-into-a-hold",
+    "camera": "motivated-wide-follow-detail-return-observe",
     "framing": "full-bleed-by-default",
     "preview": "representative-keyframes-before-one-final-render",
     "progressiveSceneBuilding": true,
@@ -89,8 +90,42 @@
       "performance": "reuse-static-meshes-textures-and-environment-maps; profile-shadows-without-reducing-approved-fidelity"
     }
   },
+  "referenceDrivenEngineering": {
+    "name": "HVL Reference-Driven Progressive Engineering Style",
+    "approvedReference": "agent/episodes/home-power/approved-reference-v2.json",
+    "workflow": "docs/production-workflow.md#kiểm-tra-trước-khi-duyệt-render",
+    "helper": "src/illustration/engineering-layout.ts",
+    "referenceChecks": [
+      "shape",
+      "proportions",
+      "construction",
+      "materials",
+      "mounting",
+      "connection-points",
+      "operation"
+    ],
+    "layout": "route-between-verified-terminals-along-structure-with-clearance-and-selective-focus",
+    "residentialColors": {
+      "L": "red",
+      "N": "blue",
+      "PE": "green-yellow-striped",
+      "conduit": "gray-or-white",
+      "scope": "illustration-convention"
+    },
+    "cameraSequence": [
+      "establish",
+      "follow-route-or-subject",
+      "detail-when-needed",
+      "return-to-context",
+      "observe-result"
+    ],
+    "transition": "cause-device-state-route-load-result-without-implying-camera-speed-propagation",
+    "sync": "phrase-level-from-final-voiceover",
+    "cutaway": "locate-highlight-isolate-explain-operate-return"
+  },
   "basedOn": "agent/video/cinematic-engineering-v3.json",
   "storytelling": "agent/video/story-policy.json",
+  "storytellingReference": "docs/audio-reference-storytelling.md",
   "reference": {
     "approvedOn": "2026-12-03",
     "title": "Những quả bóng màu cam trên đường dây cao áp dùng để làm gì? · Bản nâng cấp 3D",
@@ -106,5 +141,31 @@
     "renderScript": "agent/video/render-facebook.mjs",
     "assetRegistry": "agent/optimizer/asset-registry.json"
   },
-  "delivery": "agent/video/facebook-ready-hq-v5.json"
+  "delivery": "agent/video/facebook-ready-hq-v5.json",
+  "hybrid3dRealFootage": {
+    "standard": "Hybrid 3D + Real Footage Support",
+    "primary": "3d-simulation",
+    "layout": ["adjacent-inset", "picture-in-picture", "light-split"],
+    "requireVerifiedReuseRights": true,
+    "animateStillImages": true,
+    "muteReferenceAudio": true,
+    "placement": "time-to-narration-and-keep-model-karaoke-and-CTA-visible",
+    "keepPrimaryMotion": true
+  },
+  "continuousVisualMotion": {
+    "standard": "Continuous Visual Motion",
+    "throughLastFrame": true,
+    "qc": {
+      "checkScript": "agent/video/check-visual-motion.mjs",
+      "holdSeconds": 2,
+      "noiseDb": -48,
+      "finalSeconds": 15
+    }
+  },
+  "postRenderDelivery": {
+    "provider": "google-drive",
+    "folderPath": ["My Drive", "HIGH VOLTAGE LIFE", "Video thành phẩm"],
+    "trigger": "verified-final-mp4",
+    "publicSharing": false
+  }
 }

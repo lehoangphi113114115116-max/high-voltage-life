@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {openBrowser,renderMedia,selectComposition} from '@remotion/renderer';
 import currentMaster from './production-master-v5.json' with {type:'json'};
+import {checkVisualMotion} from './check-visual-motion.mjs';
 
 const root=resolve(import.meta.dirname,'../..');
 const [slug,approval]=process.argv.slice(2);
@@ -64,10 +65,27 @@ try {
   const [minimum,maximum]=a.loudnessWindow??[-16,-14];
   assert.ok(Number(values.input_i)>=minimum&&Number(values.input_i)<=maximum&&Number(values.input_tp)<=a.maxTruePeak,
     JSON.stringify(values));
+  let motion;
+  const qc=isLegacy?null:currentMaster.continuousVisualMotion?.qc;
+  if(qc){
+    const full=checkVisualMotion(staged,qc);
+    const final=checkVisualMotion(staged,{...qc,from:Math.max(0,full.duration-qc.finalSeconds)});
+    motion={full,final};
+    await writeFile(join(run,'visual-motion-qc.json'),JSON.stringify(motion,null,2)+'\n');
+    if(full.intervals.length||final.intervals.length){
+      await rename(staged,join(run,'visual-motion-qc-candidate.mp4'));
+      throw new Error('Phát hiện hình gần như đứng yên. Xem visual-motion-qc.json để sửa bản MP4 tạm theo phạm vi.');
+    }
+  }
   await mkdir(join(root,'out'),{recursive:true});
   const output=join(root,'out',`hvl-${slug}.mp4`);
   await rename(staged,output);
-  await writeFile(join(run,'facebook-hq-output.json'),JSON.stringify({output,loudness:values,...probe},null,2)+'\n');
+  await writeFile(join(run,'facebook-hq-output.json'),JSON.stringify({
+    output,loudness:values,...probe,...(motion?{motion}:{}),
+    ...(!isLegacy&&currentMaster.postRenderDelivery?{
+      postRenderDelivery:{...currentMaster.postRenderDelivery,status:'pending'}
+    }:{})
+  },null,2)+'\n');
   console.log(output);
 }finally{
   await browser?.close({silent:true});

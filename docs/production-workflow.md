@@ -23,13 +23,13 @@ Auto Footage Director: `agent/footage/director.mjs`, hướng dẫn `docs/auto-f
 
 ## Phong cách mặc định cho mọi video mới
 
-Phong cách đã chốt: **Colorful Technical Animation** với Remotion, React, SVG và Three.js, đối tượng riêng có thể animate độc lập, màu tự nhiên rõ ràng, nhiều lớp phối cảnh/parallax, camera mượt. Hành động phải phù hợp lời thoại: chim bay/đáp/vỗ cánh, mây trôi, khói bốc tan ở nơi thực sự có khói, thiết bị đổi trạng thái, hạt năng lượng chạy trên dây. Không ghép toàn cảnh thành ảnh tĩnh rồi chỉ di chuyển camera hoặc thêm chữ. Tái sử dụng component; chỉ bổ sung phần thiếu. Mỗi tập mới có ít nhất một cảnh Three.js 3D có căn cứ. Dùng footage có quyền sử dụng khi giúp hiểu hiện tượng.
+Phong cách mặc định: **HVL Reference-Driven Progressive Engineering Style** với Remotion, React, SVG và Three.js, đối tượng riêng có thể animate độc lập, màu tự nhiên rõ ràng, nhiều lớp phối cảnh/parallax, camera mượt. Hành động phải phù hợp lời thoại: chim bay/đáp/vỗ cánh, mây trôi, khói bốc tan ở nơi thực sự có khói, thiết bị đổi trạng thái, chỉ dấu dòng điện đúng trạng thái và nguyên lý mạch. Không ghép toàn cảnh thành ảnh tĩnh rồi chỉ di chuyển camera hoặc thêm chữ. Tái sử dụng component; chỉ bổ sung phần thiếu. Mỗi tập mới có ít nhất một cảnh Three.js 3D có căn cứ. Dùng footage có quyền sử dụng khi giúp hiểu hiện tượng.
 
 Đọc và áp dụng `agent/visual-defaults.json` và `docs/visual-direction.md` khi lập storyboard hoặc dựng video.
 
 Dùng tập 50 Hz V3.1 để đối chiếu chuyển động chính, lớp phụ và nhịp giữ góc. Tách hành động chính, chuyển động bối cảnh và camera. Dựng hành động theo ba nhịp, cho thấy chủ thể trước, hé lộ diễn biến theo lời đọc rồi thể hiện kết quả. Chọn điểm nhìn rõ và giữ có chủ đích khi cần quan sát. Với cảnh trọng tâm, dùng hai khung hình ở hai nhịp khác nhau nếu cần để người dùng thấy thay đổi. Xem [chuyển động theo lớp](visual-direction.md#chuyển-động-theo-lớp).
 
-Dùng [bản nâng cấp 3D của tập quả cầu cảnh báo hàng không](../agent/episodes/aviation-marker/approved-engineering-v2.json) làm tham chiếu giọng và mỹ thuật. V5.0 áp dụng Progressive 3D Scene Building, âm thanh chọn lọc và preset Facebook Ready HQ. Giữ mật độ hình có chủ đích, điểm nhìn chính rõ, chuyển động độc lập theo lớp, camera bám đối tượng và chuyển cảnh ăn khớp hình hoặc hành động. Mỗi nhịp có một diễn biến chính nhìn thấy được. Cho người xem quan sát hiệu quả trước khi mở vấn đề kế tiếp. Chọn bối cảnh, hành động và sơ đồ theo chủ đề mới.
+Dùng [bản điện trong nhà đã duyệt](../agent/episodes/home-power/approved-reference-v2.json) làm mẫu hình ảnh và kể chuyện bằng hành động. Dùng [bản quả cầu cảnh báo](../agent/episodes/aviation-marker/approved-engineering-v2.json) làm tham chiếu preset giọng. V5.0 áp dụng Progressive 3D Scene Building, âm thanh chọn lọc và preset Facebook Ready HQ. Giữ mật độ hình có chủ đích, điểm nhìn chính rõ, chuyển động độc lập theo lớp, camera bám đối tượng và chuyển cảnh ăn khớp hình hoặc hành động. Mỗi nhịp có một diễn biến chính nhìn thấy được. Cho người xem quan sát hiệu quả trước khi mở vấn đề kế tiếp. Chọn bối cảnh, hành động và sơ đồ theo chủ đề mới.
 
 Thuyết minh khoa học dùng Quốc Tuấn với preset `voice/config/energetic-science-storyteller-v2.json`. Voice Director chọn đường cao độ, cường độ, trường độ và điểm nhấn theo vai trò từng câu. Chỉ nhấn cuối khi cụm từ mang ý nghĩa. Thay cách kết giữa câu hỏi, cú bất ngờ, câu giải thích, lời giải và micro-hook. Giữ thanh điệu, từ điển phát âm và hơi thở. Căn karaoke với WAV đã hoàn tất. VieNeu v3 Turbo cung cấp giọng gốc, phần điều khiển ngữ điệu chạy cục bộ trên waveform.
 
@@ -76,3 +76,19 @@ Giữ composition kiểm tra `HIGH-VOLTAGE-LIFE` ở 150 frame. Demo kỹ thuậ
 Nếu chỉ thay đổi bộ định tuyến Agent Skills, chạy `npm run agent:skills:test`; không render lại video cũ.
 
 Nếu chỉ cập nhật phong cách/storyboard, kiểm tra cú pháp, dữ liệu cấu hình và kết quả storyboard mới; không render trừ khi người dùng yêu cầu.
+
+## Kiểm tra trước khi duyệt render
+
+Dùng [hồ sơ nguồn của bản điện trong nhà](../agent/episodes/home-power/reference-v2.md) làm mẫu đối chiếu ảnh và bản vẽ. Với mỗi thiết bị mới, ghi hình dáng, tỷ lệ, cấu tạo, vật liệu, vị trí lắp, đầu kết nối và nguyên lý trước khi dựng. Dùng hình học bo cạnh, extrude hoặc tube cho phần có hình dáng đặc trưng. Tham chiếu [mô hình và thành phần đã duyệt](../agent/episodes/home-power/approved-reference-v2.json).
+
+- Dùng `engineeringRoute` với đầu nối và các điểm bám vách, rãnh hoặc giá đỡ đã xác định. Kiểm tra khoảng hở và giao cắt ở góc tổng lẫn góc cận. Chỉ dùng đường võng cho khoảng vượt phù hợp. Với điện dân dụng, `residentialWireColors` dùng đỏ L, xanh dương N và xanh lá sọc vàng PE làm quy ước minh họa. Với chủ đề khác, đối chiếu màu theo tài liệu. Tách trạng thái có điện áp, dòng tải, mạch ngắt và dòng sự cố. Chỉ mô phỏng dòng tải trên đường kín có tải, đúng tính chất AC hoặc DC của mạch.
+- Dùng `engineeringCameraMove` để nội suy vị trí, điểm nhìn và FOV theo mốc lời thoại. Định vị toàn hệ thống, theo tuyến, cận chi tiết khi cần, rồi quay lại để người xem thấy kết quả. Giữ chuyển động trên chủ thể hoặc môi trường khi giữ góc. Khi bóc tách, định vị thiết bị trước, cô lập chi tiết trên nền sạch và đưa trở lại đúng vị trí sau lời giải.
+- Lấy mốc cụm từ từ WAV cuối, rồi lưu `scenes`, `cues` và mốc phụ đề/CTA như [timeline đã duyệt](../src/episodes/home-power/timing.json). Đặt vấn đề, cho thấy vấn đề, thêm giải pháp đúng cụm từ, chạy mô phỏng và giữ hình cho thấy kết quả trước câu hỏi sau. Khi thiết bị bảo vệ tác động, đồng bộ tiếp điểm, trạng thái dòng tải và thiết bị phía sau. Camera hoặc highlight có thể theo tuyến sau đó như chỉ dấu quan sát.
+- Tách hình học, trạng thái hệ thống và bố cục cảnh như `architecture.tsx`, `electrical.tsx`, `world.tsx` và `episode.tsx`. Dùng `Bevel` và `EngineeringLighting` cho hình học bo cạnh, vật liệu PBR và ánh sáng môi trường. Rà bóng mềm, độ tương phản, độ sâu và Ambient Occlusion khi phù hợp. Dùng inset footage đúng bộ phận khi có quyền phù hợp.
+
+- [ ] Từng thiết bị đã đối chiếu ảnh thật và tài liệu. Cấu tạo, tỷ lệ, vật liệu, vị trí và hoạt động đúng mô hình đã chọn.
+- [ ] Tuyến nối đúng hai đầu, có tỷ lệ và khoảng hở hợp lý. Màu kỹ thuật nhất quán, bố cục dễ đọc.
+- [ ] Camera có đối tượng và điểm đến rõ. Cận cảnh vẫn cho người xem nhận ra vị trí thiết bị trong hệ thống.
+- [ ] Thiết bị và hành động xuất hiện đúng cụm lời. Chuyển cảnh thể hiện nhân quả và cho thấy kết quả trước vấn đề tiếp theo.
+- [ ] Toàn timeline, đặc biệt 15 giây cuối và CTA, có chuyển động phù hợp. Footage và chữ không che hình chính.
+- [ ] Giọng và âm thanh đúng preset đã duyệt. Ảnh bìa, caption, hashtag, bảo mật, CTA và chất lượng Facebook Ready HQ theo tiêu chuẩn hiện có.

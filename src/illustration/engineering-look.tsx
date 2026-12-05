@@ -1,5 +1,5 @@
 import {useThree} from '@react-three/fiber';
-import {useEffect,useMemo} from 'react';
+import {useEffect,useLayoutEffect,useMemo} from 'react';
 import {CanvasTexture,PMREMGenerator,SRGBColorSpace,type Vector3Tuple} from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -27,7 +27,7 @@ export function Bevel({size,radius,at,color,material='rubber'}:{
 
 export function EngineeringLighting({night=0}:{night?:number}){
   const {gl,scene}=useThree();
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const previous=scene.environment;
     const generator=new PMREMGenerator(gl);
     const room=new RoomEnvironment();
@@ -36,7 +36,7 @@ export function EngineeringLighting({night=0}:{night?:number}){
     scene.environment=target.texture;
     return ()=>{scene.environment=previous;target.dispose();};
   },[gl,scene]);
-  useEffect(()=>{scene.environmentIntensity=.63-night*.38;},[night,scene]);
+  useLayoutEffect(()=>{scene.environmentIntensity=.63-night*.38;},[night,scene]);
   return <>
     <hemisphereLight args={['#d1e8f5','#77795f',1.10-night*.71]}/>
     <directionalLight position={[-13,18,12]} color={night>.65?'#a7bbde':'#fff1d9'}

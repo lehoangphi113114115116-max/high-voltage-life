@@ -2,8 +2,14 @@
   "id": "hvl-continuous-question-driven-v1",
   "name": "HVL Continuous Question-Driven Storytelling",
   "questionCadence": {
-    "explanationSentences": [2, 3],
-    "microHookSeconds": [8, 15]
+    "explanationSentences": [
+      2,
+      3
+    ],
+    "microHookSeconds": [
+      8,
+      15
+    ]
   },
   "masterPrompt": "MASTER_PROMPT.md",
   "creationSkill": "agent/video/SKILL.md",
@@ -13,5 +19,20 @@
     "commentCue": "comment",
     "followCue": "1 follow",
     "estimatedSeconds": 5.4
+  },
+  "narrationMethod": {
+    "referenceAnalysis": "docs/audio-reference-storytelling.md",
+    "opening": "Bắt đầu trong tình huống quen thuộc đang diễn ra. Đặt câu hỏi hoặc thử một hành động cụ thể để người xem tự thấy điều còn thiếu.",
+    "buildLoop": [
+      "Đặt câu hỏi do bước trước làm phát sinh",
+      "Minh họa trạng thái hiện tại và vấn đề bằng hành động",
+      "Giới thiệu và lắp đúng giải pháp khi lời đọc gọi tên",
+      "Cho xem tác động cụ thể",
+      "Dùng kết quả hoặc giới hạn mở bước tiếp theo"
+    ],
+    "phrasing": "Một ý hoặc một hành động chính mỗi câu. Dùng động từ cụ thể và cách nói đời thường, rồi gọi đúng thuật ngữ khi hình đã có ngữ cảnh. Chia cụm dài theo ý nghĩa.",
+    "sentenceSync": "Storyboard ghép từng câu hoặc từng mệnh đề hành động với phản ứng hình. Căn onset theo cụm từ trong WAV đã duyệt. Giữ các lớp đã dựng trong cùng không gian. Sau cận cảnh, mở góc để thấy kết quả.",
+    "delivery": "Nhấn chọn lọc tại điểm phát hiện. Để nhịp nghỉ tự nhiên theo ý và thời gian quan sát. Giữ nguyên giọng Quốc Tuấn, tốc độ V5.0 và CTA.",
+    "closing": "Trở về chủ thể hoặc tình huống ban đầu để cho thấy kết quả đã đổi như thế nào, rồi chuyển CTA trong cảnh đang hoạt động."
   }
 }
