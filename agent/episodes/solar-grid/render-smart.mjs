@@ -20,7 +20,7 @@ let browser;
 try{
   const serveUrl=await bundle({entryPoint,outDir:dir,enableCaching:true,symlinkPublicDir:true});
   browser=await openBrowser('chrome',{chromiumOptions,browserExecutable,logLevel:'warn'});
-  const common={serveUrl,chromiumOptions,browserExecutable,puppeteerInstance:browser,logLevel:'warn'};
+  const common={serveUrl,chromiumOptions,browserExecutable,puppeteerInstance:browser,logLevel:'warn',timeoutInMilliseconds:120000};
   const id='HVL-SOLAR-GRID';
   if(process.argv.includes('--check')){
     for(const [mode,frames] of [['full',[8,34,91,130,195,282,330,752]],['bands',[752]]]){
@@ -48,7 +48,7 @@ try{
       await renderMedia({...common,composition,inputProps,frameRange:frames,
         outputLocation:join(work,mode==='full'?(tail?'opening-tail.mp4':'opening.mp4'):'bands.mp4'),codec:video.codec,crf:mode==='full'?video.crf:10,
         pixelFormat:video.pixelFormat,colorSpace:video.colorSpace,x264Preset:renderer.x264Preset,
-        muted:true,imageFormat:renderer.imageFormat,concurrency:renderer.concurrency,onProgress:({renderedFrames})=>{
+        muted:true,imageFormat:renderer.imageFormat,concurrency:tail?1:renderer.concurrency,onProgress:({renderedFrames})=>{
           if(renderedFrames>=mark+120||renderedFrames===total&&mark!==total){
             mark=renderedFrames;
             console.log(`${mode} ${mark}/${total}`);
