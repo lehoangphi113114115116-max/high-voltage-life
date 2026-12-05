@@ -42,7 +42,7 @@ try{
       const total=frames[1]-frames[0]+1;
       let mark=0;
       await renderMedia({...common,composition,inputProps,frameRange:frames,
-        outputLocation:join(work,mode==='full'?'opening.mp4':'bands.mp4'),codec:video.codec,crf:mode==='full'?video.crf:0,
+        outputLocation:join(work,mode==='full'?'opening.mp4':'bands.mp4'),codec:video.codec,crf:mode==='full'?video.crf:10,
         pixelFormat:video.pixelFormat,colorSpace:video.colorSpace,x264Preset:renderer.x264Preset,
         muted:true,imageFormat:renderer.imageFormat,concurrency:renderer.concurrency,onProgress:({renderedFrames})=>{
           if(renderedFrames>=mark+120||renderedFrames===total&&mark!==total){
