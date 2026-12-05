@@ -90,5 +90,15 @@ Dùng [hồ sơ nguồn của bản điện trong nhà](../agent/episodes/home-p
 - [ ] Tuyến nối đúng hai đầu, có tỷ lệ và khoảng hở hợp lý. Màu kỹ thuật nhất quán, bố cục dễ đọc.
 - [ ] Camera có đối tượng và điểm đến rõ. Cận cảnh vẫn cho người xem nhận ra vị trí thiết bị trong hệ thống.
 - [ ] Thiết bị và hành động xuất hiện đúng cụm lời. Chuyển cảnh thể hiện nhân quả và cho thấy kết quả trước vấn đề tiếp theo.
+- [ ] Nhãn xuất hiện đúng cụm lời và khi hành động đã xảy ra. Rà độ rõ, điểm trỏ, thông số, vùng an toàn và nhãn bị che ở cả hai đầu chuyển động camera.
 - [ ] Toàn timeline, đặc biệt 15 giây cuối và CTA, có chuyển động phù hợp. Footage và chữ không che hình chính.
 - [ ] Giọng và âm thanh đúng preset đã duyệt. Ảnh bìa, caption, hashtag, bảo mật, CTA và chất lượng Facebook Ready HQ theo tiêu chuẩn hiện có.
+
+## Nhãn kỹ thuật động
+
+Dùng **Dynamic Technical Annotations & Keyword Emphasis** cho video mới. Giữ điểm nhìn trên mô hình. Khi lời đọc gọi tên, cho khán giả thấy đối tượng hoặc hiện tượng trước, rồi đặt nhãn gọn bên cạnh và giữ đủ thời gian đọc. Ghi thông số theo nguồn đã xác minh. Biểu tượng là nét vector đơn giản. Dùng xanh dương cho thông tin kỹ thuật, vàng hoặc cam cho cảnh báo, đỏ cho sự cố, xanh lá cho phục hồi hay giải pháp hoàn tất và trắng cho từ khóa trung tính. Giữ nguyên màu dây và thiết bị. SFX là một cue riêng trong bản phối, chỉ thêm ở hành động hoặc từ khóa đáng nhấn.
+
+- Pipeline chuẩn gọi `planKeywordEmphasis(karaoke, scenes, fps, endFrame)` từ mốc từng từ của WAV cuối. Preset chọn cụm mang ý nghĩa hoặc thông số đã có trong lời đọc đã duyệt, ưu tiên cụm đầy đủ, giãn các lần xuất hiện và dừng trước CTA. Composition riêng có thể thêm `extraKeywords` theo kịch bản đã xác minh. Rà thủ công những từ cần nhấn và chỉnh điểm vào theo cách đọc thực tế.
+- Dùng `TechnicalAnnotations` bên ngoài canvas. Ghi `startFrame` theo cụm từ, `actionFrame` theo đúng nhịp đối tượng xuất hiện hoặc đổi trạng thái và `endFrame` theo điểm chuyển chú ý. Với cảnh SVG, truyền `anchor` theo pixel khung hình. Với cảnh 3D, gán `target` và truyền `resolveAnchor`: tính camera và điểm cục bộ của chi tiết từ cùng pose theo frame như cảnh, rồi gọi `projectAnnotationAnchor` với viewport thật và các vật chắn đục phù hợp. Tọa độ được chiếu mỗi frame. Khi mục tiêu bị che, ẩn hoặc ra khỏi khung, trả về `null`.
+- Khai báo `reserved` cho vùng karaoke, footage, sơ đồ, nội dung giao diện hoặc chi tiết khác cần tránh. Dùng `subjectBounds` khi cần giữ nhãn ngoài thân thiết bị trong khi đường chỉ vẫn trỏ về đặc điểm đang nói. Ưu tiên nhãn sự cố và thiết bị đang được giải thích. Bộ bố trí thử các phía sát điểm neo và bỏ nhãn khi hết chỗ. Mặc định tối đa ba nhãn và dùng chuyển động xuất hiện nhẹ theo frame.
+- Dùng `kind` theo vai trò: `device`, `technical`, `action`, `keyword`, `measurement`, `warning`, `status` hoặc `tracking`. Với `measurement`, khai báo nguồn, đơn vị, độ chính xác và các mẫu số đã kiểm chứng; chỉ nội suy khi phù hợp nguyên lý. Nếu thay đổi xảy ra theo bước, đặt hai mẫu ở hai frame liền nhau quanh mốc. [Component](../src/illustration/technical-annotations.tsx) · [Preset](../agent/video/technical-annotations.json)

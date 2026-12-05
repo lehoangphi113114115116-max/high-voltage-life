@@ -90,6 +90,7 @@
       "performance": "reuse-static-meshes-textures-and-environment-maps; profile-shadows-without-reducing-approved-fidelity"
     }
   },
+  "technicalAnnotations": "agent/video/technical-annotations.json",
   "referenceDrivenEngineering": {
     "name": "HVL Reference-Driven Progressive Engineering Style",
     "approvedReference": "agent/episodes/home-power/approved-reference-v2.json",

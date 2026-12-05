@@ -12,6 +12,8 @@ Dựng theo **HVL Reference-Driven Progressive Engineering Style** bằng Remoti
 
 Áp dụng **Stylized Realistic 3D Engineering**: dùng ảnh thật để chọn hình dáng, tỷ lệ và các mối nối. Dùng hình học cong, bo cạnh, PBR, đổ bóng mềm và môi trường tự nhiên theo chủ thể. Ưu tiên nội dung chính trong bố cục dọc. Chỉ dùng GLTF/GLB có nguồn và giấy phép phù hợp. Dẫn dây, ống và các tuyến nối từ đúng đầu đến đúng đích, theo tỷ lệ và vị trí lắp; làm nổi bật tuyến đang nói. Với điện dân dụng, dùng L đỏ, N xanh dương, PE xanh lá sọc vàng như quy ước minh họa. Đổi góc theo đối tượng, cho thấy tác động tại thiết bị rồi lần theo tuyến đến phụ tải và mở ra kết quả chung. Mốc nhấn hình có thể lần lượt để người xem theo dõi quan hệ nhân quả; trạng thái vật lý vẫn phải đổi đúng lúc. Bóc tách thiết bị ở góc sạch sau khi đã xác định vị trí, rồi đưa về hệ thống. [Cách triển khai và checklist](docs/production-workflow.md#kiểm-tra-trước-khi-duyệt-render)
 
+Dùng **Dynamic Technical Annotations & Keyword Emphasis** để chỉ chính xác thiết bị, nhắc hành động đã xảy ra và nhấn cụm từ cần nhớ. Bám điểm chiếu của mô hình, căn theo WAV cuối và để nhãn biến mất khi đổi đối tượng. Chỉ dùng số liệu có căn cứ, chữ ngắn, biểu tượng vector và hiệu ứng nhẹ. Màu nhãn thể hiện vai trò, độc lập với màu dây và thiết bị. [Cách dựng](docs/production-workflow.md#nhãn-kỹ-thuật-động)
+
 Chốt nội dung chính rồi thêm nguyên văn CTA:
 
 > Các bạn muốn mình làm thêm chủ đề gì thì comment cho mình biết và cho mình xin 1 follow nha.

@@ -20,8 +20,9 @@ export function reviewFrame(project, scene) {
   if (project.cta && scene === project.scenes.at(-1)) {
     area.endFrame = Math.max(area.startFrame + 1, Math.min(area.endFrame, project.cta.startFrame));
   }
+  const annotation = project.annotations?.find(item => item.sceneId === scene.id);
   const frame = overlay ? middle(overlay) : shot?.actionFrame == null
-    ? middle(area) : Math.max(middle(area), shot.actionFrame + Math.ceil(.45 * project.fps));
+    ? middle(annotation ?? area) : Math.max(middle(area), shot.actionFrame + Math.ceil(.45 * project.fps));
   // Preserve the intended shot even if rounded sentence boundaries share a frame.
   const next = project.scenes[project.scenes.indexOf(scene) + 1];
   const last = Math.min(area.endFrame - 1, (next?.pictureStartFrame ?? next?.startFrame ?? project.durationInFrames) - 1);
@@ -57,6 +58,8 @@ export function reviewDocument(project, frames) {
       ...(scene.scriptBeat?.motion ? describeMotion(scene.scriptBeat.motion, (scene.motionCues ?? [])
         .map(cue => `${timestamp(cue.frame, project.fps)}s · “${cue.phrase}” → ${cue.change}`)) : []),
       `**Hình ảnh.** ${visuals}.`,
+      ...(project.annotations ?? []).filter(item => item.sceneId === scene.id).map(item =>
+        `**Nhãn kỹ thuật.** ${timestamp(item.startFrame, project.fps)}–${timestamp(item.endFrame, project.fps)} giây · ${item.text}`),
       `**Chuyển động và chuyển cảnh.** ${motion}.`,
       `**Công thức.** ${cards.map(card => {
         const math = formulas[card.id];

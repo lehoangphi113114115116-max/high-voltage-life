@@ -8,6 +8,7 @@ import {FormulaLayer} from '../formula/FormulaLayer';
 import {FootageLayer, type FootagePlan} from '../footage/FootageLayer';
 import {ScientificShots, type ScientificScene} from './ScientificShots';
 import {ClosingCta, type ClosingCtaTiming} from './ClosingCta';
+import {TechnicalAnnotations, type TechnicalAnnotationCue} from '../illustration/technical-annotations';
 
 type KaraokeWord = {text: string; startMs: number; endMs: number};
 type ExplainerProject = {
@@ -24,6 +25,7 @@ type ExplainerProject = {
   cta?: ClosingCtaTiming;
   footage?: FootagePlan;
   formulas?: Parameters<typeof FormulaLayer>[0]['formulas'];
+  annotations?: TechnicalAnnotationCue[];
 };
 
 const videoData = currentVideo as unknown as ExplainerProject;
@@ -100,6 +102,11 @@ export const AutonomousExplainer = ({motionPreview = false, project = videoData}
   const danger = progress > 0.76;
   const reveal = interpolate(frame, [0, 22], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const pan = interpolate(progress, [0, 1], [-22, 26]);
+  const insetRects = project.footage?.clips.filter(clip => clip.rights.rightsVerified &&
+    frame >= clip.startFrame && frame < clip.endFrame).map(clip => clip.layout) ?? [];
+  const legacyTitle = plannedScenes.length ? [] : [{x: 0, y: 0, width: project.width, height: 390}];
+  const formulaRects = project.formulas?.some(formula => frame >= formula.startFrame && frame < formula.endFrame)
+    ? [{x: 260, y: 397, width: 560, height: 150}] : [];
   const isBird = project.category === 'electricity-in-life' && project.topic.toLowerCase().includes('chim');
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 30%, #173a58 0%, ${colors.navy} 54%, #050d18 100%)`, color: colors.white, overflow: 'hidden'}}>
@@ -132,6 +139,7 @@ export const AutonomousExplainer = ({motionPreview = false, project = videoData}
       {!motionPreview && <>
         <FootageLayer plan={project.footage}/>
         <FormulaLayer formulas={project.formulas}/>
+        {project.annotations && <TechnicalAnnotations cues={project.annotations} reserved={[...legacyTitle, ...insetRects, ...formulaRects]}/>}
       </>}
     </AbsoluteFill>
   );

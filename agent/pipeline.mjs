@@ -10,6 +10,7 @@ import toolManifest from './tool-manifest.json' with {type:'json'};
 import {directTools, inspectTools} from './tool-director.mjs';
 import {selectAgentSkills} from './skill-router.mjs';
 import {buildStoryboard} from './storyboard.mjs';
+import {planKeywordEmphasis} from './video/technical-annotations.mjs';
 import {splitClosing} from './video/closing.mjs';
 import {alignNarration, analyzeNarration} from './narration-timing.mjs';
 import {directFormulas} from './formula-director.mjs';
@@ -273,6 +274,7 @@ const overlayScenes = project.scenes.map(scene => ({
   startFrame: Math.max(scene.startFrame, scene.pictureStartFrame ?? scene.startFrame),
   endFrame: Math.min(scene.endFrame, scene.pictureEndFrame ?? scene.endFrame),
 }));
+project.annotations = planKeywordEmphasis(karaoke, project.scenes, fps, project.cta?.startFrame ?? durationInFrames);
 const insetLayout = autonomousFootageLayout(project.headline, false, project.scenes.some(scene => scene.visualDirection?.shot));
 project.formulas = insetLayout ? directFormulas({scenes:overlayScenes,words:karaoke,research,fps,policy:visualDefaults.formulaDirector}) : [];
 const formulaScenes = new Set(project.formulas.map(card=>card.sceneId));

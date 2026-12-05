@@ -23,6 +23,8 @@ Dự án Remotion, React và Three.js trên Codex Cloud. Khi mở môi trường
 - **Continuous Visual Motion** đến khung hình cuối, kể cả tổng kết và CTA. Giữ chuyển động có chủ đích ở thiết bị, hiện tượng, camera hoặc môi trường. Với góc máy cố định, duy trì chuyển động chủ thể. Rà toàn timeline và riêng 15 giây cuối bằng kiểm tra hình gần như bất động của V5.0, sau đó xác minh các khoảng bị đánh dấu trước khi bàn giao.
 - **Hybrid 3D + Real Footage Support** dùng ảnh hoặc video thật có quyền tái sử dụng, đặt trong khung phụ cạnh bộ phận 3D đang được nhắc tới. Chỉ chèn khi ảnh giúp đối chiếu hình dáng, cấu tạo hoặc vị trí lắp. Giữ rõ chủ thể, phụ đề, CTA và chuyển động chính. Ảnh tĩnh chuyển động nhẹ, footage tắt tiếng và hiển thị ghi công theo nguồn.
 
+- **Dynamic Technical Annotations & Keyword Emphasis** là mặc định cho tập mới. Gắn nhãn tên, hành động và thông số đã kiểm chứng vào đúng đối tượng và mốc WAV; nhãn hành động chờ mô hình đổi trạng thái. Giữ khoảng 1–3 nhãn dễ đọc, tránh phụ đề, giao diện mạng xã hội và phần cấu tạo đang giải thích. Dùng [preset](agent/video/technical-annotations.json) và [hướng dẫn tích hợp](docs/production-workflow.md#nhãn-kỹ-thuật-động).
+
 ## HVL Direct Render Protocol
 
 - Khi hình, voiceover và timeline đã được duyệt và người dùng nói “Duyệt, render” hoặc yêu cầu tương đương, vào FINAL RENDER MODE ngay.

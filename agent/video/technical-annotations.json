@@ -1,0 +1,13 @@
+{
+  "name": "Dynamic Technical Annotations & Keyword Emphasis",
+  "enabled": true,
+  "maxVisible": 3,
+  "safeInsets": {"left": 0.06, "right": 0.15, "top": 0.12, "bottom": 0.24},
+  "keywordMinimumSeconds": 0.85,
+  "keywordHoldSeconds": 1.3,
+  "keywordCooldownSeconds": 4,
+  "keywords": [
+    "bảo vệ tác động", "dòng điện rò", "mắc song song", "mắc nối tiếp",
+    "ngắn mạch", "quá tải", "mất điện", "khôi phục cấp điện"
+  ]
+}
