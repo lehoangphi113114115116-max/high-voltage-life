@@ -48,9 +48,11 @@ const ShotArtwork = ({scene, frame, fps, intro}: {scene: ScientificScene; frame:
   const age = Math.max(0, frame - start);
   const seconds = (scene.pictureStartFrame == null ? age : frame) / fps;
   const staged=intro?Math.min(1,(intro.index+intro.progress)/5):undefined;
-  const move = staged ?? (cameraPacing === 'controlled-cinematic'
+  const moveBase = cameraPacing === 'controlled-cinematic'
     ? motionProgress(age, 0, Math.max(1, Math.min(length*.65, fps*2.6)))
-    : scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24));
+    : scene.pictureStartFrame == null ? motionProgress(age, 0, Math.max(1, length)) : .5 + .5 * Math.sin(seconds * .24);
+  const settle=staged==null?1:motionProgress(frame,8.65*fps,10*fps);
+  const move=staged==null?moveBase:staged+(moveBase-staged)*settle;
   const land = action === 'land' ? motionProgress(age, 0, Math.min(fps, Math.max(1, length))) : 1;
   const opening = motionProgress(frame, actionFrame ?? scene.startFrame, (actionFrame ?? scene.startFrame) + .45 * fps);
   if (renderer === 'breaker-contact-3d') return <ContactCutaway opening={opening} cameraProgress={move} cameraSweep={direction?.cutawaySweep}/>;

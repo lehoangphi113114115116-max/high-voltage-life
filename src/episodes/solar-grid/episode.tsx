@@ -311,9 +311,10 @@ const office=view([-8.92,5.09,9.57],[-5.21,2.62,2.17],42);
 const living=view([-2.78,4.25,10.72],[-1.65,1.21,1.21],42);
 const roof=view([1.65,8.9,11.75],[-.67,2.75,-1.44],40);
 const both=view([2.88,10.93,23.00],[-2.16,1.49,.56],44);
+const traceBoth=view([4.18,10.23,21.30],[-1.72,1.48,.55],44);
 function openingPose(frame:number){
   const second=frame/fps;
-  const poses=[office,living,roof,roof,both,both,views[1]];
+  const poses=[office,living,roof,roof,both,traceBoth,views[1]];
   const route=[0,revealSolar,shortage,shortage+1.0,meet+.9,rebuild,openingEnd/fps];
   const current=Math.max(0,route.findLastIndex(time=>time<=second));
   const from=Math.min(current,poses.length-2);

@@ -30,7 +30,11 @@ try{
         imageFormat:'png',output:join(work,`check-${mode}-${frame}.png`)});
     }
   }else{
-    for(const [mode,frames] of [['full',[0,cut-1]],['bands',[cut,timing.durationInFrames-1]]]){
+    const tail=process.argv.includes('--opening-tail');
+    const question=timing.captions.find(c=>c.words.slice(0,5).map(w=>w.text).join(' ')==='Và làm sao hai nguồn');
+    const patchStart=Math.ceil((question.start+.90)*fps);
+    for(const [mode,frames] of (tail?[['full',[patchStart,cut-1]]]:
+      [['full',[0,cut-1]],['bands',[cut,timing.durationInFrames-1]]])){
       if(process.argv.includes('--only-opening')&&mode!=='full')continue;
       if(process.argv.includes('--only-bands')&&mode!=='bands')continue;
       const inputProps={mode};
@@ -42,7 +46,7 @@ try{
       const total=frames[1]-frames[0]+1;
       let mark=0;
       await renderMedia({...common,composition,inputProps,frameRange:frames,
-        outputLocation:join(work,mode==='full'?'opening.mp4':'bands.mp4'),codec:video.codec,crf:mode==='full'?video.crf:10,
+        outputLocation:join(work,mode==='full'?(tail?'opening-tail.mp4':'opening.mp4'):'bands.mp4'),codec:video.codec,crf:mode==='full'?video.crf:10,
         pixelFormat:video.pixelFormat,colorSpace:video.colorSpace,x264Preset:renderer.x264Preset,
         muted:true,imageFormat:renderer.imageFormat,concurrency:renderer.concurrency,onProgress:({renderedFrames})=>{
           if(renderedFrames>=mark+120||renderedFrames===total&&mark!==total){
