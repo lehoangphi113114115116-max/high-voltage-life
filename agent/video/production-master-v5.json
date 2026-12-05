@@ -3,7 +3,7 @@
   "name": "HVL Production Master V5.0",
   "voice": {
     "preset": "energetic-science-storyteller-v2",
-    "speed": 1.0418625,
+    "speed": 1.01115,
     "maxDirectedPauseMs": 900,
     "pacing": {
       "phraseMs": [
@@ -42,9 +42,9 @@
     "modelManifest": "cloud/tts-models.json",
     "dependencies": "cloud/tts-requirements.lock",
     "expressiveProfile": "voice/config/energetic-science-storyteller-v2.json",
-    "effectiveReference": "agent/episodes/aviation-marker/approved-engineering-v2.json",
+    "effectiveReference": "agent/episodes/home-power/approved-reference-v2.json",
     "baselineSpeed": 0.945,
-    "speedMultiplier": 1.1025
+    "speedMultiplier": 1.07
   },
   "editing": {
     "sequence": [
