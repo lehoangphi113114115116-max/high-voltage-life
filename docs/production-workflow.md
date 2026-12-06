@@ -86,17 +86,17 @@ Nếu chỉ cập nhật phong cách/storyboard, kiểm tra cú pháp, dữ li�
 
 ## Kiểm tra trước khi duyệt render
 
-Dùng [hồ sơ nguồn của bản điện trong nhà](../agent/episodes/home-power/reference-v2.md) làm mẫu đối chiếu ảnh và bản vẽ. Với mỗi thiết bị mới, ghi hình dáng, tỷ lệ, cấu tạo, vật liệu, vị trí lắp, đầu kết nối và nguyên lý trước khi dựng. Dùng hình học bo cạnh, extrude hoặc tube cho phần có hình dáng đặc trưng. Tham chiếu [mô hình và thành phần đã duyệt](../agent/episodes/home-power/approved-reference-v2.json).
+Dùng [quy trình dựng 3D theo tài liệu tham chiếu](visual-direction.md#quy-trình-dựng-3d-theo-tài-liệu-tham-chiếu) từ nghiên cứu đến storyboard và đối chiếu mô hình. [Hồ sơ nguồn điện trong nhà](../agent/episodes/home-power/reference-v2.md) và [các thành phần đã duyệt](../agent/episodes/home-power/approved-reference-v2.json) là ví dụ đã triển khai trong repo.
 
 - Dùng `engineeringRoute` với đầu nối và các điểm bám vách, rãnh hoặc giá đỡ đã xác định. Kiểm tra khoảng hở và giao cắt ở góc tổng lẫn góc cận. Chỉ dùng đường võng cho khoảng vượt phù hợp. Với điện dân dụng, `residentialWireColors` dùng đỏ L, xanh dương N và xanh lá sọc vàng PE làm quy ước minh họa. Với chủ đề khác, đối chiếu màu theo tài liệu. Tách trạng thái có điện áp, dòng tải, mạch ngắt và dòng sự cố. Chỉ mô phỏng dòng tải trên đường kín có tải, đúng tính chất AC hoặc DC của mạch.
 - Dùng `engineeringCameraMove` để nội suy vị trí, điểm nhìn và FOV theo mốc lời thoại. Định vị toàn hệ thống, theo tuyến, cận chi tiết khi cần, rồi quay lại để người xem thấy kết quả. Giữ chuyển động trên chủ thể hoặc môi trường khi giữ góc. Khi bóc tách, định vị thiết bị trước, cô lập chi tiết trên nền sạch và đưa trở lại đúng vị trí sau lời giải.
 - Lấy mốc cụm từ từ WAV cuối, rồi lưu `scenes`, `cues` và mốc phụ đề/CTA như [timeline đã duyệt](../src/episodes/home-power/timing.json). Đặt vấn đề, cho thấy vấn đề, thêm giải pháp đúng cụm từ, chạy mô phỏng và giữ hình cho thấy kết quả trước câu hỏi sau. Khi thiết bị bảo vệ tác động, đồng bộ tiếp điểm, trạng thái dòng tải và thiết bị phía sau. Camera hoặc highlight có thể theo tuyến sau đó như chỉ dấu quan sát.
 - Tách hình học, trạng thái hệ thống và bố cục cảnh như `architecture.tsx`, `electrical.tsx`, `world.tsx` và `episode.tsx`. Dùng `Bevel` và `EngineeringLighting` cho hình học bo cạnh, vật liệu PBR và ánh sáng môi trường. Rà bóng mềm, độ tương phản, độ sâu và Ambient Occlusion khi phù hợp. Dùng inset footage đúng bộ phận khi có quyền phù hợp.
 
-- [ ] Từng thiết bị đã đối chiếu ảnh thật và tài liệu. Cấu tạo, tỷ lệ, vật liệu, vị trí và hoạt động đúng mô hình đã chọn.
-- [ ] Tuyến nối đúng hai đầu, có tỷ lệ và khoảng hở hợp lý. Màu kỹ thuật nhất quán, bố cục dễ đọc.
-- [ ] Camera có đối tượng và điểm đến rõ. Cận cảnh vẫn cho người xem nhận ra vị trí thiết bị trong hệ thống.
-- [ ] Thiết bị và hành động xuất hiện đúng cụm lời. Chuyển cảnh thể hiện nhân quả và cho thấy kết quả trước vấn đề tiếp theo.
+- [ ] Hồ sơ ghi biến thể, trang/hình hoặc timestamp nguồn. Cấu tạo, tỷ lệ, vật liệu, vị trí lắp và chuyển động đúng phạm vi đã kiểm chứng. Mặt cắt nguyên lý ghi rõ phạm vi minh họa.
+- [ ] Asset tái sử dụng phù hợp mẫu. Trục xoay/trượt, điểm neo, khớp chuyển động và hai đầu tuyến nối đúng vị trí. Kiểm tra xuyên hình và khoảng hở ở cả trạng thái trước và sau.
+- [ ] Camera có điểm nhìn, đích đến và chuyển động rõ. Với cảnh bóc tách, định vị chi tiết trước khi mở, mô phỏng hoạt động, lắp lại rồi trở về toàn cảnh.
+- [ ] Thiết bị và hành động xuất hiện đúng frame từ WAV cuối. Chuyển cảnh theo nhân quả và cho thấy kết quả trước vấn đề tiếp theo.
 - [ ] Có hành động từ frame đầu và diễn biến phù hợp khoảng mỗi 1–2 giây trong 10 giây đầu. Bản mới dùng nhãn chọn lọc, câu hỏi ngắn, tối đa ba nhãn và vùng hiển thị an toàn.
 - [ ] Nhãn xuất hiện đúng cụm lời và khi hành động đã xảy ra. Rà độ rõ, điểm trỏ, thông số, vùng an toàn và nhãn bị che ở cả hai đầu chuyển động camera.
 - [ ] Toàn timeline, đặc biệt 15 giây cuối và CTA, có chuyển động phù hợp. Footage và chữ không che hình chính.

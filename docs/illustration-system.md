@@ -1,6 +1,6 @@
 # Phương pháp dựng hình dùng chung
 
-Phong cách: **Colorful Technical Animation**. Entry point: `src/illustration/index.ts`. Stack chính dùng Remotion, React và SVG. Cảnh cần giải thích khoảng hở hoặc chuyển động tiếp điểm theo trục có thể dùng Three.js. Mọi animation phụ thuộc frame/fps, không dùng CSS animation, đồng hồ thực hoặc random không seed.
+Phong cách mặc định là **HVL Reference-Driven Progressive Engineering Style**. Dùng Three.js và React Three Fiber cho mô hình kỹ thuật, SVG cho sơ đồ và Remotion để điều khiển timeline. Mọi animation phụ thuộc frame/fps. Tra `src/illustration/index.ts`, các module 3D và Asset Registry trước khi tạo component. [Quy trình dựng 3D](visual-direction.md#quy-trình-dựng-3d-theo-tài-liệu-tham-chiếu)
 
 ## Nguồn và phạm vi trích xuất
 
@@ -19,18 +19,21 @@ V2 sinh một chuỗi SVG hoàn chỉnh theo frame. Giữ bản đó làm ví d�
 | Điện | `EnergyWire`: dây và hạt cùng hình học, chiều/độ võng/trạng thái mang điện; `CurrentFlow`, `ContactSwitch`, `Arc` |
 | Môi trường | `Cloud`, `Tree`, `Smoke`; chỉ bật khói ở nguồn khói có cơ sở |
 | Đối tượng đã có | `PowerPlant`, `Transformer`, `GridTower`, `House`, `BirdIllustration`, `TransmissionPole` |
-| Nhãn | `TechnicalLabel`, `TechnicalPanel`, `Watermark`; dùng karaoke hiện có cho subtitles |
+| Vật liệu và chi tiết 3D | `engineeringMaterials`, `Bevel`, `EngineeringLighting`, `surfaceTexture` trong `engineering-look.tsx` |
+| Tuyến nối và camera 3D | `engineeringRoute`, `residentialWireColors`, `engineeringCameraMove` trong `engineering-layout.ts` |
+| Mặt cắt và lộ dần | `ContactCutaway` cho tiếp điểm nguyên lý, `SceneReveal` cho chuyển cảnh và `DynamicOpeningSequence` cho nhịp mở đầu theo frame |
+| Nhãn và nhận diện | `TechnicalAnnotations`, `DeviceLabel`, `ActionLabel`, `TrackingSticker`, `SmartKeyword`, `AnimatedMicroIcon`, `Watermark`. Video mới bỏ karaoke |
 
 `ContactSwitch` là biểu tượng nguyên lý, `Arc` là hiệu ứng minh họa có cửa sổ active do caller quyết định. Không coi chúng là mô phỏng hồ quang/SF6 hoặc cấu tạo hãng. Hạt vàng biểu diễn truyền năng lượng quy ước, không phải electron chạy một chiều trong AC; khi ngắt phải dừng/ẩn dòng phù hợp trạng thái. Timeline SF6 v2 dài nhiều giây chỉ nhằm giải thích, không dùng như thời gian cắt thật. `BirdIllustration` hiện mới có bob; nếu chủ đề cần bay, bổ sung chuyển động cánh/quỹ đạo vào component đó, không khẳng định đã có tính năng bay hoàn chỉnh.
 
 ## Quy trình dùng cho chủ đề tiếp theo
 
-1. Đọc cấu hình `agent/visual-defaults.json` và storyboard theo timestamp audio. Mỗi câu xác định sự kiện/đối tượng/chuyển trạng thái cần thấy; không áp số cảnh cố định.
-2. Tìm component trong entry point; chỉ thêm loại đối tượng hoặc hành động còn thiếu. Đối tượng phải nhận props vị trí/trạng thái để điều khiển độc lập.
-3. Ghép lớp bằng `IllustrationScene`, dùng `ParallaxLayer` cho bối cảnh. Dùng SVG gradients/highlights/shadows để có chiều sâu; camera hỗ trợ, không thay hoạt cảnh đối tượng.
-4. Animate bằng frame/fps và props trạng thái. Dùng `EnergyWire` để hạt luôn bám dây kể cả dây chéo/võng; chọn nguồn/tải và trạng thái mang điện theo câu chuyện.
-5. Đặt `SceneReveal` ở ranh giới ý, giữ overlap đủ mượt. Chỉ hiện nhãn ngắn/công thức cần thiết đúng câu; labels/karaoke nằm ngoài world camera.
-6. Tái sử dụng TTS/karaoke/render hiện có. Kiểm tra component mới và điểm tích hợp; chỉ render khi nhiệm vụ yêu cầu video.
+1. Đọc `agent/visual-defaults.json`, hồ sơ nguồn và storyboard. Với mỗi hành động, xác định chi tiết, trạng thái trước/sau và vị trí người xem cần nhìn.
+2. Tra [Asset Registry](../agent/optimizer/asset-registry.json) và các module có sẵn. Với cụm cần mô phỏng, truyền props trạng thái và đặt pivot/điểm neo ở vị trí vật lý. Chỉ bổ sung chi tiết còn thiếu.
+3. Xếp tiền cảnh, trung cảnh và hậu cảnh trong cùng hệ tọa độ. Dùng `IllustrationScene` và `ParallaxLayer` khi cần diễn giải bằng SVG nhiều lớp. Camera theo đối tượng và có mốc quay về toàn cảnh.
+4. Lấy frame từ WAV cuối. Cập nhật cơ cấu, dây/ống và trạng thái tuyến theo cùng mốc. Với sơ đồ SVG, `EnergyWire` giữ hạt bám dây theo cấu hình của cảnh. Chỉ chạy hiệu ứng khi trạng thái điện tương ứng đã được xác minh.
+5. Nối cảnh theo diễn biến. Đặt nhãn chọn lọc ngoài world camera và dùng điểm chiếu theo frame để bám vật thể. Đưa bộ phận trở về vị trí sau khi bóc tách.
+6. Kiểm tra component, khóa mốc hành động theo WAV và dùng Direct Render sau khi được duyệt.
 
 Ví dụ có JSX hoàn chỉnh: `src/examples/ReusableIllustrationExample.tsx` (không đăng ký preview). Cách import:
 

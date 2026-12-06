@@ -84,6 +84,7 @@
       "geometry": "reference-led-curved-beveled-with-mechanical-fittings",
       "materials": "PBR-with-surface-texture-and-material-specific-roughness",
       "lighting": "soft-shadow-and-environment-fill",
+      "technicalNpr": "optional-subtle-cel-shading-or-outlines-for-readability",
       "environment": "sculpted-terrain-local-vegetation-and-architecture",
       "library": "src/illustration/engineering-look.tsx",
       "review": "representative-reference-and-geometry-check-before-render",
@@ -105,8 +106,10 @@
   "referenceDrivenEngineering": {
     "name": "HVL Reference-Driven Progressive Engineering Style",
     "approvedReference": "agent/episodes/home-power/approved-reference-v2.json",
-    "workflow": "docs/production-workflow.md#kiểm-tra-trước-khi-duyệt-render",
+    "workflow": "docs/visual-direction.md#quy-trình-dựng-3d-theo-tài-liệu-tham-chiếu",
     "helper": "src/illustration/engineering-layout.ts",
+    "referenceSources": ["real-equipment-photos", "manufacturer-catalogue", "assembly-and-section-drawings", "schematics", "operating-footage"],
+    "modelingPlan": ["verified-variant-and-source-locators", "reuse-or-build", "parts-and-materials", "pivots-and-connections", "before-and-after-states", "camera-and-action-cues"],
     "referenceChecks": [
       "shape",
       "proportions",
@@ -132,8 +135,8 @@
       "observe-result"
     ],
     "transition": "cause-device-state-route-load-result-without-implying-camera-speed-propagation",
-    "sync": "phrase-level-from-final-voiceover",
-    "cutaway": "locate-highlight-isolate-explain-operate-return"
+    "sync": "frame-driven-from-final-voiceover-with-before-and-after-states",
+    "cutaway": ["establish", "highlight", "expose", "simulate", "reassemble", "return-to-context"]
   },
   "basedOn": "agent/video/cinematic-engineering-v3.json",
   "storytelling": "agent/video/story-policy.json",
