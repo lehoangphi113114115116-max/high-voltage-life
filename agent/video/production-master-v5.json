@@ -176,8 +176,19 @@
   },
   "postRenderDelivery": {
     "provider": "google-drive",
-    "folderPath": ["My Drive", "HIGH VOLTAGE LIFE", "Video thành phẩm"],
+    "folderPath": ["My Drive", "HIGH VOLTAGE LIFE"],
     "trigger": "verified-final-mp4",
-    "publicSharing": false
+    "topicFolderTemplate": "STT - Tên chủ đề",
+    "reuseTopicFolderOnRevision": true,
+    "files": {
+      "video": "Video.mp4",
+      "cover": "Anh-bia.jpg",
+      "caption": "Caption-va-hashtag.txt"
+    },
+    "cover": {"aspectRatio": "9:16", "titleAlignment": "center"},
+    "caption": {"language": "vi", "hashtags": {"min": 3, "max": 4}},
+    "revisionCleanup": "trash-old-mp4-after-verified-and-link-sent",
+    "publicSharing": false,
+    "autoPublish": false
   }
 }

@@ -54,10 +54,17 @@ Chia cảnh theo nội dung và timestamp lời đọc. Ghi lớp chính, phụ,
 - Tái sử dụng Quốc Tuấn và Three.js của dự án. Dịch vụ trả phí cần chấp thuận rõ ràng.
 - Không ghi secret, token hoặc thông tin xác thực vào repository.
 - TokenEconomizer: chỉ cài khi phiên bản Codex nằm trong dải upstream đã kiểm thử và hook trust có thể xác minh bằng status. Khi bị ngoài dải, không cài giả, không tự prune tool và không bật model side-call; tham khảo `docs/token-economizer.md`. Dùng `PROJECT_STATUS.md` làm bộ nhớ dự án tạm thời.
-- Bàn giao MP4: không commit file lớn. Dùng `agent/deliver-video.mjs` để tạo bản fast-start từ file đã render; artifact Cloud là kênh chính, Release chỉ là dự phòng khi quyền upload được xác minh.
+- Bàn giao theo [quy trình Google Drive](#bàn-giao-thành-phẩm-lên-google-drive). Giữ tệp video lớn ngoài Git. Khi cần chuẩn hóa fast-start cục bộ, dùng `agent/deliver-video.mjs` với tệp đã render.
 - GitHub Actions artifact: dùng `.github/workflows/video-artifact.yml` cho các video có đủ asset nguồn trong CI; không giả định workflow có thể đọc file chỉ tồn tại trong workspace Codex.
 - Không gửi mẫu giọng ra ngoài, kích hoạt Voice Cloning hoặc đổi `voice/config/voice-profile.example.json` khỏi trạng thái `disabled` nếu chưa có xác nhận quyền sử dụng và chấp thuận dịch vụ/chi phí của người dùng.
 - Giữ Voice ID và API key trong biến môi trường hoặc secret store; không commit các giá trị này.
+
+## Bàn giao thành phẩm lên Google Drive
+
+1. Sau khi MP4 dọc 9:16 đạt QC, dùng chính tệp đó. Tra `My Drive/HIGH VOLTAGE LIFE/` qua tài khoản Drive đang kết nối và giữ chế độ riêng tư. Tìm thư mục của chủ đề trước khi tạo. Với chủ đề mới, dùng số thứ tự kế tiếp trong các thư mục đã đánh số và đặt tên `STT - Tên chủ đề`. Giữ thư mục và số thứ tự khi sửa.
+2. Chỉ giữ ba tệp thành phẩm trong thư mục. Dùng `Video.mp4` cho MP4 đạt QC, `Anh-bia.jpg` cho ảnh JPEG 9:16 có tiêu đề ở giữa, và `Caption-va-hashtag.txt` (UTF-8) cho caption ngắn bằng tiếng Việt, xuống dòng rồi ghi 3–4 hashtag đúng chủ đề. Cập nhật ảnh bìa và caption tại chỗ khi đã có tệp cùng tên. Giữ preview và tệp dựng ở workspace.
+3. Với bản sửa, tải MP4 mới lên trước và giữ bản cũ cho đến khi kiểm tra xong. Xác minh đúng thư mục, kích thước, checksum nếu Drive trả về và thử mở qua kết nối Drive. Khi bản đã có sẵn trên Drive và checksum trùng, dùng lại tệp đó. Nếu gặp lỗi, giữ bản đã kiểm tra ở workspace và thử lại bước bàn giao với chính tệp đó.
+4. Gửi liên kết thư mục và video trong cuộc chat, đính kèm ảnh bìa. Sau khi đã gửi liên kết bản mới và xác minh mở được, chỉ đưa MP4 cũ đã xác định của cùng chủ đề vào Thùng rác để có thể khôi phục. Kiểm tra lại danh sách ba tệp đích. Gửi caption và hashtag trong một tin nhắn riêng. Giữ quyền Drive riêng tư và để người dùng tự đăng video.
 
 ## Kiểm tra khi thay đổi video
 

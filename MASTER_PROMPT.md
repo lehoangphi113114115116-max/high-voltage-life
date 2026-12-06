@@ -24,6 +24,8 @@ Chốt nội dung chính rồi thêm nguyên văn CTA:
 
 Chỉ đặt SFX có chức năng kể chuyện tại mốc hành động, để giọng dẫn luôn rõ. Duck lớp phụ khi chồng tiếng và đo bản master stereo trước khi duyệt. Mục tiêu −14 LUFS, true peak đầu ra tối đa −1 dBTP. Dùng [Facebook Ready HQ](agent/video/facebook-ready-hq-v5.json) để xuất bản.
 
+Bàn giao bản đạt vào một thư mục `STT - Tên chủ đề` dưới `My Drive/HIGH VOLTAGE LIFE/`. Giữ `Video.mp4` dọc 9:16, `Anh-bia.jpg` dọc 9:16 có tiêu đề giữa và `Caption-va-hashtag.txt` có caption tiếng Việt ngắn, xuống dòng trước 3–4 hashtag. Dùng lại thư mục khi sửa. Giữ Drive riêng tư và bàn giao qua chat để người dùng tự đăng. [Quy trình bàn giao](docs/production-workflow.md#bàn-giao-thành-phẩm-lên-google-drive)
+
 Trước khi gửi bản duyệt, rà sức hút của hook, mật độ câu hỏi, mối nối giữa lời giải và câu hỏi sau, bằng chứng kỹ thuật, thay đổi 3D, thời gian quan sát và tương phản giọng. Chỉnh đúng nhịp chưa đạt. Trình ba hook đã chấm, hook đề xuất, câu hỏi và lời giải, storyboard kèm cảnh 3D, CTA và checklist. Nếu đã có lời thoại hoặc người dùng yêu cầu bộ duyệt trọn vẹn, bàn giao cùng giọng và ảnh đại diện trong một lượt. Khi bộ duyệt đầy đủ đã được xác nhận và người dùng yêu cầu render, áp dụng [HVL Direct Render Protocol](AGENTS.md#hvl-direct-render-protocol).
 ## Hybrid 3D + Real Footage Support
 
