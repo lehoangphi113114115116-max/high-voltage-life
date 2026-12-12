@@ -13,7 +13,7 @@ import {buildStoryboard} from './storyboard.mjs';
 import {planDynamicOpening, planKeywordEmphasis, planQuestionStickers} from './video/technical-annotations.mjs';
 import {checkVisualMotion} from './video/check-visual-motion.mjs';
 import {splitClosing} from './video/closing.mjs';
-import {alignNarration, analyzeNarration} from './narration-timing.mjs';
+import {lockNarration,bindVoiceTimeline,verifyVoiceTimeline,approveDelivery} from './video/voice-first.mjs';
 import {directFormulas} from './formula-director.mjs';
 import {directFootage} from './footage/director.mjs';
 import {autonomousFootageLayout} from './footage/layout.mjs';
@@ -135,12 +135,18 @@ function remotionArgs(project, runDir) {
     '--is-production=false'];
 }
 
+function voiceClock(project) {
+  return {
+    durationInFrames:project.durationInFrames,
+    scenes:project.scenes.map(scene=>scene.startFrame/project.fps),
+    tracks:{scenes:project.scenes,annotations:project.annotations,opening:project.opening,cta:project.cta},
+    voiceFirst:project.voiceFirst,
+  };
+}
+
 async function renderProject(project, runDir) {
-  if (project.narrationTiming?.mode === 'continuous') {
-    const {beats, profile} = project.narrationTiming;
-    const {pacing} = analyzeNarration(resolve(root, 'public', project.audioPath), beats, profile);
-    if (pacing.status === 'revise') throw new Error('Không phát hiện lời đọc trong WAV trước khi xuất. Kiểm tra nguồn âm thanh rồi gửi bản duyệt mới.');
-  }
+  const master = resolve(root,'public',project.audioPath);
+  const voiceFirst = await verifyVoiceTimeline(master,voiceClock(project),project.fps);
   const output = resolve(root, 'out', `hvl-agent-${slug}.mp4`);
   const [entry, id, ...options] = remotionArgs(project, runDir);
   checkRenderTypes({root, runDir, entry});
@@ -152,9 +158,11 @@ async function renderProject(project, runDir) {
     if(qc.openingMotion.intervals.length)throw new Error('Rà lại chuyển động 10 giây đầu: '+JSON.stringify(qc.openingMotion.intervals));
   }
   const report = {status: 'passed', topic, output, audioDuration: project.audioDurationMs / 1000, durationInFrames: project.durationInFrames, annotationCues: project.annotations?.length ?? 0, narrationPacing: project.narrationTiming?.pacing, footage:{selected:project.footage.clips.length,requiresEditorialReview:project.footage.requiresEditorialReview,manifest:resolve(runDir,'footage-manifest.json'),credits:resolve(runDir,'footage-credits.txt')}, ...qc};
+  const receipt = resolve(runDir,'voice-first-delivery.json');
+  report.voiceFirst = await approveDelivery(output,voiceFirst,receipt);
   await writeFile(resolve(runDir, 'qc.json'), `${JSON.stringify(report, null, 2)}\n`);
   if (process.env.HVL_DRIVE_ENABLED === '1') {
-    try { console.log(JSON.stringify({delivery: await uploadVideo(output)})); }
+    try { console.log(JSON.stringify({delivery: await uploadVideo(output,receipt)})); }
     catch (error) { console.error(`Bàn giao Drive chưa thành công: ${error.message}`); process.exitCode = 1; }
   }
   console.log(JSON.stringify({status: 'completed', topic, category: project.category, output,
@@ -234,12 +242,9 @@ const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const {fps, width, height} = production;
 const voiceReport = JSON.parse(await readFile(resolve(runDir, 'voice.report.json'), 'utf8'));
 const beats = voiceReport.narration?.beats ?? [];
-const {duration: audioDuration, active, pacing} = analyzeNarration(audioPath, beats, voiceReport.narration?.profile);
-await writeFile(resolve(runDir, 'voice-pacing.json'), JSON.stringify(pacing, null, 2) + '\n');
-if (pacing.status === 'revise') throw new Error('Không phát hiện lời đọc trong WAV. Kiểm tra nguồn âm thanh trước khi dựng hình.');
-if (pacing.status === 'review') console.warn('Nghe lại các mốc trong voice-pacing.json để đánh giá nhịp kể. Giữ khoảng nghỉ có chủ đích.');
-const durationInFrames = Math.ceil((audioDuration + 0.35) * fps);
-const alignment = alignNarration(manifest.displayText, beats, {duration: audioDuration, active});
+const {duration: audioDuration,pacing,lock,...alignment} = await lockNarration(audioPath,voiceReport);
+await writeFile(resolve(runDir,'voice-pacing.json'),JSON.stringify(pacing,null,2)+'\n');
+const durationInFrames = Math.ceil((audioDuration + .35) * fps);
 const {karaoke} = alignment;
 const closing = splitClosing(plan.beats, karaoke, fps, durationInFrames);
 await copyFile(audioPath, resolve(publicDir, 'voice.wav'));
@@ -301,6 +306,7 @@ project.skillRouting = selectAgentSkills({topic,category:profile.id,visualMode:p
 await writeFile(resolve(runDir,'tool-plan.json'),`${JSON.stringify(project.toolPlan,null,2)}\n`);
 await writeFile(resolve(runDir,'footage-manifest.json'),`${JSON.stringify(project.footage,null,2)}\n`);
 await writeFile(resolve(runDir,'footage-credits.txt'),project.footage.clips.map(c=>`${c.rights.attribution}\nModifications: ${c.rights.modifications}`).join('\n\n')+'\n');
+project.voiceFirst = await bindVoiceTimeline(lock,resolve(root,'public',project.audioPath),voiceClock(project),fps);
 await writeFile(resolve(runDir, 'project.json'), `${JSON.stringify(project, null, 2)}\n`);
 await writeFile(resolve(runDir, reviewNames.props), `${JSON.stringify({project}, null, 2)}\n`);
 

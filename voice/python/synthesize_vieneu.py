@@ -145,6 +145,9 @@ def main() -> None:
         directed = profile == "science-storytelling-v2" or expressive
         cursor = 0
         previous_tail = 0
+        previous_level = None
+        if continuous:
+            import parselmouth
         for index, beat in enumerate(beats):
             rate = min(1.25, max(0.8, speed * float(beat["speedFactor"])))
             waveform = tts.infer(beat["spokenText"], voice=voice, **sampling)
@@ -196,13 +199,33 @@ def main() -> None:
                     if pad:
                         sections.append(np.zeros(pad, dtype=np.float32))
                         cursor += pad
+                # Maintain a stable voice level between independently inferred sentences.
+                # Smooth only large take-to-take changes, preserving tonal contours and timestamps.
+                voiced = samples[np.abs(samples) >= .015]
+                if voiced.size:
+                    level = 10 * np.log10(np.mean(np.square(voiced)))
+                    if previous_level is not None:
+                        delta = previous_level - level
+                        correction = np.clip(delta - np.sign(delta) * 3, -2.5, 2.5) if abs(delta) > 3 else 0.
+                        samples = samples * (10 ** (correction / 20))
+                        level += correction
+                    previous_level = level
                 previous_tail = samples.size - audible[-1] - 1
+            register_hz = None
+            if continuous:
+                pitch = parselmouth.Sound(samples, sampling_frequency=sample_rate).to_pitch(
+                    time_step=.02, pitch_floor=65, pitch_ceiling=300)
+                voiced_hz = pitch.selected_array["frequency"]
+                voiced_hz = voiced_hz[voiced_hz > 0]
+                if voiced_hz.size >= 5:
+                    register_hz = round(float(np.median(voiced_hz)), 2)
             sections.append(samples)
             beat_timings.append({
                 "role": beat["role"], "displayText": beat["displayText"],
                 "startMs": round(cursor * 1000 / sample_rate),
                 "endMs": round((cursor + samples.size) * 1000 / sample_rate),
                 "speed": round(rate, 4),
+                **({"registerHz": register_hz} if register_hz is not None else {}),
                 **({"pauseAfterMs": beat["pauseAfterMs"], "pauseAfterReason": beat["pauseAfterReason"]}
                    if continuous and "pauseAfterReason" in beat else {}),
                 **({"contour": beat["contour"]} if expressive else {}),

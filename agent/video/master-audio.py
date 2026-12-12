@@ -21,8 +21,13 @@ def main():
     parser.add_argument("voice", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--effects", type=Path)
+    parser.add_argument("--intentional-pauses", type=Path)
     parser.add_argument("--preset", type=Path, default=PRESET)
     args = parser.parse_args()
+    gate = ["node", str(Path(__file__).with_name("voice-first.mjs")), "check", str(args.voice)]
+    if args.intentional_pauses:
+        gate.append(str(args.intentional_pauses))
+    subprocess.run(gate, check=True, stdout=subprocess.DEVNULL)
     cfg = json.loads(args.preset.read_text())["audio"]
     norm = f"loudnorm=I={cfg['targetLufs']}:TP={cfg['masterTruePeak']}:LRA={cfg['loudnessRange']}"
     inputs = ["-i", args.voice]

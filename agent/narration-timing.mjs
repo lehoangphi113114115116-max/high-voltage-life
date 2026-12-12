@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import direction from '../voice/config/narration-direction.json' with {type: 'json'};
 import energetic from '../voice/config/energetic-science-storyteller-v2.json' with {type: 'json'};
-import master from './video/production-master-v4.json' with {type: 'json'};
+import master from './video/production-master-v5.json' with {type: 'json'};
 
 function pauseContext(startMs, endMs, beats) {
   const index = beats.findIndex((beat, i) => {
@@ -54,8 +54,7 @@ export function analyzeNarration(audioPath, beats = [], profile) {
     const reason = pauseContext(startMs,endMs,beats);
     const [minimum,maximum] = pauseRangesMs[reason] ?? sentenceMs;
     const edge = startMs === 0 || endMs === Math.round(duration * 1000);
-    // The ranges prompt a listening check. Longer gulps of air or strategic
-    // silences can be appropriate and do not block production by duration alone.
+    // Pacing is diagnostic; voice-first.mjs enforces the publication threshold.
     const needsListening = edge ? durationMs > sentenceMs[1] : durationMs < minimum || durationMs > maximum;
     return {startMs, endMs, durationMs, reason: edge ? 'edge' : reason, status: needsListening ? 'review' : 'ok'};
   });

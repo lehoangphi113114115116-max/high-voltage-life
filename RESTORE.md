@@ -2,14 +2,15 @@
 
 Khôi phục bốn tệp media của bản chuẩn theo [hồ sơ V4.0](docs/production-master-v4.md).
 
-Mở repo `lehoangphi113114115116-max/high-voltage-life` trong một phiên mới. Chọn tag `hvl-cloud-v1.0` để lấy đúng ảnh chụp, hoặc lấy nhánh `visual-director-hybrid` để tiếp tục từ phiên bản sản xuất hiện hành.
+Mở repo `lehoangphi113114115116-max/high-voltage-life` trong một phiên mới. Chọn tag `hvl-cloud-v1.0` để lấy đúng ảnh chụp, hoặc lấy nhánh `hvl-production-v5.0` để tiếp tục từ phiên bản sản xuất hiện hành.
 
 ```bash
-git clone --branch hvl-cloud-v1.0 --depth 1 https://github.com/lehoangphi113114115116-max/high-voltage-life.git
+git clone --branch hvl-production-v5.0 --depth 1 https://github.com/lehoangphi113114115116-max/high-voltage-life.git
 cd high-voltage-life
 ./scripts/setup-cloud.sh
 ./scripts/check-environment.sh
 npm run typecheck --silent
+node --test agent/video/voice-first.test.mjs
 node agent/episodes/pumped-storage/render-approved.mjs --verify
 ```
 

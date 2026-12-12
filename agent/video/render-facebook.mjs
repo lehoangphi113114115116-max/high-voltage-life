@@ -7,6 +7,7 @@ import {bundle} from '@remotion/bundler';
 import {openBrowser,renderMedia,selectComposition} from '@remotion/renderer';
 import currentMaster from './production-master-v5.json' with {type:'json'};
 import {checkVisualMotion} from './check-visual-motion.mjs';
+import {verifyVoiceTimeline,approveDelivery} from './voice-first.mjs';
 
 const root=resolve(import.meta.dirname,'../..');
 const [slug,approval]=process.argv.slice(2);
@@ -26,6 +27,7 @@ const delivery=isLegacy?legacyDelivery:currentMaster.delivery;
 assert.ok(review.input.includes(delivery),'Bản duyệt phải chứa preset xuất bản.');
 const preset=JSON.parse(await readFile(join(root,delivery),'utf8'));
 const {video:v,audio:a}=preset;
+const voiceFirst=await verifyVoiceTimeline(join(root,'public',timing.audioAsset),timing,v.fps);
 const renderer=preset.renderer??{gl:'swangle',concurrency:2,x264Preset:'fast',imageFormat:'png'};
 const exec=(cmd,args)=>execFileSync(cmd,args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']});
 const work=await mkdtemp(join(run,'final-hq-'));
@@ -79,6 +81,7 @@ try {
   }
   await mkdir(join(root,'out'),{recursive:true});
   const output=join(root,'out',`hvl-${slug}.mp4`);
+  await approveDelivery(staged,voiceFirst,join(run,'voice-first-delivery.json'),output);
   await rename(staged,output);
   await writeFile(join(run,'facebook-hq-output.json'),JSON.stringify({
     output,loudness:values,...probe,...(motion?{motion}:{}),

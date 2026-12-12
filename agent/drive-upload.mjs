@@ -5,10 +5,13 @@ import {createHash} from 'node:crypto';
 import {basename, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export async function uploadVideo(file) {
+import {requireDelivery} from './video/voice-first.mjs';
+
+export async function uploadVideo(file, receiptPath) {
+  await requireDelivery(file,receiptPath);
   const required = ['HVL_DRIVE_CLIENT_ID','HVL_DRIVE_CLIENT_SECRET','HVL_DRIVE_REFRESH_TOKEN','HVL_DRIVE_FOLDER_ID'];
   const missing = required.filter(k => !process.env[k]);
-  if (missing.length) throw new Error(`Drive chưa được kết nối OAuth: thiếu ${missing.join(', ')}. MP4 được giữ nguyên; thử lại bằng node agent/drive-upload.mjs <file.mp4>.`);
+  if (missing.length) throw new Error(`Drive chưa được kết nối OAuth: thiếu ${missing.join(', ')}. MP4 được giữ nguyên; thử lại bằng node agent/drive-upload.mjs <file.mp4> <voice-first-delivery.json>.`);
   const folder = process.env.HVL_DRIVE_FOLDER_ID;
   const path = resolve(file);
   if (!path.toLowerCase().endsWith('.mp4')) throw new Error('Chỉ bàn giao MP4.');
@@ -58,6 +61,6 @@ export async function uploadVideo(file) {
   return receipt;
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
-  try { if(!process.argv[2]) throw new Error('Usage: node agent/drive-upload.mjs <existing.mp4>'); console.log(JSON.stringify(await uploadVideo(process.argv[2]),null,2)); }
+  try { if(!process.argv[2] || !process.argv[3]) throw new Error('Usage: node agent/drive-upload.mjs <existing.mp4> <voice-first-delivery.json>'); console.log(JSON.stringify(await uploadVideo(process.argv[2],process.argv[3]),null,2)); }
   catch(error){console.error(error.message);process.exitCode=1;}
 }
