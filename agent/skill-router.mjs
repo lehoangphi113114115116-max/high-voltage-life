@@ -48,6 +48,24 @@ export const selectAgentSkills = ({topic, category, visualMode, format = 'short-
     });
   }
 
+  const visual = `${normalized} ${visualMode ?? ''}`.toLocaleLowerCase('vi');
+  const needs3d = includesAny(visual, ['3d', 'three.js', 'threejs', 'react three fiber', 'blender']);
+  if (needs3d) {
+    selected.push(
+      {id: 'threejs-react-three-fiber', purpose: 'dựng cảnh 3D trực tiếp trong React/Remotion'},
+      {id: 'threejs-postprocessing', purpose: 'bloom, DOF và hiệu ứng ánh sáng cho cảnh 3D'},
+    );
+  }
+  if (visual.includes('blender')) {
+    selected.push(
+      {id: 'blender-modeler', purpose: 'dựng mô hình thiết bị 3D trong Blender'},
+      {id: 'blender-materials', purpose: 'vật liệu PBR kim loại, sứ, kính, dầu'},
+      {id: 'blender-lighting', purpose: 'ánh sáng và bóng đổ trong Blender'},
+      {id: 'blender-camera', purpose: 'góc quay và chuyển động camera trong Blender'},
+      {id: 'blender-animation', purpose: 'chuyển động cơ khí, tháo lắp và mặt cắt trong Blender'},
+    );
+  }
+
   return {
     selected,
     anatomyEnabled: needsDepth,

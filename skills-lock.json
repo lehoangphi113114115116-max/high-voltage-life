@@ -1,120 +1,180 @@
 {
-  "version": 2,
   "skills": {
     "anatomy": {
-      "source": "wheresryan22/anatomy",
       "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
-      "sourceType": "github",
-      "skillPath": "SKILL.md",
       "computedHash": "a9a04fcc6d8e5e8229657523b02779954821b31d630617cdb6457dfd34cd0993",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github"
+    },
+    "blender-animation": {
+      "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "computedHash": "3f79bebe428a054d8126812563094392ab0ffc49679248dbefa3de743c7b3662",
+      "installMode": "copy",
+      "skillName": "animation",
+      "skillPath": ".claude/skills/animation/SKILL.md",
+      "source": "arjun988/blender-skills",
+      "sourceType": "github"
+    },
+    "blender-camera": {
+      "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "computedHash": "3e087c06dee3d57fba2f242e2e2a94be16643d2c84ef1190b379a0cbc5be3c77",
+      "installMode": "copy",
+      "skillName": "camera-cinematography",
+      "skillPath": ".claude/skills/camera-cinematography/SKILL.md",
+      "source": "arjun988/blender-skills",
+      "sourceType": "github"
+    },
+    "blender-lighting": {
+      "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "computedHash": "357c396f18a1125a4417a1952bf47b62d89264435ef6f51ebc2a2155a4463785",
+      "installMode": "copy",
+      "skillName": "lighting",
+      "skillPath": ".claude/skills/lighting/SKILL.md",
+      "source": "arjun988/blender-skills",
+      "sourceType": "github"
+    },
+    "blender-materials": {
+      "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "computedHash": "dcff1039961c5f5407f85ceaa47a1f33cbe63e65817013ca7bfbc3b0112d3686",
+      "installMode": "copy",
+      "skillName": "materials",
+      "skillPath": ".claude/skills/materials/SKILL.md",
+      "source": "arjun988/blender-skills",
+      "sourceType": "github"
+    },
+    "blender-modeler": {
+      "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "computedHash": "3d2625570d7371eeb8fcf41c23435481881866d5e7a40997f93db6a41dcf1afa",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/blender-modeler/SKILL.md",
+      "source": "arjun988/blender-skills",
+      "sourceType": "github"
     },
     "remotion-best-practices": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-best-practices/SKILL.md",
       "computedHash": "55e6029eeafb7f64bfcaef013f7b9f569dfcc4db6554c6d6fb833ad141ec1494",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-captions": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-captions/SKILL.md",
       "computedHash": "07bc117cc06fb9090aad2948ebc0eb913914759cc805d50ffb8894454840e4ba",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-create": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-create/SKILL.md",
       "computedHash": "f81a5c7addd97fd553274c78ec93b274cf48df4d58e071b74158c8b6e547f348",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-docs": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-docs/SKILL.md",
       "computedHash": "6c0e9b3dec3441fd54712e5377ed6094c51a2228b8d8934aaae75a0dc425777f",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-docs/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-interactivity": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-interactivity/SKILL.md",
       "computedHash": "3c588b415e7e86be30b26057f9751ef21a36c42807bcfc0d2252d4fa5e34e489",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-license": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-license/SKILL.md",
       "computedHash": "36b400fca48ac80dfa85889f270b6d03a9854be690810f0b692dd4fb17e21e8f",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-license/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-maps": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-maps/SKILL.md",
       "computedHash": "cf29c124697a2a058dd7c2de0442f95c41c6ce22354e98c8faa94ceab2f63c10",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-maps/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-markup": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-markup/SKILL.md",
       "computedHash": "29b795d29bc3692b4c480cff0682f7eb39b1be1264186b9914359db451eef8d0",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-multimedia": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-multimedia/SKILL.md",
       "computedHash": "5d0d2d40329e899b854db1eebb462faa8e5ce26b7a13436973699c4a7ff79846",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-multimedia/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-render": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-render/SKILL.md",
       "computedHash": "266306e064e8be13d93c85fac3a9bbd6ef542acac5c1961cfbd3c51b84e02827",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-saas": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-saas/SKILL.md",
       "computedHash": "a708e7ab01c9c6ff22947e5f942d16f627c39fe2eb7b0403b5e6123011123403",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-saas/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-studio": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-studio/SKILL.md",
       "computedHash": "e9dd94324fceb56ecd1cd466ff2371f8dcf6d7daeceb1d94f74cce7784d861be",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-studio/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-upgrade": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
-      "skillPath": "skills/remotion-upgrade/SKILL.md",
       "computedHash": "27e2c87253c65d0a8d5b8878a871c9d86814fa89bc4f962b2fbe3f8ad450928c",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/remotion-upgrade/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "scientific-critical-thinking": {
-      "source": "K-Dense-AI/scientific-agent-skills",
       "commit": "ec59a29a03d5c40f73ab40878df04860bc00e876",
-      "sourceType": "github",
-      "skillPath": "skills/scientific-critical-thinking/SKILL.md",
       "computedHash": "a79ae9c13bfd7fc39770c4500ee4b2ecf2808c1d77e4561071bee6f166efd1ec",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/scientific-critical-thinking/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
     },
     "social": {
-      "source": "coreyhaines31/marketingskills",
       "commit": "1f837447b20bb6f0e72d87b80ece1c221c362c7d",
-      "sourceType": "github",
-      "skillPath": "skills/social/SKILL.md",
       "computedHash": "91bfb578ae1c1c1d488a59bc734ff1716b1d924a8451be31021d1cb3a411f241",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "threejs-postprocessing": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "computedHash": "d64cfe3bd54fe32a7267aa833bdfb320504747576ddc96500e44767792720e86",
+      "installMode": "copy",
+      "skillPath": "skills/threejs-postprocessing/SKILL.md",
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
+    },
+    "threejs-react-three-fiber": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "computedHash": "68a27f2c540653a732e8339b35a51d135fc26acbd9a4258e02cc301e2290f594",
+      "installMode": "copy",
+      "skillPath": "skills/threejs-react-three-fiber/SKILL.md",
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

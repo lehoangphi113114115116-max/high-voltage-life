@@ -27,4 +27,30 @@ const relay = selectAgentSkills({
 });
 assert.deepEqual(ids(relay), ['social', 'scientific-critical-thinking']);
 
-console.log('Skill router: 3/3 tình huống đạt.');
+const threeD = selectAgentSkills({
+  topic: 'Mô phỏng 3D đầu sứ máy biến áp',
+  category: 'high-voltage-equipment',
+  visualMode: 'threejs-3d-cutaway',
+});
+assert.deepEqual(ids(threeD), [
+  'social',
+  'scientific-critical-thinking',
+  'anatomy',
+  'threejs-react-three-fiber',
+  'threejs-postprocessing',
+]);
+
+const blender = selectAgentSkills({
+  topic: 'Dựng Blender máy biến áp 3D',
+  category: 'high-voltage-equipment',
+  visualMode: 'blender-3d',
+});
+assert.deepEqual(ids(blender).slice(-5), [
+  'blender-modeler',
+  'blender-materials',
+  'blender-lighting',
+  'blender-camera',
+  'blender-animation',
+]);
+
+console.log('Skill router: 5/5 tình huống đạt.');
